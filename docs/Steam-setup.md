@@ -16,7 +16,7 @@ To update GodotSteam, download the newest GDExtension release (the tag ending in
 
 ## 2. The store page
 
-Everything the store page needs is in `store/steam_page`: the capsules, the library art, the page background, the icons, the thirteen screenshots and the text (the short description, About This Game, tags, languages, system requirements and the AI content disclosure). Its `README.txt` says which file goes in which Steamworks slot, and lists what is still to decide, such as the price in CAD.
+Everything the store page needs is in `store/steam_page`: the capsules, the library art, the page background, the icons, the thirteen screenshots and the text (the short description, About This Game, tags, languages, system requirements and the AI content disclosure). Its `README.txt` says which file goes in which Steamworks slot, and gives the price, and lists what is still to decide, such as the release date.
 
 `python tools/steam/make_store_art.py` makes the pictures from the game itself: the capsules and library hero are scenes the game renders, enlarged by whole steps, with the logo over them; the page background is the night off Misenum; the screenshots are moments of the recorded trailer shots. It writes only to `store/steam_page`, rendering the pieces it crops or combines into a temporary folder that it removes afterwards. Run it again after the art changes. The text files are written by hand.
 
