@@ -56,6 +56,9 @@ const LEAP_REST := 2.5
 const SPLASH_SECONDS := 1.0
 ## How fast a thrown drop falls back, in pixels a second each second.
 const SPLASH_FALL := 320.0
+## The slight sea-green cast on the fish on the line, and the grey its murk tint is worked out on.
+const FISH_CAST := Color(0.95, 1.0, 1.0)
+const FISH_GREY := 0.6
 
 var screen: Node
 var _bar_at := Vector2(-999, -999)
@@ -185,19 +188,40 @@ func _place_fish() -> void:
 	if above != _above:
 		_above = above
 		_splash(Vector2(at.x, 0.0))
-	_fish.z_index = 0 if above else _under_z()
+	var alongside := not above and _by_boat(at)
+	# Brought alongside, it is drawn over the hull so it can be seen, and tinted as the murk it leaves would tint it.
+	_fish.z_index = 0 if above or alongside else _under_z()
 	if _fish.material:
 		_fish.material.set_shader_parameter("keep", 1.0 if above else Murk.FISH_KEEP)
 	_fish.position = at - screen.camera.cam
 	_fish.rotation = turn
 	_fish.flip_h = facing < 0.0
-	_fish.modulate = Color(0.95, 1.0, 1.0)
+	_fish.modulate = _murk_tint(at.y) if alongside else FISH_CAST
 	Pixels.set_swim(_fish, _swim)
 
 
 ## Under the water the fish on the line is drawn with the other fish, so the murk lies over it as over them.
 func _under_z() -> int:
 	return screen.swimmers.z_index - z_index if screen else 0
+
+
+## Whether the fish drawn at `at` overlaps the boat's picture, where the hull would hide it.
+func _by_boat(at: Vector2) -> bool:
+	var boat: BoatView = screen.boat_view()
+	if _fish.texture == null or boat == null or boat.boat.texture == null:
+		return false
+	var size: Vector2 = _fish.texture.get_size() * _fish.scale
+	var hull := Rect2(boat.boat.position + screen.camera.cam, boat.boat.texture.get_size())
+	return hull.intersects(Rect2(at - size / 2.0, size))
+
+
+## The tint that gives the fish, `below` pixels under the waterline, the colour the murk gives it out of the boat's way.
+func _murk_tint(below: float) -> Color:
+	var lit: Color = screen.light_now()
+	var grey := Color(FISH_GREY, FISH_GREY, FISH_GREY)
+	var seen := Murk.colour(grey * FISH_CAST * lit, below, float(screen.place["depth"]), lit)
+	var drawn := grey * lit
+	return Color(seen.r / maxf(drawn.r, 0.001), seen.g / maxf(drawn.g, 0.001), seen.b / maxf(drawn.b, 0.001))
 
 
 func _splash(at: Vector2) -> void:

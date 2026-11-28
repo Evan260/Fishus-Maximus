@@ -117,6 +117,28 @@ func test_a_hooked_fish_is_murky_under_water_and_clear_in_the_air() -> void:
 	_close(s)
 
 
+func test_a_fish_brought_alongside_shows_in_front_of_the_boat() -> void:
+	var s := _coast("harbour", 12.0)
+	var line: LineView = s.get("_line")
+	var fish: Sprite2D = line.get("_fish")
+	var boat: BoatView = s.boat_view()
+	s.landing = "mullet"
+	s.set("_state", "landing")
+	s.hook = Vector2(s.boat_x + boat.width() / 2.0, 3.0)
+	line._process(0.0)
+	var front_z: int = boat.z_index + boat.hull.z_index
+	check(line.z_index + fish.z_index >= front_z and line.get_index() > boat.get_index(), "a fish under the hull is drawn in front of the boat")
+	var lit: Color = s.light_now()
+	var grey := Color(0.6, 0.6, 0.6)
+	var murky := Murk.colour(grey * Color(0.95, 1.0, 1.0) * lit, line.fish_at().y, float(s.place["depth"]), lit)
+	var shown := grey * fish.modulate * lit
+	check(absf(shown.r - murky.r) < 0.01 and absf(shown.g - murky.g) < 0.01 and absf(shown.b - murky.b) < 0.01, "coloured as the murk colours it, so it looks the same as it comes alongside")
+	s.hook = Vector2(s.boat_x - 200.0, 3.0)
+	line._process(0.0)
+	check(line.z_index + fish.z_index <= s.get("_murk").z_index, "away from the boat it is under the murk again")
+	_close(s)
+
+
 func test_the_seabed_is_smooth_sand() -> void:
 	for p in Data.places.values():
 		var img := (load("res://assets/art/" + str(p["floor"]["file"])) as Texture2D).get_image()
