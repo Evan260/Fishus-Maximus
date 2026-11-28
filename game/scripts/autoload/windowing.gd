@@ -152,6 +152,11 @@ func _fit() -> void:
 		view_changed.emit()
 		return
 	var size := get_window().size
+	var view := Nav.port.size_2d_override
+	# Some phones' recent apps screens stand the game's window upright for a moment, so it keeps its sideways layout.
+	if phone and upright(size) and view.x > 0:
+		Nav.fit(view, maxi(1, mini(size.x / view.x, size.y / view.y)))
+		return
 	var s := maxi(1, size.y / BASE.y)
 	while s > 1 and size.x / s < 400:
 		s -= 1
@@ -165,6 +170,12 @@ func _fit() -> void:
 		safe_bottom_right = insets[1]
 	UiTheme.fit_touch(touch_px())
 	view_changed.emit()
+
+
+## Whether a window stands upright, half again as tall as it is wide, as a whole phone screen held upright is and half of
+## one split between two apps is not.
+static func upright(size: Vector2i) -> bool:
+	return size.y * 2 > size.x * 3
 
 
 ## The interface's zoom on a phone: as large as it can be drawn while it keeps the game's own 480 by 270 pixels, since a

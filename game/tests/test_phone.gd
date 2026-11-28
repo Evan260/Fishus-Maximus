@@ -382,6 +382,22 @@ func test_a_phone_is_saved_and_silent_when_put_away() -> void:
 	_phone(false)
 
 
+func test_a_phone_turned_upright_keeps_its_sideways_layout() -> void:
+	_phone(true)
+	var view: Vector2i = Nav.port.size_2d_override
+	var ui: Vector2 = Nav.ui.size
+	Windowing.get_window().size = Vector2i(540, 1212)
+	Windowing._fit()
+	check(Nav.port.size_2d_override == view and Nav.ui.size == ui, "an upright window, as a phone's recent apps screen gives it, keeps the sideways view and interface: %s %s" % [Nav.port.size_2d_override, Nav.ui.size])
+	var frame: Control = Nav.get("_frame")
+	check(frame.get_rect().get_center().distance_to(Vector2(270, 606)) <= 1.0, "drawn in the middle of the window: %s" % frame.get_rect())
+	check(not Windowing.upright(Vector2i(1080, 1150)), "but half a screen split between two apps lays itself out as usual")
+	Windowing.get_window().size = Vector2i(1212, 540)
+	Windowing._fit()
+	check(Nav.port.size_2d_override == view and Nav.zoom == 2, "and turned back it fills the screen again")
+	_phone(false)
+
+
 func test_a_phones_logbook_tabs_are_a_fingertip_tall_and_scroll() -> void:
 	_phone(true)
 	_clear()
