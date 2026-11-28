@@ -84,8 +84,8 @@ static func open(at := -1) -> void:
 		# A phone's bookmarks are a fingertip tall, more than the page's height holds, so they scroll beside the book.
 		tab_list = ScrollContainer.new()
 		tab_list.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		tab_list.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 		tab_list.custom_minimum_size = Vector2(0, PAGE_H + STACK)
+		_light_bar(tab_list.get_v_scroll_bar())
 		row.add_child(tab_list)
 		tab_list.add_child(marks)
 		Ui.touch_scroll(tab_list)
@@ -119,6 +119,20 @@ static func open(at := -1) -> void:
 			_overall(page)
 		for id in shown.slice(side * rows, (side + 1) * rows):
 			_entry(page, id)
+
+
+## Colours a scroll bar that lies on the leather rather than on a page in the bookmarks' tan, so it shows there.
+static func _light_bar(bar: VScrollBar) -> void:
+	var track := StyleBoxFlat.new()
+	track.bg_color = SHADOW
+	track.set_content_margin(SIDE_LEFT, 2)
+	track.set_content_margin(SIDE_RIGHT, 2)
+	bar.add_theme_stylebox_override("scroll", track)
+	bar.add_theme_stylebox_override("scroll_focus", track)
+	for state in [["grabber", TAB], ["grabber_highlight", TAB.lightened(0.18)], ["grabber_pressed", TAB.darkened(0.2)]]:
+		var g := StyleBoxFlat.new()
+		g.bg_color = state[1]
+		bar.add_theme_stylebox_override(state[0], g)
 
 
 ## Opens the logbook at the achievements.

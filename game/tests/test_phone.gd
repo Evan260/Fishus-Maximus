@@ -393,6 +393,13 @@ func test_a_phones_logbook_tabs_are_a_fingertip_tall_and_scroll() -> void:
 	check(marks.size() == LogbookPanel._sections().size() and marks.all(func(b): return b.size.y >= finger), "every bookmark is a fingertip tall: %d of them" % marks.size())
 	var list: Node = marks[0].get_parent().get_parent() if not marks.is_empty() else null
 	check(list is ScrollContainer, "and they scroll beside the book rather than making it taller")
+	if list is ScrollContainer:
+		var bar: VScrollBar = list.get_v_scroll_bar()
+		check(bar.visible and bar.max_value > list.size.y + 1.0, "with their scroll bar showing, so it is plain they scroll")
+		var mark: Button = marks[0]
+		check(mark.get_global_rect().end.x <= bar.get_global_rect().position.x + 0.5, "beside the bookmarks rather than over them")
+		var grab := bar.get_theme_stylebox("grabber") as StyleBoxFlat
+		check(grab != null and grab.bg_color.get_luminance() - LogbookPanel.LEATHER.get_luminance() > 0.3, "in a colour that stands out on the leather")
 	var win: Control = Nav.ui.get_node("Window")
 	check(Rect2(Vector2.ZERO, Nav.ui_view()).encloses(win.get_global_rect()) and is_equal_approx(win.scale.x, 1.0),
 		"the logbook fits the phone at full size: %s in %s" % [win.get_global_rect(), Nav.ui_view()])
