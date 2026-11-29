@@ -142,6 +142,7 @@ func enter(args: Dictionary) -> void:
 		Nav.bars().add_child(hud)
 		hud.setup(self)
 	Windowing.view_changed.connect(_on_view_changed)
+	Windowing.phone_gesture_started.connect(_drop_touch)
 	_on_view_changed()
 	if Nav.ui and not Dev.has("no-hud"):
 		GuideNote.add(self, "coast")
@@ -786,6 +787,15 @@ func _input(e: InputEvent) -> void:
 		_finger_at = e.position
 	elif e is InputEventMouseMotion and _mouse_held:
 		_finger_at = e.position
+
+
+## The phone took the finger for a gesture of its own, so the water lets it go without casting, reeling in or striking.
+func _drop_touch() -> void:
+	_click = false
+	_lifted = false
+	_mouse_held = false
+	_line_from = Vector2.INF
+	charge = -1.0
 
 
 ## A point in view pixels, as input events give it, on the scene, which the desktop strip shifts up.

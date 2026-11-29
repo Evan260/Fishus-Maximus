@@ -236,6 +236,86 @@ func test_a_finger_on_the_water_sets_the_bait_or_reels_in() -> void:
 	_phone(false)
 
 
+func test_a_phones_own_gestures_press_nothing() -> void:
+	_phone(true)
+	_clear()
+	var hits := [0]
+	var b := Ui.button(Nav.ui, "Go", func() -> void: hits[0] += 1)
+	b.position = Vector2(100, 100)
+	await _frames(1)
+	var at := b.get_global_rect().get_center()
+	for i in 3:
+		_finger(i, at + Vector2(i * 30, 0), true)
+	for k in range(1, 5):
+		await _frames(1)
+		for i in 3:
+			_finger_drag(i, at + Vector2(i * 30, k * 3))
+	for i in [2, 1, 0]:
+		_finger(i, at + Vector2(i * 30, 12), false)
+	await _frames(1)
+	check(hits[0] == 0, "three fingers swiping down for a screenshot press nothing")
+	_finger(0, at, true)
+	await _frames(1)
+	_finger(0, at, false, true)
+	await _frames(1)
+	check(hits[0] == 0, "nor does a touch the phone takes over for itself")
+	_finger(0, at, true)
+	await _frames(1)
+	_finger(0, at, false)
+	await _frames(1)
+	check(hits[0] == 1, "a quick tap still presses it")
+	_clear()
+	_phone(false)
+
+
+func test_a_phones_own_gestures_do_nothing_on_the_water() -> void:
+	_phone(true)
+	var s := _coast()
+	s.cast(0.5)
+	for i in 600:
+		s.sink(0.05)
+	s.flight = 0.0
+	s._state = "waiting"
+	var water := Vector2(Nav.ui_view().x / 2.0, Nav.ui_view().y * 0.7)
+	_finger(0, water, true)
+	await _frames(2)
+	_finger(0, water, false, true)
+	await _frames(2)
+	check(s.line_state() == "waiting", "a touch the phone takes over does not reel in: %s" % s.line_state())
+	for i in 3:
+		_finger(i, water + Vector2(i * 30, 0), true)
+	await _frames(1)
+	for i in [2, 1, 0]:
+		_finger(i, water + Vector2(i * 30, 12), false)
+	await _frames(2)
+	check(s.line_state() == "waiting", "nor do three fingers swiping down for a screenshot: %s" % s.line_state())
+	_finger(0, water, true)
+	await _frames(2)
+	_finger(0, water, false)
+	await _frames(2)
+	check(s.line_state() == "reeling", "a quick tap still reels in: %s" % s.line_state())
+	_done(s)
+	_phone(false)
+
+
+## A finger touching down or lifting at a point in interface pixels, sent as the phone sends it, so the first finger also
+## works the mouse; `canceled` is the lift Android sends when it takes the touch over for a gesture of its own.
+func _finger(index: int, at: Vector2, down: bool, canceled := false) -> void:
+	var t := InputEventScreenTouch.new()
+	t.index = index
+	t.position = Nav.ui_to_window(at)
+	t.pressed = down
+	t.canceled = canceled
+	Input.parse_input_event(t)
+
+
+func _finger_drag(index: int, at: Vector2) -> void:
+	var d := InputEventScreenDrag.new()
+	d.index = index
+	d.position = Nav.ui_to_window(at)
+	Input.parse_input_event(d)
+
+
 ## Moves a held finger to a point in interface pixels.
 func _slide(to: Vector2) -> void:
 	var m := InputEventMouseMotion.new()

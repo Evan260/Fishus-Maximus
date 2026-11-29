@@ -52,3 +52,18 @@ static func keyboard_lift(field_bottom: float, keyboard_top: float, window_top: 
 static func finger_rect(r: Rect2, finger: float) -> Rect2:
 	var grow := (Vector2(finger, finger) - r.size).max(Vector2.ZERO) / 2.0
 	return r.grow_individual(grow.x, grow.y, grow.x, grow.y)
+
+
+## The button `c` lies on, up to a few parents up, forgets its press, as disabling it for a moment makes it do, so lifting
+## the finger from it clicks nothing.
+static func cancel_press(c: Control) -> void:
+	var n: Node = c
+	for i in 4:
+		if n is BaseButton:
+			if not n.disabled:
+				n.disabled = true
+				n.disabled = false
+			return
+		if not n is Control:
+			return
+		n = n.get_parent()

@@ -6,6 +6,8 @@ extends Node
 ## interface is drawn as large as it fits, clear of the camera and rounded corners, with fingertip-sized targets.
 
 signal view_changed
+## Sent when the fingers start a gesture of the phone's own, so a screen lets go of the touch it was following.
+signal phone_gesture_started
 
 ## Where the strip's settings were kept before settings.cfg held them, read once to carry them over.
 const OLD_PATH := "user://window.json"
@@ -60,6 +62,10 @@ var _strip_on_arrival := false
 ## The window size and interface size the view was last fitted to.
 var _fitted := Vector2i.ZERO
 var _fitted_ui := 0
+## The fingers on the screen by touch index, and whether they make a gesture of the phone's own, such as three fingers
+## swiping down for a screenshot, which presses nothing until every finger has lifted.
+var _fingers := {}
+var phone_gesture := false
 
 
 func _ready() -> void:
@@ -106,6 +112,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _in_phone_gesture(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not strip:
 		return
 	# Full screen would stretch the strip's few rows over the whole screen, so F11 there goes back to the full window.
@@ -126,6 +135,38 @@ func _input(event: InputEvent) -> void:
 		offset_x = _slide_start + DisplayServer.mouse_get_position().x - _slide_from.x
 		_place_strip()
 		_redraw_now()
+
+
+## Whether `event` is the first finger's made-up mouse click within a gesture of the phone's own: three fingers at once,
+## or a touch Android takes over and cancels. The fingers' touches still go on to the screens.
+func _in_phone_gesture(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_fingers[event.index] = true
+		else:
+			_fingers.erase(event.index)
+		if (event.pressed and _fingers.size() >= 3) or event.is_canceled():
+			_start_phone_gesture()
+		if _fingers.is_empty():
+			phone_gesture = false
+		return false
+	if event is InputEventMouseButton and event.is_canceled():
+		_start_phone_gesture()
+		return true
+	return phone_gesture and event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION
+
+
+## Whatever the first finger pressed lets go without being clicked: a button forgets its press, the rest feel a release
+## far off the screen, and the screens drop the touch they were following.
+func _start_phone_gesture() -> void:
+	phone_gesture = true
+	Touch.cancel_press(Nav.port.gui_get_hovered_control())
+	var away := InputEventMouseButton.new()
+	away.button_index = MOUSE_BUTTON_LEFT
+	away.pressed = false
+	away.position = Vector2(-10000, -10000)
+	Input.parse_input_event(away)
+	phone_gesture_started.emit()
 
 
 func _process(delta: float) -> void:
