@@ -385,7 +385,7 @@ func test_a_phone_links_the_privacy_policy_in_the_settings() -> void:
 	check(link != null and link.text == "Open", "a phone's gameplay settings link the privacy policy, as the stores ask")
 	if link:
 		link.pressed.emit()
-	check(opened == ["https://evan260.github.io/slowsunday/privacy.html"], "which opens the policy's page: %s" % [opened])
+	check(opened == ["https://sites.google.com/view/slowsundaygames/privacy"], "which opens the policy's page: %s" % [opened])
 	SettingsPanel.open_url = opener
 	SettingsPanel.tab = kept
 	_clear()
