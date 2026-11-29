@@ -67,6 +67,8 @@ func _round(tree: SceneTree) -> void:
 			"shore":
 				for open in [func() -> void: PondPanel.open(Nav.current.pond), GarumPanel.open]:
 					await _open_and_close(tree, open)
+			"title":
+				await _open_and_close(tree, func() -> void: MoreGamesPanel.open(MoreGames.others(MoreGamesPanel.GAME_ID, "google_play")))
 		if step[0] == "title":
 			Game.state = {}
 	# Time for timers, fades and banners started on the way to run out.

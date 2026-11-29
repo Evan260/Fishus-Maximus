@@ -143,6 +143,7 @@ func _built() -> Array:
 		built += Data.weather[season].keys()
 	built += Hud.METHOD_TIPS.values() + SettingsPanel.TABS + SettingsPanel.PHONE_TABS + SettingsPanel.UI_SIZES.values() + LogbookPanel.SHORT.values()
 	built += load("res://scripts/town/town_screen.gd").BUILDINGS.values()
+	built += MoreGames.load_games().map(func(g): return str(g["pitch"]))
 	return built
 
 

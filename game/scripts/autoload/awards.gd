@@ -80,12 +80,17 @@ func sends_from_demo() -> bool:
 	return store_app_id() != 0 and _steam != null and int(_steam.call("getAppID")) == store_app_id()
 
 
+## Whether the Steam client is running this game, so a store page can open inside it rather than in the browser.
+func steam_running() -> bool:
+	return _steam != null
+
+
 ## Opens the full game's store page to wishlist it: in the Steam client when it runs, else in the browser.
 func wishlist() -> void:
 	var id := store_app_id()
 	if id == 0:
 		return
-	OS.shell_open(("steam://store/%d" % id) if _steam else ("https://store.steampowered.com/app/%d/" % id))
+	OS.shell_open(("steam://store/%d" % id) if steam_running() else ("https://store.steampowered.com/app/%d/" % id))
 
 
 func unlock(id: String) -> void:

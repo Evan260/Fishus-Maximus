@@ -129,6 +129,8 @@ func open_panel(window: String) -> void:
 				Nav.current.call("_new_game")
 			"load":
 				Nav.current.call("_load")
+			"more_games":
+				MoreGamesPanel.open()
 			"delete":
 				var info := Saves.slot_info(1)
 				if not info.is_empty():

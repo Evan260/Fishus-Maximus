@@ -1,8 +1,8 @@
 extends Node2D
-## The title: the harbour at sunset with Continue, New game, Load, Settings and Quit. It is built from the coast's own
-## pieces with the camera held still, so it always looks as the game does: the sky with its drifting clouds, the town,
-## the lighthouse and the headland, the land carried on down under the water, the sand, the murk and the fish. It runs
-## before any game is loaded, so it reads nothing from a game and changes nothing in one.
+## The title: the harbour at sunset with Continue, New game, Load, Settings, More games and Quit. It is built from the
+## coast's own pieces with the camera held still, so it always looks as the game does: the sky with its drifting clouds,
+## the town, the lighthouse and the headland, the land carried on down under the water, the sand, the murk and the fish.
+## It runs before any game is loaded, so it reads nothing from a game and changes nothing in one.
 
 const PLACE := "harbour"
 const HOUR := 19.3
@@ -197,6 +197,7 @@ func _show_menu() -> void:
 		Ui.button(_menu, "Load", _load)
 	DemoEnd.full_game_button(_menu)
 	Ui.button(_menu, "Settings", func(): SettingsPanel.open())
+	MoreGamesPanel.menu_button(_menu)
 	# A phone game is put away rather than quit, so a phone has no Quit.
 	if not Windowing.phone:
 		# The close notification goes out first, so the window's size and the settings are kept as when closing the window.
