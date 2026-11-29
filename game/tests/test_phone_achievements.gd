@@ -51,7 +51,9 @@ func test_the_games_unlock_path_reaches_the_phone() -> void:
 	var kept := [Awards.phone, Awards._on_phone, Game.state, Dev.args.duplicate(), Saves.enabled, Game.acts_as_demo]
 	var play_ids: Dictionary = Data.balance["play_games"]["achievements"]
 	var was: String = play_ids["first_fish"]
+	var was_chapter: String = play_ids["chapter_2"]
 	play_ids["first_fish"] = "CgkIfirst"
+	play_ids["chapter_2"] = ""
 	var services := _services()
 	var play: FakeService = services[PhoneAchievements.PLAY_GAMES]
 	var center: FakeService = services[PhoneAchievements.GAME_CENTER]
@@ -78,6 +80,7 @@ func test_the_games_unlock_path_reaches_the_phone() -> void:
 	check(center.calls.size() == 4, "a made-up game sends nothing")
 	check(play.calls.all(func(c): return c[0] == "unlock_achievement"), "and nothing here signs in again")
 	play_ids["first_fish"] = was
+	play_ids["chapter_2"] = was_chapter
 	Awards.phone = kept[0]
 	Awards._on_phone = kept[1]
 	Game.state = kept[2]
