@@ -1,6 +1,7 @@
 extends Node
 ## Achievements on Steam, as Mosaicus Maximus sends them: each one earned is handed to Steam when the game runs through
 ## Steam, and every one in the save is sent again on each change of screen, so ones earned without Steam still count.
+## A phone sends them to Google Play Games or Game Center through `PhoneAchievements` the same way, each once a run.
 ## Only a real game sends them, never one made up by a test or a developer's option. It also tells Steam friends what
 ## the player is doing (rich presence), with the tokens in `tools/steam/rich_presence.vdf`.
 
@@ -9,6 +10,10 @@ const PRESENCE_EVERY := 5.0
 
 var _steam: Object = null
 var _presence := {}
+## The phone's achievement services this build reaches, by name; none on a computer.
+var phone := {}
+## The achievements handed to the phone this run, since every earned one is sent again on each change of screen.
+var _on_phone := {}
 var _presence_left := 0.0
 
 
@@ -21,6 +26,8 @@ func _ready() -> void:
 			_steam = steam
 		else:
 			print("Steam is not available, so achievements stay in the save: ", result.get("verbal", ""))
+	phone = PhoneAchievements.found()
+	PhoneAchievements.start(phone)
 	Nav.screen_changed.connect(func(_s: String) -> void:
 		sync()
 		_presence_left = 0.0)
@@ -93,15 +100,20 @@ func wishlist() -> void:
 	OS.shell_open(("steam://store/%d" % id) if steam_running() else ("https://store.steampowered.com/app/%d/" % id))
 
 
+## Hands an earned achievement to Steam and to the phone's own service, by its Play Games id from balance.json there.
 func unlock(id: String) -> void:
-	if Game.is_demo() and not sends_from_demo():
+	if not may_send():
 		return
-	if _steam and may_send():
+	# A phone's free game is the same app as its full game, so its achievements count before the full game is bought.
+	if not phone.is_empty() and not _on_phone.has(id):
+		_on_phone[id] = true
+		PhoneAchievements.unlock(id, Data.value("play_games.achievements", {}), phone)
+	if _steam and (not Game.is_demo() or sends_from_demo()):
 		_steam.call("setAchievement", id)
 		_steam.call("storeStats")
 
 
-## Sends every achievement in the save to Steam.
+## Sends every achievement in the save to Steam and the phone.
 func sync() -> void:
 	for id in Game.state.get("achievements", []):
 		unlock(str(id))
