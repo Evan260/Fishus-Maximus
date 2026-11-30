@@ -413,6 +413,48 @@ func test_a_phone_title_has_no_quit() -> void:
 	_phone(false)
 
 
+func test_a_phones_title_fits_every_entry_on_the_screen() -> void:
+	_phone(true)
+	# Android reports a 2400 by 1080 phone as 480 dpi, and the test window is that screen at half size.
+	Dev.args["phone-dpi"] = "240"
+	Windowing._fit()
+	var kept := Game.state
+	var slot := Saves.slot
+	var cache: String = FullGame.cache_path
+	FullGame.cache_path = "user://test_store.cfg"
+	FullGame.use_store(preload("res://tests/test_full_game.gd").FakeStore.new())
+	Game.new_game("Saved", "hound")
+	Saves.save(2)
+	Game.state = {}
+	_clear()
+	var t: Node = load(Nav.SCREENS["title"]).new()
+	Nav.port.add_child(t)
+	t.enter({})
+	# A test runs on a computer, where More games hides until Steam has another game, so it is shown as a phone's store shows it.
+	Nav.ui.find_child("MoreGames", true, false).visible = true
+	t._place()
+	await _frames(1)
+	var shown := Nav.ui.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree())
+	var words := shown.map(func(b): return b.text)
+	check(["Continue", "New game", "Load", "Settings", "More games"].all(func(w): return w in words) and shown.any(func(b): return b.name == "Unlock"),
+		"every entry is there, the unlock button too: %s" % [words])
+	var bottom := 0.0
+	for b in shown:
+		bottom = maxf(bottom, b.get_global_rect().end.y)
+	check(bottom <= Nav.ui_view().y, "and the lowest ends on the screen: %s of %s" % [bottom, Nav.ui_view().y])
+	_clear()
+	t.free()
+	Saves.delete(2)
+	Saves.slot = slot
+	Game.state = kept
+	FullGame.use_store(null)
+	if FileAccess.file_exists(FullGame.cache_path):
+		DirAccess.remove_absolute(FullGame.cache_path)
+	FullGame.cache_path = cache
+	Dev.args.erase("phone-dpi")
+	_phone(false)
+
+
 func test_the_map_sails_where_a_finger_lifts() -> void:
 	_phone(true)
 	_clear()

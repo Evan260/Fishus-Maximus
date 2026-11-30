@@ -196,8 +196,13 @@ func _show_menu() -> void:
 	if last > 0:
 		Ui.button(_menu, "Load", _load)
 	DemoEnd.full_game_button(_menu)
-	Ui.button(_menu, "Settings", func(): SettingsPanel.open())
-	MoreGamesPanel.menu_button(_menu)
+	# Settings and More games share a row, so a phone's fingertip-tall buttons all fit on its screen.
+	var row := HBoxContainer.new()
+	row.name = "SettingsRow"
+	row.add_theme_constant_override("separation", 4)
+	_menu.add_child(row)
+	Ui.button(row, "Settings", func(): SettingsPanel.open()).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	MoreGamesPanel.menu_button(row).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# A phone game is put away rather than quit, so a phone has no Quit.
 	if not Windowing.phone:
 		# The close notification goes out first, so the window's size and the settings are kept as when closing the window.

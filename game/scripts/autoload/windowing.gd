@@ -246,10 +246,11 @@ func _safe_area(size: Vector2i) -> Rect2i:
 	return Rect2i(cut[0], cut[1], size.x - cut[0] - cut[2], size.y - cut[1] - cut[3])
 
 
-## The screen's pixels per inch; the preview counts its window as a Pixel 9a's screen at the same interface zoom.
+## The screen's pixels per inch; the preview counts its window as a Pixel 9a's screen at the same interface zoom, or as
+## dense as `--phone-dpi=N` says.
 func phone_dpi() -> float:
 	if phone_preview:
-		return 105.0 * Nav.ui_zoom
+		return Dev.num("phone-dpi", 105.0 * Nav.ui_zoom)
 	return float(DisplayServer.screen_get_dpi())
 
 
