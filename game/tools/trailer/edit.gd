@@ -59,6 +59,20 @@ const PLAY_STORE := [
 	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.45},
 ]
 
+## The App Store listing's preview: the Google Play video inside Apple's half minute, the opening cast cut short and
+## the rest a beat quicker. Its 34 beats start 53.148 into the music so it still ends with the track.
+const APP_STORE := [
+	{"shot": "cast", "from": 0.35, "beats": 8},
+	{"shot": "capri", "from": 1.0, "beats": 3, "caption": "Sixty kinds of fish,\nall ones the Romans knew.", "caption_at": 0.3},
+	{"shot": "night", "from": 1.5, "beats": 3},
+	{"shot": "logbook", "from": 1.8, "beats": 3},
+	{"shot": "town", "from": 2.0, "beats": 3, "caption": "Sell your catch in town,\nand save for a bigger boat.", "caption_at": 0.3},
+	{"shot": "boatwright", "from": 1.0, "beats": 2},
+	{"shot": "dog", "from": 1.0, "beats": 3, "zoom": 2.0, "centre": Vector2(1000, 480)},
+	{"shot": "pond", "from": 1.6, "beats": 3, "caption": "Keep the best alive\nin your own pond.", "caption_at": 0.3},
+	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.45},
+]
+
 ## A legend from the dark: the Senator comes up to the bait at night and is fought up onto the catch banner.
 const LEGEND := [
 	{"shot": "legend", "from": 12.2, "beats": 4, "caption": "something huge is\nunder my boat", "caption_at": 0.0},
@@ -118,6 +132,7 @@ const BY_NAME := [
 ## Each cut's frame, overlay pixel, caption size, overlay rows clear of a phone app's bars, music start and end line.
 const CUTS := {
 	"trailer": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 40, "scroll_y": 164, "music_from": 0.0},
+	"app_store": {"edit": APP_STORE, "size": Vector2i(1920, 888), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 20, "scroll_y": 144, "music_from": 53.148, "line": "Fish the Bay of Naples"},
 	"play_store": {"edit": PLAY_STORE, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 40, "scroll_y": 164, "music_from": 41.143, "line": "Fish the Bay of Naples"},
 	"legend": {"edit": LEGEND, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
 	"first_vs_last": {"edit": BOATS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
