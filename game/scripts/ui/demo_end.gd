@@ -54,12 +54,15 @@ static func unlock_button(parent: Node) -> Button:
 	b.name = "Unlock"
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	b.visible = FullGame.locked()
+	b.disabled = FullGame.buying()
 	b.add_to_group(UNLOCK)
 	return b
 
 
 ## The unlock button's words, with the store's own price once it has said it.
 static func unlock_text() -> String:
+	if FullGame.buying():
+		return TranslationServer.translate("Buying...")
 	if FullGame.price() == "":
 		return TranslationServer.translate("Unlock the full game")
 	return TranslationServer.translate("Unlock the full game: %s") % FullGame.price()
@@ -72,6 +75,7 @@ static func refresh() -> void:
 	for b in Nav.ui.get_tree().get_nodes_in_group(UNLOCK):
 		(b as Button).text = unlock_text()
 		(b as Button).visible = FullGame.locked()
+		(b as Button).disabled = FullGame.buying()
 
 
 ## What the store said about the full game, which can come on the title too, since it is bought from there as well.
