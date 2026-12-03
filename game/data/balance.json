@@ -10,7 +10,8 @@
 	},
 	"start": {
 		"denarii": 20,
-		"rescue_worms": 15
+		"rescue_worms": 15,
+		"hour": 7
 	},
 	"market": {
 		"prize_bonus": 3.0,

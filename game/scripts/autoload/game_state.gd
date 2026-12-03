@@ -50,7 +50,7 @@ func new_game(name: String, dog: String, coat := "golden", dog_name := Dogs.DEFA
 
 
 func defaults() -> Dictionary:
-	return {"name": "", "seed": 1, "time": 0.0, "denarii": int(Data.num("start.denarii", 20)), "reputation": 0, "chapter": 1,
+	return {"name": "", "seed": 1, "time": Clock.at_hour(0.0, Data.num("start.hour", 7)), "denarii": int(Data.num("start.denarii", 20)), "reputation": 0, "chapter": 1,
 		"place": "harbour", "boat": "skiff", "boat_x": 150.0,
 		"gear": {"rod": "cane_rod", "line": "flax_line", "hook": "bronze_hook", "net": "", "traps": 2, "lamp": "", "bait_box": 1},
 		"bait": {"worm": 20}, "current_bait": "worm", "method": "line",
