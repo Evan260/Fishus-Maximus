@@ -1,0 +1,56 @@
+FISHUS MAXIMUS: GOOGLE PLAY LISTING TEXT, POLISH, pl-PL
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (30 of 30 characters)
+
+Fishus Maximus: Relaks z wędką
+
+
+SHORT DESCRIPTION (76 of 80 characters)
+
+Zatoka Neapolitańska, 72 r. n.e.: 60 rzymskich ryb, 12 legend i zero reklam.
+
+
+FULL DESCRIPTION (3,618 of 4,000 characters)
+
+Wujek zostawił ci swoją starą łódź. Zatoka jest pełna ryb.
+
+Fishus Maximus to przytulna gra wędkarska nad Zatoką Neapolitańską w 72 r. n.e., w małym portowym miasteczku, za którym wznosi się zielony, cichy Wezuwiusz. Wypływaj o świcie, patrz, jak ryby pływają pod twoją łodzią, i wyciągaj je jedną po drugiej. Rzymianie mieli bzika na punkcie ryb, a połów to dopiero początek: najpiękniejsze trzymaj żywe we własnym stawie, realizuj zamówienia miasta, a z reszty rób garum.
+
+Za darmo na start, jeden zakup za całą grę
+Pobierz Fishus Maximus za darmo i łów w porcie oraz na skalistym brzegu przez pierwsze dwa rozdziały. Jeden zakup odblokuje całą zatokę: hodowle ostryg w Jeziorze Lukryńskim, otwartą zatokę, morskie jaskinie Capri i głębiny u Przylądka Misenum, a do tego większe łodzie, więcej przynęt i sprzętu oraz większy staw. Twoje postępy zostają, grasz dalej. Żadnych reklam, nigdy, i nic więcej na sprzedaż.
+
+Z myślą o dotyku
+Przytrzymaj palec na wodzie i unieś go, by zarzucić, dotknij, by zaciąć, i przytrzymaj, by zwijać żyłkę. Przesuń palcem po wodzie w górę lub w dół, by ustawić głębokość przynęty, a żeby wiosłować, przytrzymaj strzałki po bokach ekranu. Celuj palcem siecią i trójzębem, a potem puść, by rzucić. Lekcje Starego Rufusa pokażą ci wszystko po kolei.
+
+Wędka, spławik i ryba, która walczy
+• Widok jest przecięty na linii wody, więc widzisz każdą rybę, którą łowisz: co podpływa obejrzeć przynętę, co ją skubie, a co w końcu bierze.
+• Poczekaj, aż spławik zniknie pod wodą, zatnij, a potem popuszczaj żyłkę, gdy ryba ucieka, i zwijaj, gdy odpoczywa. Duże ryby wyskakują nad wodę.
+• Każdy połów zawisa na malowanym lnianym banerze z wagą i klasą, a do tego z rozgwiazdą, jeśli to nowość w twoim dzienniku.
+• Cztery sposoby łowienia: wędka, wiklinowe pułapki na dnie morza, sieć rzutowa na ławicę i nocą trójząb w świetle lampy.
+• Delikatne łowienie w ustawieniach sprawia, że żyłka nie pęka, na spokojniejszy wieczór.
+
+Sześćdziesiąt gatunków ryb, wszystkie znane Rzymianom
+Barwena, dorada, mureny, ośmiornica, tuńczyk, miecznik i wiele innych, a każdy gatunek ma swoje łowiska, godziny, pory roku, pogodę i ulubioną przynętę. Dziennik zapisuje każdą złowioną rybę i twój rekord wagi dla każdego gatunku. Dwanaście legend pochodzi ze starych opowieści, od olbrzymiej ośmiornicy z Carteii po murenę tak starą, że reaguje na swoje imię. Wskazówki podsuwają mieszkańcy miasta.
+
+Własny staw
+Wykop staw rybny w skale przy plaży i powiększaj go, gdy otwierają się kolejne rozdziały. Dodaj skały, jaskinie dla muren, wodorosty, piasek, cień i źródło słodkiej wody. Karm ryby, patrz, jak rosną i się rozmnażają, i nadawaj imiona ulubieńcom. Zadzwoń dzwonem, a ryby z imionami podpłyną do przodu.
+
+Portowe miasteczko
+• Sprzedawaj połów na targu rybnym, gdzie najlepiej płacą za różnorodny połów.
+• Realizuj zamówienia z tablicy portowej i od sześciu stałych klientów z własnymi historiami, wśród nich Trimalchio i jego uczty.
+• Odnów wytwórnię garum wuja, kadź po kadzi, i rób sos, którym Rzymianie doprawiali wszystko.
+• Odkładaj na większą łódź, od wiosłowej łódki po dużą łódź z latarnią.
+
+Małe radości
+• Wybierz rasę, umaszczenie i imię psa. Pływa z tobą w łodzi, szczeka, gdy ryba bierze, i merda ogonem, gdy go głaszczesz.
+• Niech rybak łowi sam, a będzie łowił dalej, gdy ciebie nie ma.
+• Delfiny, wiosenny ciąg tuńczyków, lipcowe zawody Neptunaliów i wystawa stawów.
+• Spokojna muzyka harfy, plusk wody, mewy za dnia i cykady o zmierzchu.
+• 42 osiągnięcia, trzy miejsca zapisu i gra w 14 językach.
+
+Żadnych liczników czasu i żadnych porażek. Tylko spokojna rzymska zatoka i to, co dziś bierze.

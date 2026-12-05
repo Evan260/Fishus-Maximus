@@ -1,0 +1,67 @@
+FISHUS MAXIMUS: APP STORE LISTING TEXT, FRENCH (FRANCE), fr-FR
+
+For App Store Connect > Apps > Fishus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (27 of 30 characters)
+
+Fishus Maximus : Pêche cosy
+
+
+SUBTITLE (29 of 30 characters)
+
+La baie de Naples des Romains
+
+
+PROMOTIONAL TEXT (164 of 170 characters)
+
+Rame à l’aube dans la baie de Naples et regarde les poissons nager sous ta barque. 60 poissons romains, 12 légendes et un bassin à toi. Gratuit au départ, sans pub.
+
+
+DESCRIPTION (3,976 of 4,000 characters)
+
+Ton oncle t’a laissé sa vieille barque. La baie regorge de poissons.
+
+Fishus Maximus est un jeu de pêche cosy. En 72 apr. J.-C., dans un petit port de la baie de Naples, au pied d’un Vésuve vert et paisible, prends la mer à l’aube, regarde les poissons nager sous ta barque et remonte-les un par un. Les Romains raffolaient du poisson, et la pêche n’est qu’un début : garde les plus beaux vivants dans ton bassin, honore les commandes de la ville et fais du garum avec le reste.
+
+Gratuit pour commencer, un seul achat pour tout le jeu
+Télécharge Fishus Maximus gratuitement et pêche dans le port et sur la côte rocheuse durant les deux premiers chapitres. Un seul achat débloque toute la baie : les parcs à huîtres du lac Lucrin, le large, les grottes marines de Capri et les eaux profondes du cap Misène, avec des bateaux plus grands, plus d’appâts et de matériel, et un bassin plus vaste. Ta partie continue telle quelle. Aucune pub, jamais, et rien d’autre à acheter.
+
+Pensé pour le tactile
+Garde le doigt sur l’eau et lève-le pour lancer, touche pour ferrer et maintiens pour ramener. Glisse vers le haut ou le bas sur l’eau pour régler la profondeur de l’appât, et maintiens les flèches sur les côtés de l’écran pour ramer. Vise avec le doigt pour l’épervier et le trident, puis relâche pour lancer. Le vieux Rufus t’enseigne chaque geste au fil de ses leçons.
+
+Une canne, un bouchon et un poisson qui se défend
+• La vue est coupée au ras de l’eau : tu vois chaque poisson que tu pêches, celui qui vient voir ton appât, celui qui grignote et celui qui finit par mordre.
+• Attends que le bouchon s’enfonce, ferre, puis donne du fil quand le poisson tire et ramène quand il se repose. Les gros poissons bondissent hors de l’eau.
+• Chaque prise est suspendue à une bannière de lin peinte avec son poids et sa taille, et une étoile de mer si elle est nouvelle dans ton carnet.
+• Quatre façons de pêcher : la canne et la ligne, des casiers en osier posés sur le fond, l’épervier lancé sur un banc, et le trident la nuit, à la lueur de la lampe.
+• La pêche douce, dans les options, empêche la ligne de casser, pour une soirée plus calme.
+
+Soixante espèces de poissons, toutes connues des Romains
+Rouget, daurade royale, murène, poulpe, thon, espadon et bien d’autres, chacun avec ses lieux, ses heures, ses saisons, sa météo et son appât préféré. Ton carnet garde chaque poisson pêché et ton record de poids pour chacun. Douze légendes viennent des vieux récits, du poulpe géant de Carteia à une murène si vieille qu’elle répond à son nom. Les habitants te soufflent les indices.
+
+Un bassin à toi
+Creuse un bassin à poissons dans la roche près de la plage et agrandis-le au fil des chapitres. Ajoute des rochers, des grottes pour les murènes, des algues, du sable, de l’ombre et une source d’eau douce. Nourris tes poissons, regarde-les grandir et se reproduire, et baptise tes préférés. Sonne la cloche et ceux qui ont un nom viennent nager devant.
+
+La ville portuaire
+• Vends ta pêche au marché aux poissons, où une pêche variée rapporte le plus.
+• Honore les commandes du tableau du port et de six clients réguliers, chacun avec son histoire, dont Trimalchio et ses banquets.
+• Restaure la fabrique de garum de ton oncle, cuve après cuve, et prépare la sauce que les Romains mettaient partout.
+• Économise pour un plus grand bateau, de la barque à rames au grand bateau et sa lanterne.
+
+Petits bonheurs
+• Choisis la race, le pelage et le nom de ton chien. Il monte à bord, aboie quand ça mord et remue la queue quand tu le caresses.
+• Laisse le pêcheur pêcher seul : il continue même en ton absence.
+• Les dauphins, le passage des thons au printemps, le concours de pêche des Neptunales en juillet et le concours de bassins.
+• Une douce musique de harpe, le clapotis de l’eau, les mouettes le jour et les cigales au crépuscule.
+• 42 succès, trois sauvegardes, et 14 langues au choix.
+
+Pas de minuteur, pas d’échec. Juste une paisible baie romaine et ce qui mord aujourd’hui.
+
+
+KEYWORDS (98 of 100 characters)
+
+rome,antiquité,bateau,mer,pêcheur,appât,canne,aquarium,bassin,relaxant,idle,pixel,hors ligne,chien

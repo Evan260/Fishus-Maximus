@@ -1,0 +1,67 @@
+FISHUS MAXIMUS: APP STORE LISTING TEXT, PORTUGUESE (BRAZIL), pt-BR
+
+For App Store Connect > Apps > Fishus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (24 of 30 characters)
+
+Fishus Maximus: Pescaria
+
+
+SUBTITLE (24 of 30 characters)
+
+Pesca na Baía de Nápoles
+
+
+PROMOTIONAL TEXT (168 of 170 characters)
+
+Reme ao amanhecer pela Baía de Nápoles e veja os peixes nadando sob seu barco. Sessenta peixes romanos, doze lendas e um lago só seu. Grátis para começar, sem anúncios.
+
+
+DESCRIPTION (3,796 of 4,000 characters)
+
+Seu tio deixou o barco velho dele para você. A baía está cheia de peixes.
+
+Fishus Maximus é um jogo de pesca aconchegante na Baía de Nápoles em 72 d.C., numa pequena cidade portuária com o Vesúvio, verde e tranquilo, ao fundo. Saia remando ao amanhecer, veja os peixes nadando sob o seu barco e tire-os da água um a um. Os romanos eram loucos por peixe, e a pesca é só o começo: mantenha os melhores vivos no seu próprio lago de peixes, atenda aos pedidos da cidade e faça garum com o resto.
+
+Grátis para começar, uma única compra pelo jogo completo
+Baixe Fishus Maximus de graça e pesque no porto e na costa rochosa nos dois primeiros capítulos. Uma única compra desbloqueia a baía inteira: os bancos de ostras do Lago Lucrino, a baía aberta, as grutas marinhas de Capri e as águas profundas ao largo do Cabo Miseno, com barcos maiores, mais iscas e equipamento, e um lago maior. Seu jogo continua de onde parou. Sem anúncios, nunca, e nada mais à venda.
+
+Feito para o toque
+Mantenha o dedo na água e levante-o para lançar, toque para fisgar e segure para recolher. Deslize para cima ou para baixo na água para ajustar a profundidade da isca, e segure as setas nas laterais da tela para remar. Mire a tarrafa e o tridente com o dedo e solte para arremessar. As lições do velho Rufus mostram cada gesto na hora certa.
+
+Uma vara, uma boia e um peixe que briga
+• A visão corta a água bem na superfície, então você vê cada peixe que quer pescar: o que vem olhar sua isca, o que belisca e o que finalmente morde.
+• Espere a boia afundar, fisgue, dê linha enquanto o peixe corre e recolha enquanto ele descansa. Peixes grandes saltam para fora da água.
+• Cada peixe é pendurado num estandarte de linho pintado com seu peso e sua categoria, e com uma estrela-do-mar quando é novidade no seu diário de pesca.
+• Quatro jeitos de pescar: a vara e a linha, covos de vime no fundo do mar, a tarrafa sobre um cardume e o tridente à noite, à luz da lamparina.
+• O modo Pesca tranquila, nas opções, impede que a linha arrebente, para uma noite mais calma.
+
+Sessenta espécies de peixes, todas conhecidas dos romanos
+Salmonetes, douradas, moreias, polvos, atuns, espadartes e muito mais, cada um com seus lugares, horários, estações, clima e isca favorita. Seu diário de pesca guarda cada peixe que você pesca e seu melhor peso de cada um. Doze lendas vêm das histórias antigas, do polvo gigante de Carteia a uma moreia tão velha que atende pelo nome. Os moradores dão as pistas.
+
+Um lago só seu
+Cave um lago de peixes na rocha junto à praia e amplie-o conforme os capítulos se abrem. Coloque pedras, tocas para as moreias, algas, areia, sombra e uma nascente de água doce. Alimente seus peixes, veja-os crescer e se reproduzir, e dê nome aos seus favoritos. Toque o sino e os que têm nome nadam até a frente.
+
+A cidade portuária
+• Venda sua pesca no mercado de peixe, onde uma pesca variada rende mais.
+• Atenda aos pedidos do mural do porto e de seis clientes fiéis com histórias próprias, entre eles Trimalchio e seus banquetes.
+• Restaure a fábrica de garum do seu tio, tanque por tanque, e faça o molho que os romanos punham em tudo.
+• Junte dinheiro para um barco maior, do bote a remo ao barco grande com sua lanterna.
+
+Pequenas alegrias
+• Escolha a raça, a pelagem e o nome do seu cachorro. Ele vai no barco, late quando o peixe morde e abana o rabo quando você faz carinho.
+• Deixe o pescador pescando sozinho, e ele continua enquanto você está fora.
+• Golfinhos, a passagem dos atuns na primavera, o concurso de pesca da Netunália em julho e o concurso de lagos.
+• Música de harpa suave, o marulho da água, gaivotas de dia e cigarras ao entardecer.
+• 42 conquistas, três jogos salvos e 14 idiomas para jogar.
+
+Sem cronômetros e sem fracassos. Só uma baía romana tranquila e o que estiver mordendo hoje.
+
+
+KEYWORDS (100 of 100 characters)
+
+pescar,peixe,romano,barco,mar,vara,isca,aquário,lago,relaxante,idle,pixel,simulador,offline,cachorro

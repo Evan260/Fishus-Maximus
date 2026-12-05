@@ -1,0 +1,56 @@
+FISHUS MAXIMUS: GOOGLE PLAY LISTING TEXT, GERMAN, de-DE
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (27 of 30 characters)
+
+Fishus Maximus: Angel-Idyll
+
+
+SHORT DESCRIPTION (80 of 80 characters)
+
+Angle im Golf von Neapel 72 n. Chr.: 60 römische Fische, 12 Legenden, werbefrei.
+
+
+FULL DESCRIPTION (3,971 of 4,000 characters)
+
+Dein Onkel hat dir sein altes Boot vererbt. Die Bucht ist voller Fische.
+
+Fishus Maximus ist ein gemütliches Angelspiel am Golf von Neapel im Jahr 72 n. Chr., in einem kleinen Hafenstädtchen vor dem grünen, stillen Vesuv. Rudere im Morgengrauen hinaus, sieh die Fische unter deinem Boot schwimmen und hol sie einzeln ein. Die Römer waren verrückt nach Fisch, und der Fang ist erst der Anfang: Halte die schönsten lebend in deinem eigenen Teich, erfülle die Aufträge der Stadt und mach aus dem Rest Garum.
+
+Kostenlos starten, ein Kauf für das ganze Spiel
+Lade Fishus Maximus kostenlos herunter und angle in den ersten beiden Kapiteln im Hafen und an der Felsküste. Ein Kauf schaltet die ganze Bucht frei: die Austernbänke des Lucriner Sees, die offene Bucht, die Meereshöhlen von Capri und das tiefe Wasser vor Kap Misenum, mit größeren Booten, mehr Ködern und Ausrüstung und einem größeren Teich. Dein Spiel läuft nahtlos weiter. Niemals Werbung und sonst nichts zu kaufen.
+
+Für Touchscreens gemacht
+Halte den Finger auf das Wasser und heb ihn an, um auszuwerfen, tippe zum Anschlagen und halte gedrückt, um einzuholen. Wische auf dem Wasser auf und ab, um die Ködertiefe einzustellen, und halte zum Rudern die Pfeile links und rechts am Bildschirm. Ziele mit dem Finger mit Netz und Dreizack und lass los, um zu werfen. Der alte Rufus zeigt dir alles nach und nach.
+
+Rute, Schwimmer und ein Fisch, der sich wehrt
+• Die Ansicht ist an der Wasserlinie aufgeschnitten, also siehst du jeden Fisch, den du angelst: wer sich deinen Köder ansieht, wer knabbert und wer schließlich anbeißt.
+• Warte, bis der Schwimmer untergeht, schlag an, gib dann Schnur, während der Fisch flieht, und hol ein, während er ruht. Große Fische springen aus dem Wasser.
+• Jeder Fang hängt an einem bemalten Leinenbanner, mit Gewicht und Güteklasse und mit einem Seestern, wenn er neu in deinem Logbuch ist.
+• Vier Arten zu fischen: Rute und Schnur, Weidenreusen auf dem Meeresgrund, das Wurfnetz über einem Schwarm und nachts der Dreizack im Licht der Lampe.
+• Sanftes Angeln in den Einstellungen verhindert, dass die Schnur reißt, für einen ruhigeren Abend.
+
+Sechzig Fischarten, alle den Römern bekannt
+Rotbarbe, Goldbrasse, Muränen, Krake, Thunfisch, Schwertfisch und viele mehr, jede Art mit eigenen Plätzen, Uhrzeiten, Jahreszeiten, Wetter und Lieblingsköder. Dein Logbuch verzeichnet jeden gefangenen Fisch und dein Rekordgewicht für jede Art. Zwölf Legenden stammen aus alten Geschichten, vom riesigen Kraken von Carteia bis zu einer Muräne, die so alt ist, dass sie auf ihren Namen hört. Die Leute in der Stadt geben dir Hinweise.
+
+Ein eigener Teich
+Grab einen Fischteich in den Fels am Strand und vergrößere ihn, wenn sich neue Kapitel öffnen. Gib ihm Felsen, Höhlen für die Muränen, Algen, Sand, Schatten und eine Süßwasserquelle. Füttere deine Fische, sieh zu, wie sie wachsen und sich vermehren, und gib deinen Lieblingen Namen. Läute die Glocke, und die Fische mit Namen schwimmen nach vorn.
+
+Die Hafenstadt
+• Verkaufe deinen Fang auf dem Fischmarkt, wo ein abwechslungsreicher Fang am meisten bringt.
+• Erfülle Aufträge von der Hafentafel und von sechs Stammkunden mit eigenen Geschichten, darunter Trimalchio und seine Gelage.
+• Restauriere die Garum-Werke deines Onkels Becken für Becken und stell die Würzsoße her, die bei den Römern an alles kam.
+• Spar auf ein größeres Boot, vom Ruderboot bis zum großen Boot mit Laterne.
+
+Kleine Freuden
+• Wähle Rasse, Fell und Namen deines Hundes. Er fährt im Boot mit, bellt, wenn etwas anbeißt, und wedelt, wenn du ihn streichelst.
+• Lass den Fischer allein angeln, und er macht weiter, während du weg bist.
+• Delfine, der Thunfischzug im Frühling, der Neptunalia-Wettbewerb im Juli und die Teichschau.
+• Ruhige Harfenmusik, plätscherndes Wasser, Möwen am Tag und Zikaden in der Dämmerung.
+• 42 Erfolge, drei Spielstände und spielbar in 14 Sprachen.
+
+Keine Timer und kein Scheitern. Nur eine stille römische Bucht und das, was heute anbeißt.

@@ -1,0 +1,67 @@
+FISHUS MAXIMUS: APP STORE LISTING TEXT, TURKISH, tr
+
+For App Store Connect > Apps > Fishus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (28 of 30 characters)
+
+Fishus Maximus: Huzurlu Olta
+
+
+SUBTITLE (28 of 30 characters)
+
+Napoli Körfezi'nde balık tut
+
+
+PROMOTIONAL TEXT (162 of 170 characters)
+
+Şafakta Napoli Körfezi'ne kürek çek ve teknenin altında yüzen balıkları izle. Altmış Roma balığı, on iki efsane ve sana ait bir havuz. Ücretsiz başla, reklam yok.
+
+
+DESCRIPTION (3,635 of 4,000 characters)
+
+Amcan sana eski teknesini bıraktı. Körfez balık dolu.
+
+Fishus Maximus, MS 72'de Napoli Körfezi'nde, ardında yemyeşil ve sessiz Vezüv'ün yükseldiği küçük bir liman kasabasında geçen huzurlu bir balıkçılık oyunu. Şafakta kürek çek, teknenin altında yüzen balıkları izle ve onları tek tek yakala. Romalılar balığa bayılırdı ve av yalnızca başlangıç: en iyilerini kendi havuzunda canlı tut, kasabanın siparişlerini teslim et, kalanından garum yap.
+
+Ücretsiz başla, tek satın alımla oyunun tamamı
+Fishus Maximus'u ücretsiz indir ve ilk iki bölüm boyunca limanda ve kayalık kıyıda balık tut. Tek bir satın alım bütün körfezin kilidini açar: Lucrinus Gölü'nün istiridye yatakları, açık körfez, Capri deniz mağaraları ve Misenum Burnu açıklarındaki derin sular; üstüne daha büyük tekneler, daha fazla yem ve teçhizat ve daha geniş bir havuz. Oyunun kaldığı yerden devam eder. Hiçbir zaman reklam yok, satılan başka hiçbir şey de yok.
+
+Dokunmatik ekran için tasarlandı
+Atmak için parmağını suya bastır ve kaldır, kontra atmak için dokun, sarmak için basılı tut. Yemin derinliğini ayarlamak için suyun üzerinde yukarı ya da aşağı kaydır, kürek çekmek için ekranın iki yanındaki okları basılı tut. Ağı ve zıpkını parmağınla nişan al, fırlatmak için bırak. Yaşlı Rufus'un dersleri her birini sırası geldikçe gösterir.
+
+Bir kamış, bir şamandıra ve direnen bir balık
+• Görüntü su hizasından kesitli, böylece peşinde olduğun her balığı görürsün: yemine bakmaya geleni, kemireni ve sonunda yutanı.
+• Şamandıranın batmasını bekle, kontra at, sonra balık kaçarken ipi sal, dinlenirken sar. Büyük balıklar sudan havaya sıçrar.
+• Her av, ağırlığı ve derecesiyle boyalı bir keten sancağa asılır; av defterinde yeniyse yanına bir deniz yıldızı eklenir.
+• Dört av yöntemi: kamış ve ip, deniz dibine kurulan hasır sepetler, sürünün üzerine atılan serpme ağ ve geceleri kandil ışığında zıpkın.
+• Ayarlardaki Rahat avcılık ipin kopmasını önler, daha sakin bir akşam için.
+
+Altmış balık türü, hepsi Romalıların bildiği
+Barbunya, çipura, müren, ahtapot, orkinos, kılıç balığı ve daha niceleri; her birinin kendi yerleri, saatleri, mevsimleri, havası ve sevdiği yemi var. Av defterin tuttuğun her balığı ve her biri için en iyi ağırlığını saklar. On iki efsane eski hikâyelerden gelir: Carteia ahtapotundan, adı seslenilince gelecek kadar yaşlı bir mürene kadar. İpuçlarını kasaba halkı verir.
+
+Sana ait bir havuz
+Sahilin yanındaki kayaya bir balık havuzu kaz ve bölümler açıldıkça genişlet. Ona kayalar, mürenler için mağaralar, yosun, kum, gölge ve bir tatlı su kaynağı ekle. Balıklarını besle, büyüyüp çoğalmalarını izle ve en sevdiklerine ad ver. Zili çaldığında ad verdiğin balıklar öne yüzer.
+
+Liman kasabası
+• Avını balık pazarında sat; çeşitli bir av en iyi parayı getirir.
+• Liman panosundan ve her birinin kendi hikâyesi olan altı müdavim müşteriden gelen siparişleri teslim et; Trimalchio ve ziyafetleri de bunlardan biri.
+• Amcanın garum atölyesini havuz havuz restore et ve Romalıların her şeye döktüğü sosu yap.
+• Daha büyük bir tekne için para biriktir: kürekli kayıktan feneriyle büyük tekneye kadar.
+
+Küçük mutluluklar
+• Köpeğinin cinsini, tüyünü ve adını seç. Teknede seninle gelir, balık vurunca havlar, okşayınca kuyruk sallar.
+• Balıkçıyı kendi başına balık tutmaya bırak; sen yokken de işine devam eder.
+• Yunuslar, ilkbaharda orkinos göçü, temmuzda Neptunalia balık yarışması ve havuz yarışması.
+• Sakin arp müziği, kıyıya vuran dalgalar, gündüz martılar ve akşamüstü ağustosböcekleri.
+• 42 başarı, üç kayıt yuvası ve 14 dilde oynama imkânı.
+
+Zamanlayıcı yok, başarısızlık yok. Yalnızca sakin bir Roma körfezi ve bugün oltaya ne geliyorsa o.
+
+
+KEYWORDS (100 of 100 characters)
+
+roma,antik,tekne,deniz,balıkçılık,akvaryum,havuz,rahatlatıcı,idle,piksel,simülasyon,çevrimdışı,köpek

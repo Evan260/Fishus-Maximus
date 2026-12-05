@@ -1,0 +1,56 @@
+FISHUS MAXIMUS: GOOGLE PLAY LISTING TEXT, ITALIAN, it-IT
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (26 of 30 characters)
+
+Fishus Maximus: Pesca cozy
+
+
+SHORT DESCRIPTION (80 of 80 characters)
+
+Golfo di Napoli, 72 d.C.: pesca 60 pesci romani e 12 leggende. Senza pubblicità.
+
+
+FULL DESCRIPTION (3,936 of 4,000 characters)
+
+Tuo zio ti ha lasciato la sua vecchia barca. Il golfo è pieno di pesci.
+
+Fishus Maximus è un gioco di pesca cozy ambientato nel Golfo di Napoli nel 72 d.C., in una piccola città portuale con alle spalle il Vesuvio, verde e tranquillo. Esci a remi all'alba, guarda i pesci nuotare sotto la barca e tirali su uno a uno. I Romani andavano matti per il pesce, e la pesca è solo l'inizio: tieni vivi i più belli nella tua peschiera, completa gli ordini della città e fai il garum con il resto.
+
+Gratis per iniziare, un solo acquisto per il gioco completo
+Scarica Fishus Maximus gratis e pesca nel porto e lungo la scogliera nei primi due capitoli. Un solo acquisto sblocca tutto il golfo: gli allevamenti di ostriche del lago Lucrino, il mare aperto, le grotte marine di Capri e le acque profonde al largo di Capo Miseno, con barche più grandi, più esche e attrezzatura e una peschiera più ampia. La tua partita prosegue senza interruzioni. Niente pubblicità, mai, e nient'altro in vendita.
+
+Pensato per il touch
+Tieni il dito sull'acqua e sollevalo per lanciare, tocca per ferrare e tieni premuto per recuperare. Scorri in su o in giù sull'acqua per regolare la profondità dell'esca, e tieni premute le frecce ai lati dello schermo per remare. Mira con il dito la rete da lancio e il tridente, poi lascia andare per lanciare. Le lezioni del vecchio Rufus ti mostrano ogni mossa man mano.
+
+Una canna, un galleggiante e un pesce che lotta
+• La visuale è tagliata a pelo d'acqua, così vedi tutti i pesci sotto di te: chi si avvicina all'esca, chi mordicchia e chi alla fine abbocca.
+• Aspetta che il galleggiante vada sotto, ferra, poi dai lenza quando il pesce tira e recupera quando riposa. I pesci grandi saltano fuori dall'acqua.
+• Ogni cattura viene appesa a uno stendardo di lino dipinto con il suo peso e la sua taglia, e una stella marina quando è nuova nel tuo diario.
+• Quattro modi di pescare: canna e lenza, nasse di vimini posate sul fondale, la rete da lancio su un banco e il tridente di notte alla luce della lampada.
+• La pesca tranquilla, nelle impostazioni, impedisce alla lenza di spezzarsi, per una serata più rilassata.
+
+Sessanta specie di pesci, tutte note ai Romani
+Triglia, orata, murena, polpo, tonno, pesce spada e molti altri, ognuno con i suoi luoghi, orari, stagioni, condizioni meteo ed esca preferita. Il tuo diario conserva ogni pesce che catturi e il tuo peso migliore per ciascuno. Dodici leggende nascono dalle antiche storie, dal polpo gigante di Carteia a una murena così vecchia da rispondere al suo nome. Gli abitanti ti lasciano gli indizi.
+
+Una peschiera tutta tua
+Scava una peschiera nella roccia vicino alla spiaggia e allargala man mano che si aprono i capitoli. Aggiungi scogli, grotte per le murene, alghe, sabbia, ombra e una sorgente d'acqua dolce. Nutri i tuoi pesci, guardali crescere e riprodursi e dai un nome ai tuoi preferiti. Suona la campana e quelli con un nome nuotano in primo piano.
+
+La città portuale
+• Vendi il pescato al mercato del pesce, dove una pesca varia rende di più.
+• Completa gli ordini della bacheca del porto e di sei clienti abituali, ognuno con la sua storia, tra cui Trimalchio e i suoi banchetti.
+• Restaura la fabbrica del garum di tuo zio, vasca dopo vasca, e prepara la salsa che i Romani mettevano su tutto.
+• Risparmia per una barca più grande, dalla barca a remi alla barca grande con la sua lanterna.
+
+Piccole gioie
+• Scegli razza, manto e nome del tuo cane. Viaggia in barca con te, abbaia quando un pesce abbocca e scodinzola quando lo accarezzi.
+• Fai pescare il pescatore da solo: continua anche mentre sei via.
+• I delfini, il passo dei tonni in primavera, la gara di pesca dei Neptunalia a luglio e la mostra delle peschiere.
+• Dolce musica d'arpa, sciabordio dell'acqua, gabbiani di giorno e cicale al tramonto.
+• 42 traguardi, tre salvataggi e 14 lingue.
+
+Niente timer e nessun fallimento. Solo un tranquillo golfo romano e quello che abbocca oggi.

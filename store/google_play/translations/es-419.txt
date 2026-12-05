@@ -1,0 +1,56 @@
+FISHUS MAXIMUS: GOOGLE PLAY LISTING TEXT, SPANISH (LATIN AMERICA), es-419
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (30 of 30 characters)
+
+Fishus Maximus: Pesca en calma
+
+
+SHORT DESCRIPTION (80 of 80 characters)
+
+La bahía de Nápoles, año 72: pesca 60 peces romanos y 12 leyendas. Sin anuncios.
+
+
+FULL DESCRIPTION (3,976 of 4,000 characters)
+
+Tu tío te ha dejado su vieja barca. La bahía está llena de peces.
+
+Fishus Maximus es un juego de pesca acogedor en la bahía de Nápoles del año 72 d. C., en un pueblito portuario con el Vesubio, verde y tranquilo, detrás. Sal a remar al amanecer, mira cómo nadan los peces bajo tu barca y sácalos uno a uno. A los romanos les volvía locos el pescado, y la pesca es solo el principio: guarda vivos los mejores en tu propio estanque, cumple los pedidos del pueblo y haz garum con el resto.
+
+Gratis para empezar, un solo pago por el juego completo
+Descarga Fishus Maximus gratis y pesca en el puerto y la costa rocosa durante los dos primeros capítulos. Un solo pago desbloquea toda la bahía: los bancos de ostras del lago Lucrino, la bahía abierta, las cuevas marinas de Capri y las aguas profundas frente al cabo Miseno, con barcos más grandes, más cebos y aparejos, y un estanque más amplio. Tu partida sigue justo donde la dejaste. Sin anuncios, jamás, y nada más a la venta.
+
+Hecho para pantallas táctiles
+Mantén el dedo sobre el agua y levántalo para lanzar, toca para clavar y mantén presionado para recoger. Desliza arriba o abajo por el agua para ajustar la profundidad del cebo, y mantén presionadas las flechas laterales para remar. Apunta el esparavel y el tridente con el dedo y suelta para lanzarlos. Las lecciones del viejo Rufus te enseñan cada gesto sobre la marcha.
+
+Una caña, un flotador y un pez que se resiste
+• La vista corta el agua a ras de superficie: ves cada pez que quieres pescar: el que se acerca a mirar tu cebo, el que mordisquea y el que por fin pica.
+• Espera a que se hunda el flotador, clava, suelta sedal cuando el pez tire y recoge cuando descanse. Los peces grandes saltan fuera del agua.
+• Cada captura se cuelga en un estandarte de lino pintado con su peso y su categoría, y con una estrella de mar si es nueva en tu cuaderno de pesca.
+• Cuatro formas de pescar: la caña y el sedal, nasas de mimbre caladas en el fondo, el esparavel sobre un banco de peces y el tridente de noche, a la luz de la lámpara.
+• La opción Pesca tranquila, en los ajustes, evita que el sedal se rompa, para una tarde más relajada.
+
+Sesenta especies de peces, todas conocidas por los romanos
+Salmonetes, doradas, morenas, pulpos, atunes, peces espada y muchos más, cada uno con sus lugares, horas, estaciones, clima y cebo favorito. Tu cuaderno de pesca guarda cada pez que capturas y tu mejor peso de cada uno. Doce leyendas nacen de viejos relatos, desde el pulpo gigante de Carteia hasta una morena tan vieja que acude cuando la llaman por su nombre. La gente del pueblo da las pistas.
+
+Un estanque propio
+Excava un estanque en la roca junto a la playa y amplíalo según avanzan los capítulos. Ponle rocas, cuevas para las morenas, algas, arena, sombra y un manantial de agua dulce. Alimenta a tus peces, míralos crecer y reproducirse, y ponles nombre a tus favoritos. Toca la campana y los que tienen nombre acuden nadando al frente.
+
+El pueblo del puerto
+• Vende tus capturas en el mercado de pescado, donde una pesca variada se paga mejor.
+• Cumple los pedidos del tablón del puerto y de seis clientes habituales con historias propias, entre ellos Trimalchio y sus banquetes.
+• Restaura la fábrica de garum de tu tío, tanque a tanque, y elabora la salsa que los romanos le ponían a todo.
+• Ahorra para un barco más grande, desde la barca de remos hasta el barco grande con su farol.
+
+Pequeños placeres
+• Elige la raza, el pelaje y el nombre de tu perro. Va en la barca, ladra cuando pican y mueve la cola cuando lo acaricias.
+• Deja al pescador pescando solo, y seguirá con ello mientras no estás.
+• Delfines, el paso del atún en primavera, el concurso de pesca de las Neptunalias en julio y el concurso de estanques.
+• Música de arpa relajante, el chapoteo del agua, gaviotas de día y cigarras al atardecer.
+• 42 logros, tres partidas guardadas y 14 idiomas para jugar.
+
+Sin temporizadores y sin fracasos. Solo una tranquila bahía romana y lo que pique hoy.
