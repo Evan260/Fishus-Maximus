@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, SPANISH - SPAIN, spanish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Spanish - Spain.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (291 of 300 characters)
+
+Sal a pescar en la bahía de Nápoles del año 72 d. C. en la barquita de tu difunto tío. Busca sesenta especies de peces romanos, persigue doce leyendas, guarda vivos los mejores en tu propio estanque, vende el resto en el pueblo y deja que la barca pesque sola en una franja de tu escritorio.
+
+
+ABOUT THIS GAME
+
+[h2]Tu tío te ha dejado su vieja barca. La bahía está llena de peces.[/h2]
+
+Fishus Maximus es un juego de pesca acogedor en la bahía de Nápoles del año 72 d. C., en el mismo pueblo portuario que Mosaicus Maximus, con el Vesubio, verde y tranquilo, detrás. Sal a remar al amanecer, mira cómo nadan los peces bajo tu barca y sácalos uno a uno. A los romanos les volvía locos el pescado, y la pesca es solo el principio: guarda vivos los mejores en tu propio estanque, cumple los pedidos del pueblo y haz garum con el resto.
+
+[h2]Una caña, un flotador y un pez que se resiste[/h2]
+[list]
+[*]La vista corta el agua a ras de superficie, así que ves cada pez que quieres pescar: el que se acerca a mirar tu cebo, el que mordisquea y el que por fin pica.
+[*]Lanza, espera a que se hunda el flotador, clava, suelta sedal cuando el pez tire y recoge cuando descanse. Los peces grandes saltan fuera del agua.
+[*]Cada captura se cuelga en un estandarte de lino pintado con su peso y su categoría, y con una estrella de mar si es nueva en tu cuaderno de pesca.
+[*]Cuatro formas de pescar: la caña y el sedal, nasas de mimbre caladas en el fondo, el esparavel sobre un banco de peces y el tridente de noche, a la luz de la lámpara.
+[*]La opción Pesca tranquila, en los ajustes, evita que el sedal se rompa, para una tarde más relajada.
+[/list]
+
+[h2]Sesenta especies de peces, todas conocidas por los romanos[/h2]
+Salmonetes, doradas, morenas, pulpos, atunes, peces espada y muchos más, cada uno con sus lugares, horas, estaciones, clima y cebo favorito. Tu cuaderno de pesca guarda cada pez que capturas y tu mejor peso de cada uno. Doce leyendas nacen de viejos relatos, desde el pulpo gigante de Carteia y el salmonete que Tiberio vendió en subasta hasta una morena tan vieja que acude cuando la llaman por su nombre. La gente del pueblo da las pistas.
+
+[h2]Seis lugares a lo largo de la bahía[/h2]
+El puerto, la costa rocosa y sus cuevas, los bancos de ostras del lago Lucrino, la bahía abierta, las cuevas marinas de Capri y las aguas profundas frente al cabo Miseno. Cada uno es un largo tramo de costa dibujado en muchas capas, del amanecer a las estrellas, con lluvia, niebla, tormentas y, en raras noches despejadas, la aurora boreal.
+
+[h2]Un estanque propio[/h2]
+[list]
+[*]Excava un estanque en la roca junto a la playa de tu finca y amplíalo según avanzan los capítulos.
+[*]Ponle rocas, cuevas para las morenas, algas, arena, sombra y un manantial de agua dulce.
+[*]Alimenta a tus peces, míralos crecer y reproducirse, y ponles nombre a tus favoritos. Toca la campana y los que tienen nombre acuden nadando al frente.
+[*]Engalánalos con joyas del orfebre, pendientes incluidos, como hizo la abuela del emperador con su morena.
+[/list]
+
+[h2]El pueblo del puerto[/h2]
+[list]
+[*]Vende tus capturas en el mercado de pescado, donde una pesca variada se paga mejor.
+[*]Cumple los pedidos del tablón del puerto y de seis clientes habituales con historias propias, entre ellos Trimalchio y sus banquetes.
+[*]Restaura la fábrica de garum de tu tío, tanque a tanque, y elabora la salsa que los romanos echaban a todo.
+[*]Ahorra para un barco más grande en el taller del carpintero de ribera: desde la barca de remos hasta el barco pesquero, el velero y el barco grande con su farol.
+[/list]
+
+[h2]Hecho para acompañarte mientras trabajas[/h2]
+Deja que el pescador pesque solo y reduce el juego a una franja en la parte inferior de la pantalla. La barca se mece sobre su franja de agua y sigue pescando mientras trabajas, estudias o navegas.
+
+[h2]Pequeños placeres[/h2]
+[list]
+[*]Elige la raza, el pelaje y el nombre de tu perro. Va en la barca, ladra cuando pican y mueve la cola cuando lo acaricias.
+[*]Delfines, el paso del atún en primavera, el concurso de pesca de las Neptunalias en julio y el concurso de estanques.
+[*]Música de arpa relajante, el chapoteo del agua, gaviotas de día y cigarras al atardecer.
+[*]42 logros de Steam, tres partidas guardadas, compatibilidad total con mando y 14 idiomas para jugar.
+[/list]
+
+Sin temporizadores y sin fracasos. Solo una tranquila bahía romana y lo que pique hoy.

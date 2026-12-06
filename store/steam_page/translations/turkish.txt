@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, TURKISH, turkish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Turkish.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (265 of 300 characters)
+
+Rahmetli amcanın küçük teknesiyle MS 72'de Napoli Körfezi'nde balık tut. Altmış Roma balığına olta at, on iki efsanenin peşine düş, en iyilerini kendi havuzunda canlı tut, kalanını kasabada sat ve tekne masaüstünün kenarındaki bir şeritte kendi başına balık tutsun.
+
+
+ABOUT THIS GAME
+
+[h2]Amcan sana eski teknesini bıraktı. Körfez balık dolu.[/h2]
+
+Fishus Maximus, MS 72'de Napoli Körfezi'nde, ardında yemyeşil ve sessiz Vezüv'ün yükseldiği, Mosaicus Maximus ile aynı liman kasabasında geçen huzurlu bir balıkçılık oyunu. Şafakta kürek çek, teknenin altında yüzen balıkları izle ve onları tek tek yakala. Romalılar balığa bayılırdı ve av yalnızca başlangıç: en iyilerini kendi havuzunda canlı tut, kasabanın siparişlerini teslim et, kalanından garum yap.
+
+[h2]Bir kamış, bir şamandıra ve direnen bir balık[/h2]
+[list]
+[*]Görüntü su hizasından kesitli, böylece peşinde olduğun her balığı görürsün: yemine bakmaya geleni, kemireni ve sonunda yutanı.
+[*]Oltayı at, şamandıranın batmasını bekle, kontra at, sonra balık kaçarken ipi sal, dinlenirken sar. Büyük balıklar sudan havaya sıçrar.
+[*]Her av, ağırlığı ve derecesiyle boyalı bir keten sancağa asılır; av defterinde yeniyse yanına bir deniz yıldızı eklenir.
+[*]Dört av yöntemi: kamış ve ip, deniz dibine kurulan hasır sepetler, sürünün üzerine atılan serpme ağ ve geceleri kandil ışığında zıpkın.
+[*]Ayarlardaki Rahat avcılık ipin kopmasını önler, daha sakin bir akşam için.
+[/list]
+
+[h2]Altmış balık türü, hepsi Romalıların bildiği[/h2]
+Barbunya, çipura, müren, ahtapot, orkinos, kılıç balığı ve daha niceleri; her birinin kendi yerleri, saatleri, mevsimleri, havası ve sevdiği yemi var. Av defterin tuttuğun her balığı ve her biri için en iyi ağırlığını saklar. On iki efsane eski hikâyelerden gelir: dev Carteia ahtapotundan Tiberius'un açık artırmada sattığı barbunyaya, adı seslenilince gelecek kadar yaşlı bir mürene kadar. İpuçlarını kasaba halkı verir.
+
+[h2]Körfez boyunca altı yer[/h2]
+Liman, kayalık kıyı ve mağaraları, Lucrinus Gölü'nün istiridye yatakları, açık körfez, Capri deniz mağaraları ve Misenum Burnu açıklarındaki derin sular. Her biri, gün doğumundan yıldızlara kadar pek çok katmanla çizilmiş uzun bir kıyı şeridi; yağmuru, sisi, fırtınaları ve nadir açık gecelerde kuzey ışıklarıyla.
+
+[h2]Sana ait bir havuz[/h2]
+[list]
+[*]Arazindeki kumsalın yanında kayaya bir balık havuzu kaz ve bölümler açıldıkça genişlet.
+[*]Ona kayalar, mürenler için mağaralar, yosun, kum, gölge ve bir tatlı su kaynağı ekle.
+[*]Balıklarını besle, büyüyüp çoğalmalarını izle ve en sevdiklerine ad ver. Zili çaldığında ad verdiğin balıklar öne yüzer.
+[*]Onları kuyumcudan aldığın takılarla süsle, küpeler de dahil; tıpkı imparatorun büyükannesinin müreni için yaptığı gibi.
+[/list]
+
+[h2]Liman kasabası[/h2]
+[list]
+[*]Avını balık pazarında sat; çeşitli bir av en iyi parayı getirir.
+[*]Liman panosundan ve her birinin kendi hikâyesi olan altı müdavim müşteriden gelen siparişleri teslim et; Trimalchio ve ziyafetleri de bunlardan biri.
+[*]Amcanın garum atölyesini havuz havuz restore et ve Romalıların her şeye döktüğü sosu yap.
+[*]Tekne ustasında daha büyük bir tekne için para biriktir: kürekli kayıktan balıkçı teknesine, yelkenliye ve feneriyle büyük tekneye kadar.
+[/list]
+
+[h2]Çalışırken yanında açık kalsın diye[/h2]
+Balıkçıyı kendi başına balık tutmaya bırak ve oyunu ekranının altında bir şeride küçült. Tekne kendi su şeridinde sallanır ve sen çalışırken, ders çalışırken ya da internette gezinirken balık tutmaya devam eder.
+
+[h2]Küçük mutluluklar[/h2]
+[list]
+[*]Köpeğinin cinsini, tüyünü ve adını seç. Teknede seninle gelir, balık vurunca havlar, okşayınca kuyruk sallar.
+[*]Yunuslar, ilkbaharda orkinos göçü, temmuzda Neptunalia balık yarışması ve havuz yarışması.
+[*]Sakin arp müziği, kıyıya vuran dalgalar, gündüz martılar ve akşamüstü ağustosböcekleri.
+[*]42 Steam başarısı, üç kayıt yuvası, tam oyun kumandası desteği ve 14 dilde oynama imkânı.
+[/list]
+
+Zamanlayıcı yok, başarısızlık yok. Yalnızca sakin bir Roma körfezi ve bugün oltaya ne geliyorsa o.

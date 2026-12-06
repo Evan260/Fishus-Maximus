@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, POLISH, polish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Polish.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (279 of 300 characters)
+
+Łów ryby w Zatoce Neapolitańskiej w 72 r. n.e. z małej łodzi zmarłego wuja. Zarzucaj na sześćdziesiąt gatunków rzymskich ryb, poluj na dwanaście legend, najpiękniejsze trzymaj żywe we własnym stawie, resztę sprzedawaj w mieście i pozwól łodzi łowić samej na pasku wzdłuż pulpitu.
+
+
+ABOUT THIS GAME
+
+[h2]Wujek zostawił ci swoją starą łódź. Zatoka jest pełna ryb.[/h2]
+
+Fishus Maximus to przytulna gra wędkarska nad Zatoką Neapolitańską w 72 r. n.e., w tym samym portowym miasteczku co Mosaicus Maximus, u stóp zielonego, cichego Wezuwiusza. Wypływaj o świcie, patrz, jak ryby pływają pod twoją łodzią, i wyciągaj je jedną po drugiej. Rzymianie mieli bzika na punkcie ryb, a połów to dopiero początek: najpiękniejsze trzymaj żywe we własnym stawie, realizuj zamówienia miasta, a z reszty rób garum.
+
+[h2]Wędka, spławik i ryba, która walczy[/h2]
+[list]
+[*]Widok jest przecięty na linii wody, więc widzisz każdą rybę, którą łowisz: co podpływa obejrzeć przynętę, co ją skubie, a co w końcu bierze.
+[*]Zarzuć, poczekaj, aż spławik zniknie pod wodą, zatnij, a potem popuszczaj żyłkę, gdy ryba ucieka, i zwijaj, gdy odpoczywa. Duże ryby wyskakują nad wodę.
+[*]Każdy połów zawisa na malowanym lnianym banerze z wagą i klasą, a do tego z rozgwiazdą, jeśli to nowość w twoim dzienniku.
+[*]Cztery sposoby łowienia: wędka, wiklinowe pułapki na dnie morza, sieć rzutowa na ławicę i nocą trójząb w świetle lampy.
+[*]Delikatne łowienie w ustawieniach sprawia, że żyłka nie pęka, na spokojniejszy wieczór.
+[/list]
+
+[h2]Sześćdziesiąt gatunków ryb, wszystkie znane Rzymianom[/h2]
+Barwena, dorada, mureny, ośmiornica, tuńczyk, miecznik i wiele innych, a każdy gatunek ma swoje łowiska, godziny, pory roku, pogodę i ulubioną przynętę. Dziennik zapisuje każdą złowioną rybę i twój rekord wagi dla każdego gatunku. Dwanaście legend pochodzi ze starych opowieści, od olbrzymiej ośmiornicy z Carteii przez barwenę, którą Tyberiusz sprzedał na licytacji, po murenę tak starą, że reaguje na swoje imię. Wskazówki podsuwają mieszkańcy miasta.
+
+[h2]Sześć miejsc nad zatoką[/h2]
+Port, skalisty brzeg z jaskiniami, hodowle ostryg w Jeziorze Lukryńskim, otwarta zatoka, morskie jaskinie Capri i głębiny u Przylądka Misenum. Każde z nich to długi odcinek wybrzeża narysowany w wielu warstwach, od wschodu słońca po gwiazdy, z deszczem, mgłą, burzami, a w rzadkie pogodne noce z zorzą polarną.
+
+[h2]Własny staw[/h2]
+[list]
+[*]Wykop staw rybny w skale przy plaży w swojej posiadłości i powiększaj go, gdy otwierają się kolejne rozdziały.
+[*]Dodaj skały, jaskinie dla muren, wodorosty, piasek, cień i źródło słodkiej wody.
+[*]Karm ryby, patrz, jak rosną i się rozmnażają, i nadawaj imiona ulubieńcom. Zadzwoń dzwonem, a ryby z imionami podpłyną do przodu.
+[*]Przystrój je ozdobami od złotnika, nawet kolczykami, tak jak babka cesarza stroiła swoją murenę.
+[/list]
+
+[h2]Portowe miasteczko[/h2]
+[list]
+[*]Sprzedawaj połów na targu rybnym, gdzie najlepiej płacą za różnorodny połów.
+[*]Realizuj zamówienia z tablicy portowej i od sześciu stałych klientów z własnymi historiami, wśród nich Trimalchio i jego uczty.
+[*]Odnów wytwórnię garum wuja, kadź po kadzi, i rób sos, którym Rzymianie doprawiali wszystko.
+[*]Odkładaj na większą łódź u szkutnika: od wiosłowej łódki przez łódź rybacką i żaglówkę po dużą łódź z latarnią.
+[/list]
+
+[h2]Do grania obok pracy[/h2]
+Niech rybak łowi sam, a grę zmniejsz do paska u dołu ekranu. Łódź kołysze się na swoim pasku wody i łowi dalej, gdy pracujesz, uczysz się albo przeglądasz internet.
+
+[h2]Małe radości[/h2]
+[list]
+[*]Wybierz rasę, umaszczenie i imię psa. Pływa z tobą w łodzi, szczeka, gdy ryba bierze, i merda ogonem, gdy go głaszczesz.
+[*]Delfiny, wiosenny ciąg tuńczyków, lipcowe zawody wędkarskie Neptunaliów i wystawa stawów.
+[*]Spokojna muzyka harfy, plusk wody, mewy za dnia i cykady o zmierzchu.
+[*]42 osiągnięcia Steam, trzy miejsca zapisu, pełna obsługa kontrolerów i gra w 14 językach.
+[/list]
+
+Żadnych liczników czasu i żadnych porażek. Tylko spokojna rzymska zatoka i to, co dziś bierze.

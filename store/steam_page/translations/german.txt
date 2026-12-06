@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, GERMAN, german
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to German.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (298 of 300 characters)
+
+Angle im Jahr 72 n. Chr. im Golf von Neapel mit dem kleinen Boot deines verstorbenen Onkels. Wirf nach sechzig römischen Fischarten aus, jage zwölf Legenden, halte die schönsten lebend im eigenen Teich, verkaufe den Rest in der Stadt und lass das Boot in einer Leiste am Desktop-Rand allein angeln.
+
+
+ABOUT THIS GAME
+
+[h2]Dein Onkel hat dir sein altes Boot vererbt. Die Bucht ist voller Fische.[/h2]
+
+Fishus Maximus ist ein gemütliches Angelspiel am Golf von Neapel im Jahr 72 n. Chr., in derselben Hafenstadt wie Mosaicus Maximus, vor dem grünen, stillen Vesuv. Rudere im Morgengrauen hinaus, sieh die Fische unter deinem Boot schwimmen und hol sie einzeln ein. Die Römer waren verrückt nach Fisch, und der Fang ist erst der Anfang: Halte die schönsten lebend in deinem eigenen Teich, erfülle die Aufträge der Stadt und mach aus dem Rest Garum.
+
+[h2]Rute, Schwimmer und ein Fisch, der sich wehrt[/h2]
+[list]
+[*]Die Ansicht ist an der Wasserlinie aufgeschnitten, also siehst du jeden Fisch, den du angelst: wer sich deinen Köder ansieht, wer knabbert und wer schließlich anbeißt.
+[*]Wirf aus, warte, bis der Schwimmer untergeht, schlag an, gib dann Schnur, während der Fisch flieht, und hol ein, während er ruht. Große Fische springen aus dem Wasser.
+[*]Jeder Fang hängt an einem bemalten Leinenbanner, mit Gewicht und Güteklasse und mit einem Seestern, wenn er neu in deinem Logbuch ist.
+[*]Vier Arten zu fischen: Rute und Schnur, Weidenreusen auf dem Meeresgrund, das Wurfnetz über einem Schwarm und nachts der Dreizack im Licht der Lampe.
+[*]Sanftes Angeln in den Einstellungen verhindert, dass die Schnur reißt, für einen ruhigeren Abend.
+[/list]
+
+[h2]Sechzig Fischarten, alle den Römern bekannt[/h2]
+Rotbarbe, Goldbrasse, Muränen, Krake, Thunfisch, Schwertfisch und viele mehr, jede Art mit eigenen Plätzen, Uhrzeiten, Jahreszeiten, Wetter und Lieblingsköder. Dein Logbuch verzeichnet jeden gefangenen Fisch und dein Rekordgewicht für jede Art. Zwölf Legenden stammen aus alten Geschichten, vom riesigen Kraken von Carteia über die Rotbarbe, die Tiberius versteigern ließ, bis zu einer Muräne, die so alt ist, dass sie auf ihren Namen hört. Die Leute in der Stadt geben dir Hinweise.
+
+[h2]Sechs Orte entlang der Bucht[/h2]
+Der Hafen, die Felsküste mit ihren Höhlen, die Austernbänke des Lucriner Sees, die offene Bucht, die Meereshöhlen von Capri und das tiefe Wasser vor Kap Misenum. Jeder Ort ist ein langer Küstenabschnitt, in vielen Ebenen gezeichnet, vom Sonnenaufgang bis zu den Sternen, mit Regen, Nebel, Stürmen und in seltenen klaren Nächten dem Nordlicht.
+
+[h2]Ein eigener Teich[/h2]
+[list]
+[*]Grab auf deinem Landgut einen Fischteich in den Fels am Strand und vergrößere ihn, wenn sich neue Kapitel öffnen.
+[*]Gib ihm Felsen, Höhlen für die Muränen, Algen, Sand, Schatten und eine Süßwasserquelle.
+[*]Füttere deine Fische, sieh zu, wie sie wachsen und sich vermehren, und gib deinen Lieblingen Namen. Läute die Glocke, und die Fische mit Namen schwimmen nach vorn.
+[*]Schmücke sie mit Kostbarkeiten vom Goldschmied, Ohrringe eingeschlossen, so wie die Großmutter des Kaisers ihre Muräne.
+[/list]
+
+[h2]Die Hafenstadt[/h2]
+[list]
+[*]Verkaufe deinen Fang auf dem Fischmarkt, wo ein abwechslungsreicher Fang am meisten bringt.
+[*]Erfülle Aufträge von der Hafentafel und von sechs Stammkunden mit eigenen Geschichten, darunter Trimalchio und seine Gelage.
+[*]Restauriere die Garum-Werke deines Onkels Becken für Becken und stell die Würzsoße her, die bei den Römern an alles kam.
+[*]Spar beim Bootsbauer auf ein größeres Boot: vom Ruderboot über das Fischerboot und das Segelboot bis zum großen Boot mit Laterne.
+[/list]
+
+[h2]Gemacht, um neben deiner Arbeit zu laufen[/h2]
+Lass den Fischer allein angeln und verkleinere das Spiel zu einer Leiste am unteren Bildschirmrand. Das Boot schaukelt auf seinem Wasserstreifen und angelt weiter, während du arbeitest, lernst oder surfst.
+
+[h2]Kleine Freuden[/h2]
+[list]
+[*]Wähle Rasse, Fell und Namen deines Hundes. Er fährt im Boot mit, bellt, wenn etwas anbeißt, und wedelt, wenn du ihn streichelst.
+[*]Delfine, der Thunfischzug im Frühling, der Angelwettbewerb der Neptunalia im Juli und die Teichschau.
+[*]Ruhige Harfenmusik, plätscherndes Wasser, Möwen am Tag und Zikaden in der Dämmerung.
+[*]42 Steam-Erfolge, drei Spielstände, volle Controller-Unterstützung und spielbar in 14 Sprachen.
+[/list]
+
+Keine Timer und kein Scheitern. Nur eine stille römische Bucht und das, was heute anbeißt.

@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, PORTUGUESE - BRAZIL, brazilian
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Portuguese - Brazil.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (268 of 300 characters)
+
+Pesque na Baía de Nápoles em 72 d.C. no barquinho do seu falecido tio. Busque sessenta tipos de peixes romanos, cace doze lendas, mantenha os melhores vivos no seu próprio lago, venda o resto na cidade e deixe o barco pescar sozinho numa faixa da sua área de trabalho.
+
+
+ABOUT THIS GAME
+
+[h2]Seu tio deixou o barco velho dele para você. A baía está cheia de peixes.[/h2]
+
+Fishus Maximus é um jogo de pesca aconchegante na Baía de Nápoles em 72 d.C., na mesma cidade portuária de Mosaicus Maximus, com o Vesúvio, verde e tranquilo, ao fundo. Saia remando ao amanhecer, veja os peixes nadando sob o seu barco e tire-os da água um a um. Os romanos eram loucos por peixe, e a pesca é só o começo: mantenha os melhores vivos no seu próprio lago de peixes, atenda aos pedidos da cidade e faça garum com o resto.
+
+[h2]Uma vara, uma boia e um peixe que briga[/h2]
+[list]
+[*]A visão corta a água bem na superfície, então você vê cada peixe que quer pescar: o que vem olhar sua isca, o que belisca e o que finalmente morde.
+[*]Lance, espere a boia afundar, fisgue, dê linha enquanto o peixe corre e recolha enquanto ele descansa. Peixes grandes saltam para fora da água.
+[*]Cada peixe é pendurado num estandarte de linho pintado com seu peso e sua categoria, e com uma estrela-do-mar quando é novidade no seu diário de pesca.
+[*]Quatro jeitos de pescar: a vara e a linha, covos de vime no fundo do mar, a tarrafa sobre um cardume e o tridente à noite, à luz da lamparina.
+[*]O modo Pesca tranquila, nas opções, impede que a linha arrebente, para uma noite mais calma.
+[/list]
+
+[h2]Sessenta espécies de peixes, todas conhecidas dos romanos[/h2]
+Salmonetes, douradas, moreias, polvos, atuns, espadartes e muito mais, cada um com seus lugares, horários, estações, clima e isca favorita. Seu diário de pesca guarda cada peixe que você pesca e seu melhor peso de cada um. Doze lendas vêm das histórias antigas, do polvo gigante de Carteia e do salmonete que Tibério mandou leiloar até uma moreia tão velha que atende pelo nome. Os moradores dão as pistas.
+
+[h2]Seis lugares ao longo da baía[/h2]
+O porto, a costa rochosa e suas grutas, os bancos de ostras do Lago Lucrino, a baía aberta, as grutas marinhas de Capri e as águas profundas ao largo do Cabo Miseno. Cada um é um longo trecho de costa desenhado em muitas camadas, do nascer do sol às estrelas, com chuva, névoa, tempestades e, em raras noites de céu limpo, a aurora boreal.
+
+[h2]Um lago só seu[/h2]
+[list]
+[*]Cave um lago de peixes na rocha junto à praia da sua propriedade e amplie-o conforme os capítulos se abrem.
+[*]Coloque pedras, tocas para as moreias, algas, areia, sombra e uma nascente de água doce.
+[*]Alimente seus peixes, veja-os crescer e se reproduzir, e dê nome aos seus favoritos. Toque o sino e os que têm nome nadam até a frente.
+[*]Enfeite-os com joias do ourives, brincos incluídos, como a avó do imperador fez com sua moreia.
+[/list]
+
+[h2]A cidade portuária[/h2]
+[list]
+[*]Venda sua pesca no mercado de peixe, onde uma pesca variada rende mais.
+[*]Atenda aos pedidos do mural do porto e de seis clientes fiéis com histórias próprias, entre eles Trimalchio e seus banquetes.
+[*]Restaure a fábrica de garum do seu tio, tanque por tanque, e faça o molho que os romanos punham em tudo.
+[*]Junte dinheiro para um barco maior no construtor de barcos: do bote a remo ao barco de pesca, ao veleiro e ao barco grande com sua lanterna.
+[/list]
+
+[h2]Feito para ficar ao lado do seu trabalho[/h2]
+Deixe o pescador pescando sozinho e reduza o jogo a uma faixa na parte de baixo da tela. O barco balança na sua faixa de água e continua pescando enquanto você trabalha, estuda ou navega.
+
+[h2]Pequenas alegrias[/h2]
+[list]
+[*]Escolha a raça, a pelagem e o nome do seu cachorro. Ele vai no barco, late quando o peixe morde e abana o rabo quando você faz carinho.
+[*]Golfinhos, a passagem dos atuns na primavera, o concurso de pesca da Netunália em julho e o concurso de lagos.
+[*]Música de harpa suave, o marulho da água, gaivotas de dia e cigarras ao entardecer.
+[*]42 conquistas na Steam, três jogos salvos, suporte completo a controle e 14 idiomas para jogar.
+[/list]
+
+Sem cronômetros e sem fracassos. Só uma baía romana tranquila e o que estiver mordendo hoje.

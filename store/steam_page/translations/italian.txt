@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, ITALIAN, italian
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Italian.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (277 of 300 characters)
+
+Pesca nel Golfo di Napoli nel 72 d.C. dalla piccola barca del tuo defunto zio. Insidia sessanta specie di pesci romani, caccia dodici leggende, tieni vivi i più belli nella tua peschiera, vendi il resto in città e lascia che la barca peschi da sola in una striscia sul desktop.
+
+
+ABOUT THIS GAME
+
+[h2]Tuo zio ti ha lasciato la sua vecchia barca. Il golfo è pieno di pesci.[/h2]
+
+Fishus Maximus è un gioco di pesca cozy ambientato nel Golfo di Napoli nel 72 d.C., nella stessa città portuale di Mosaicus Maximus, con alle spalle il Vesuvio, verde e tranquillo. Esci a remi all'alba, guarda i pesci nuotare sotto la barca e tirali su uno a uno. I Romani andavano matti per il pesce, e la pesca è solo l'inizio: tieni vivi i più belli nella tua peschiera, completa gli ordini della città e fai il garum con il resto.
+
+[h2]Una canna, un galleggiante e un pesce che lotta[/h2]
+[list]
+[*]La visuale è tagliata a pelo d'acqua, così vedi tutti i pesci sotto di te: chi si avvicina all'esca, chi mordicchia e chi alla fine abbocca.
+[*]Lancia, aspetta che il galleggiante vada sotto, ferra, poi dai lenza quando il pesce tira e recupera quando riposa. I pesci grandi saltano fuori dall'acqua.
+[*]Ogni cattura viene appesa a uno stendardo di lino dipinto con il suo peso e la sua taglia, e una stella marina quando è nuova nel tuo diario.
+[*]Quattro modi di pescare: canna e lenza, nasse di vimini posate sul fondale, la rete da lancio su un banco e il tridente di notte alla luce della lampada.
+[*]La pesca tranquilla, nelle impostazioni, impedisce alla lenza di spezzarsi, per una serata più rilassata.
+[/list]
+
+[h2]Sessanta specie di pesci, tutte note ai Romani[/h2]
+Triglia, orata, murena, polpo, tonno, pesce spada e molti altri, ognuno con i suoi luoghi, orari, stagioni, condizioni meteo ed esca preferita. Il tuo diario conserva ogni pesce che catturi e il tuo peso migliore per ciascuno. Dodici leggende nascono dalle antiche storie, dal polpo gigante di Carteia alla triglia che Tiberio fece vendere all'asta, fino a una murena così vecchia da rispondere al suo nome. Gli abitanti ti lasciano gli indizi.
+
+[h2]Sei luoghi lungo il golfo[/h2]
+Il porto, la scogliera e le sue grotte, gli allevamenti di ostriche del lago Lucrino, il mare aperto, le grotte marine di Capri e le acque profonde al largo di Capo Miseno. Ognuno è un lungo tratto di costa disegnato su molti livelli, dall'alba alle stelle, con pioggia, nebbia, tempeste e, nelle rare notti serene, l'aurora boreale.
+
+[h2]Una peschiera tutta tua[/h2]
+[list]
+[*]Scava una peschiera nella roccia vicino alla spiaggia della tua tenuta e allargala man mano che si aprono i capitoli.
+[*]Aggiungi scogli, grotte per le murene, alghe, sabbia, ombra e una sorgente d'acqua dolce.
+[*]Nutri i tuoi pesci, guardali crescere e riprodursi e dai un nome ai tuoi preferiti. Suona la campana e quelli con un nome nuotano in primo piano.
+[*]Adornali con gli ornamenti dell'orafo, orecchini compresi, come fece la nonna dell'imperatore con la sua murena.
+[/list]
+
+[h2]La città portuale[/h2]
+[list]
+[*]Vendi il pescato al mercato del pesce, dove una pesca varia rende di più.
+[*]Completa gli ordini della bacheca del porto e di sei clienti abituali, ognuno con la sua storia, tra cui Trimalchio e i suoi banchetti.
+[*]Restaura la fabbrica del garum di tuo zio, vasca dopo vasca, e prepara la salsa che i Romani mettevano su tutto.
+[*]Risparmia per una barca più grande dal maestro d'ascia: dalla barca a remi alla barca da pesca, alla barca a vela e alla barca grande con la sua lanterna.
+[/list]
+
+[h2]Fatto per starti accanto mentre lavori[/h2]
+Lascia che il pescatore peschi da solo e riduci il gioco a una striscia sul fondo dello schermo. La barca dondola sulla sua fascia d'acqua e continua a pescare mentre lavori, studi o navighi.
+
+[h2]Piccole gioie[/h2]
+[list]
+[*]Scegli razza, manto e nome del tuo cane. Viaggia in barca con te, abbaia quando un pesce abbocca e scodinzola quando lo accarezzi.
+[*]I delfini, il passo dei tonni in primavera, la gara di pesca dei Neptunalia a luglio e la mostra delle peschiere.
+[*]Dolce musica d'arpa, sciabordio dell'acqua, gabbiani di giorno e cicale al tramonto.
+[*]42 traguardi di Steam, tre salvataggi, pieno supporto ai controller e 14 lingue.
+[/list]
+
+Niente timer e nessun fallimento. Solo un tranquillo golfo romano e quello che abbocca oggi.

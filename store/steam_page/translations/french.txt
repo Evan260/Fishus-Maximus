@@ -1,0 +1,61 @@
+FISHUS MAXIMUS: STEAM STORE PAGE TEXT, FRENCH, french
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to French.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (299 of 300 characters)
+
+Pêche dans la baie de Naples en 72 apr. J.-C. avec la petite barque de ton défunt oncle. Lance ta ligne pour soixante espèces de poissons romains, traque douze légendes, garde les plus beaux vivants dans ton bassin, vends le reste en ville et laisse la barque pêcher seule en bandeau sur ton bureau.
+
+
+ABOUT THIS GAME
+
+[h2]Ton oncle t’a laissé sa vieille barque. La baie regorge de poissons.[/h2]
+
+Fishus Maximus est un jeu de pêche cosy dans la baie de Naples en 72 apr. J.-C., dans la même ville portuaire que Mosaicus Maximus, au pied d’un Vésuve vert et paisible. Prends la mer à l’aube, regarde les poissons nager sous ta barque et remonte-les un par un. Les Romains raffolaient du poisson, et la pêche n’est qu’un début : garde les plus beaux vivants dans ton propre bassin, honore les commandes de la ville et fais du garum avec le reste.
+
+[h2]Une canne, un bouchon et un poisson qui se défend[/h2]
+[list]
+[*]La vue est coupée au ras de l’eau : tu vois chaque poisson que tu pêches, celui qui vient voir ton appât, celui qui grignote et celui qui finit par mordre.
+[*]Lance, attends que le bouchon s’enfonce, ferre, puis donne du fil quand le poisson tire et ramène quand il se repose. Les gros poissons bondissent hors de l’eau.
+[*]Chaque prise est suspendue à une bannière de lin peinte avec son poids et sa taille, et une étoile de mer si elle est nouvelle dans ton carnet.
+[*]Quatre façons de pêcher : la canne et la ligne, des casiers en osier posés sur le fond, l’épervier lancé sur un banc, et le trident la nuit, à la lueur de la lampe.
+[*]La pêche douce, dans les options, empêche la ligne de casser, pour une soirée plus calme.
+[/list]
+
+[h2]Soixante espèces de poissons, toutes connues des Romains[/h2]
+Rouget, daurade royale, murène, poulpe, thon, espadon et bien d’autres, chacun avec ses lieux, ses heures, ses saisons, sa météo et son appât préféré. Ton carnet garde chaque poisson pêché et ton record de poids pour chacun. Douze légendes viennent des vieux récits, du poulpe géant de Carteia au rouget que Tibère fit vendre aux enchères, en passant par une murène si vieille qu’elle répond à son nom. Les habitants te soufflent les indices.
+
+[h2]Six lieux le long de la baie[/h2]
+Le port, la côte rocheuse et ses grottes, les parcs à huîtres du lac Lucrin, le large, les grottes marines de Capri et les eaux profondes du cap Misène. Chacun est une longue portion de côte dessinée en de nombreuses couches, du lever du soleil aux étoiles, avec la pluie, la brume, les tempêtes et, par de rares nuits claires, les aurores boréales.
+
+[h2]Un bassin à toi[/h2]
+[list]
+[*]Creuse un bassin à poissons dans la roche près de la plage de ton domaine et agrandis-le au fil des chapitres.
+[*]Ajoute des rochers, des grottes pour les murènes, des algues, du sable, de l’ombre et une source d’eau douce.
+[*]Nourris tes poissons, regarde-les grandir et se reproduire, et baptise tes préférés. Sonne la cloche et ceux qui ont un nom viennent nager devant.
+[*]Orne-les de parures de chez l’orfèvre, boucles d’oreilles comprises, comme le fit la grand-mère de l’empereur pour sa murène.
+[/list]
+
+[h2]La ville portuaire[/h2]
+[list]
+[*]Vends ta pêche au marché aux poissons, où une pêche variée rapporte le plus.
+[*]Honore les commandes du tableau du port et de six clients réguliers, chacun avec son histoire, dont Trimalchio et ses banquets.
+[*]Restaure la fabrique de garum de ton oncle, cuve après cuve, et prépare la sauce que les Romains mettaient partout.
+[*]Économise pour un plus grand bateau chez le charpentier de marine : de la barque à rames au bateau de pêche, au voilier et au grand bateau avec sa lanterne.
+[/list]
+
+[h2]Fait pour tenir compagnie à ton travail[/h2]
+Laisse le pêcheur pêcher seul et réduis le jeu à un bandeau au bas de ton écran. La barque se balance sur sa bande d’eau et continue de pêcher pendant que tu travailles, étudies ou navigues sur le web.
+
+[h2]Petits bonheurs[/h2]
+[list]
+[*]Choisis la race, le pelage et le nom de ton chien. Il monte à bord, aboie quand ça mord et remue la queue quand tu le caresses.
+[*]Les dauphins, le passage des thons au printemps, le concours de pêche des Neptunales en juillet et le concours de bassins.
+[*]Une douce musique de harpe, le clapotis de l’eau, les mouettes le jour et les cigales au crépuscule.
+[*]42 succès Steam, trois sauvegardes, la prise en charge complète des manettes et 14 langues au choix.
+[/list]
+
+Pas de minuteur, pas d’échec. Juste une paisible baie romaine et ce qui mord aujourd’hui.
