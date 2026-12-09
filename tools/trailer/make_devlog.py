@@ -53,52 +53,52 @@ EPISODES = {
     "antony": {
         "folder": "dev_antony",
         "takes": [
-            "Day 6 of making a cozy Roman fishing game. Today I made the fish bite. Before, I just stuck them on the "
+            "Day 2 of making a cozy Roman fishing game. Today I made the fish bite. Before, I just stuck them on the "
             "hook. Like Mark Antony, the Roman general. He had divers put fish on his hook, to impress Cleopatra. She "
             "noticed. So the next day, her diver put one on first...",
-            "An already salted one. Follow for day 7.",
+            "An already salted one. Follow for day 3.",
         ],
         "shot": "dev_antony",
-        "title": "Day 6 of making a cozy Roman fishing game",
+        "title": "Day 2 of making a cozy Roman fishing game",
         "description": "Plutarch tells how Mark Antony had divers hang fish on his hook to impress Cleopatra, and how "
                        "the next day her diver hung a salted fish on it first.",
     },
     "nero": {
         "folder": "dev_nero",
         "takes": [
-            "Day 13 of making a cozy Roman fishing game. Today I added nets. You throw them over a shoal. Then I read "
+            "Day 3 of making a cozy Roman fishing game. Today I added nets. You throw them over a shoal. Then I read "
             "that the emperor Nero fished with a golden net, pulled with purple and scarlet ropes. So I made the net "
             "gold.",
-            "It sank. Follow for day 14.",
+            "It sank. Follow for day 4.",
         ],
         "shot": "dev_nero",
-        "title": "Day 13 of making a cozy Roman fishing game",
+        "title": "Day 3 of making a cozy Roman fishing game",
         "description": "Suetonius writes that the emperor Nero fished with a golden net drawn by purple and scarlet "
                        "cords. So I made the net gold.",
     },
     "ray": {
         "folder": "dev_ray",
         "takes": [
-            "Day 24 of making a cozy Roman fishing game. Today I added the numbing ray. It's a real fish, and it gives "
+            "Day 4 of making a cozy Roman fishing game. Today I added the numbing ray. It's a real fish, and it gives "
             "you an electric shock. A Roman doctor prescribed it for headaches. You put the live ray on your head, "
             "until your head goes numb.",
-            "He says it's working. Follow for day 25.",
+            "He says it's working. Follow for day 5.",
         ],
         "shot": "dev_ray",
-        "title": "Day 24 of making a cozy Roman fishing game",
+        "title": "Day 4 of making a cozy Roman fishing game",
         "description": "In AD 47 the Roman doctor Scribonius Largus wrote that a live electric ray, laid on the head "
                        "until it goes numb, cures a headache.",
     },
     "orata": {
         "folder": "dev_orata",
         "takes": [
-            "Day 37 of making a cozy Roman fishing game. Today I added oyster beds. Oyster farming was invented right "
+            "Day 5 of making a cozy Roman fishing game. Today I added oyster beds. Oyster farming was invented right "
             "here, by a Roman called Orata. He was so good at it, people joked he could grow oysters on his roof. So "
             "I grew oysters on the roof.",
-            "The boat sits a bit lower now. Follow for day 38.",
+            "The boat sits a bit lower now. Follow for day 6.",
         ],
         "shot": "dev_orata",
-        "title": "Day 37 of making a cozy Roman fishing game",
+        "title": "Day 5 of making a cozy Roman fishing game",
         "description": "Sergius Orata laid the first oyster beds in the Lucrine Lake by Naples, and the orator Crassus "
                        "joked that he could grow oysters on his roof tiles.",
     },
@@ -233,8 +233,8 @@ def write_text(episode, folder):
     following = int(day) + 1
     (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
     (folder / "description.txt").write_text(
-        f"{episode['description']} Fishus Maximus is a cozy Roman fishing game on the Bay of Naples. Follow for day "
-        f"{following}.\n\nWishlist on Steam: [STEAM LINK]\n\n{MUSIC_CREDIT}\n\n{TAGS}\n", encoding="utf-8")
+        f"{episode['description']} Fishus Maximus is a cozy Roman fishing game coming to Steam. Follow for day "
+        f"{following}.\n\n{MUSIC_CREDIT}\n\n{TAGS}\n", encoding="utf-8")
 
 
 def main():

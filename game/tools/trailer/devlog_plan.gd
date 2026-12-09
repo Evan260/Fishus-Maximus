@@ -30,8 +30,8 @@ const DAY_1 := {
 	"end": "2:Follow",
 }
 const ANTONY := {
-	"day": 6,
-	"follow": "Follow for day 7",
+	"day": 2,
+	"follow": "Follow for day 3",
 	"gaps": [1.9],
 	"place": "harbour",
 	"pops": [
@@ -44,8 +44,8 @@ const ANTONY := {
 	"end": "1:Follow",
 }
 const NERO := {
-	"day": 13,
-	"follow": "Follow for day 14",
+	"day": 3,
+	"follow": "Follow for day 4",
 	"gaps": [1.6],
 	"place": "open_bay",
 	"pops": [
@@ -56,8 +56,8 @@ const NERO := {
 	"end": "1:Follow",
 }
 const RAY := {
-	"day": 24,
-	"follow": "Follow for day 25",
+	"day": 4,
+	"follow": "Follow for day 5",
 	"gaps": [1.6],
 	"place": "open_bay",
 	"pops": [
@@ -69,8 +69,8 @@ const RAY := {
 	"end": "1:Follow",
 }
 const ORATA := {
-	"day": 37,
-	"follow": "Follow for day 38",
+	"day": 5,
+	"follow": "Follow for day 6",
 	"gaps": [1.8],
 	"place": "lucrine",
 	"pops": [

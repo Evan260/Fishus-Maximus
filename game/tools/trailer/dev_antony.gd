@@ -1,5 +1,5 @@
 extends "res://tools/trailer/devlog_act.gd"
-## Day 6: a bream swims up and takes the bait, then hangs stiff on the hook as if somebody had put it there. After the
+## Day 2: a bream swims up and takes the bait, then hangs stiff on the hook as if somebody had put it there. After the
 ## story of Antony and Cleopatra the float goes under again, and the line comes up with a salted fish on it.
 
 const FISH := "bream"

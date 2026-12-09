@@ -1,5 +1,5 @@
 extends "res://tools/trailer/devlog_act.gd"
-## Day 13: a net thrown over a shoal of sardines and hauled in, then Nero's golden net on its purple and scarlet ropes,
+## Day 3: a net thrown over a shoal of sardines and hauled in, then Nero's golden net on its purple and scarlet ropes,
 ## which lands with a glint and on its cue sinks like the gold it is.
 
 const NET := "res://assets/art/props/net.png"

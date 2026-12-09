@@ -1,5 +1,5 @@
 extends "res://tools/trailer/devlog_act.gd"
-## Day 37: the view goes down to the Lucrine Lake's bed as oysters appear on it, comes back up to the boat, then oysters
+## Day 5: the view goes down to the Lucrine Lake's bed as oysters appear on it, comes back up to the boat, then oysters
 ## pile up on the cabin roof one by one until the boat settles lower in the water.
 
 const OYSTER := "oyster"

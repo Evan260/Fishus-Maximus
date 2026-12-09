@@ -1,5 +1,5 @@
 extends "res://tools/trailer/devlog_act.gd"
-## Day 24: a numbing ray glides in under the boat and crackles, then leaps out of the water onto the fisherman's head,
+## Day 4: a numbing ray glides in under the boat and crackles, then leaps out of the water onto the fisherman's head,
 ## where it goes on shocking him while he sits there, perfectly still, saying it works.
 
 const RAY := "numbing_ray"
