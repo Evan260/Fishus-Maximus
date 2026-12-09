@@ -494,6 +494,49 @@ func _shot_night_harbour() -> void:
 	await _open("coast", {"place": "harbour", "hour": "21.5", "weather": "clear", "no-hud": "", "at": "330", "aurora": ""})
 
 
+# The dev logs --------------------------------------------------------------
+# Each opens the coast and hands it to its episode's script, which acts on the narrator's words; tools/trailer/
+# make_devlog.py records them with --voice and --episode.
+
+func _shot_dev_day1() -> void:
+	_early_game()
+	await _open("coast", {"place": "harbour", "hour": "9", "weather": "clear", "no-hud": "", "at": "300"})
+	_dev_act("day_one")
+
+
+func _shot_dev_antony() -> void:
+	_early_game()
+	await _open("coast", {"place": "rocky_shore", "hour": "10", "weather": "clear", "no-hud": "", "at": "300"})
+	_dev_act("antony")
+
+
+func _shot_dev_nero() -> void:
+	_late_game()
+	Game.state["boat"] = "fishing_boat"
+	await _open("coast", {"place": "open_bay", "hour": "11", "weather": "clear", "no-hud": "", "at": "300"})
+	_dev_act("nero")
+
+
+func _shot_dev_ray() -> void:
+	_late_game()
+	Game.state["boat"] = "fishing_boat"
+	await _open("coast", {"place": "open_bay", "hour": "17.2", "weather": "clear", "no-hud": "", "at": "500"})
+	_dev_act("ray")
+
+
+func _shot_dev_orata() -> void:
+	_late_game()
+	Game.state["boat"] = "fishing_boat"
+	await _open("coast", {"place": "lucrine", "hour": "11", "weather": "clear", "no-hud": "", "at": "620"})
+	_dev_act("orata")
+
+
+func _dev_act(episode: String) -> void:
+	_hide_shore_hud()
+	_hold_on_boat()
+	add_child(load("res://tools/trailer/dev_%s.gd" % episode).new())
+
+
 # The phone stores' screenshots ---------------------------------------------
 
 ## A still for tools/phone/make_store_art.py, with the interface: the late game opened on the screen and place the
