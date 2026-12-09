@@ -69,7 +69,7 @@ Seven vertical shorts for YouTube Shorts, Instagram Reels and TikTok, made the s
 - The shots are recorded at six screen pixels to the game pixel, a view 180 game pixels wide and 320 tall. The game would draw a window of a phone's shape at two, so `shots.gd` fits the view itself (`TALL_ZOOM`) and keeps the boat in the middle of it.
 - `dawn`, `cast`, `pond` and `endcard` are the trailer's own shots recorded again in the tall frame. The strip is recorded 1080 pixels wide at three screen pixels to the game pixel, over the middle of the desktop enlarged to fill the frame.
 - Every short but `cozy_sounds` plays "Adventure Begins" under the shots' own sounds. The dog's bark and yips and the cicadas are left out, as in the trailer.
-- Each finished short goes to `marketing/recordings/videos/short_<name>/` with an `.mp4` copy, beside its `title.txt`, `description.txt` and `thumbnail.png`, a frame of the short with its caption.
+- Each finished short goes to `marketing/recordings/videos/ads/short_<name>/` with an `.mp4` copy, beside its `title.txt`, `description.txt` and `thumbnail.png`, a frame of the short with its caption.
 
 ## The Google Play video
 

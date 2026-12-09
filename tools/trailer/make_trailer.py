@@ -104,7 +104,7 @@ SHORTS = {
 }
 for _cut, (_folder, _shots) in SHORTS.items():
     CUTS[_cut] = {"shots": _shots, "size": (1080, 1920), "dir": WORK / "short_shots",
-                  "out": VIDEOS / f"short_{_folder}" / f"short_{_folder}.avi"}
+                  "out": VIDEOS / "ads" / f"short_{_folder}" / f"short_{_folder}.avi"}
 
 
 def godot(args, size):
