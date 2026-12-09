@@ -51,7 +51,7 @@ EPISODES = {
                        "stopped the emperor Caligula's ship in AD 41. So I added one.",
     },
     "antony": {
-        "folder": "dev_antony",
+        "folder": "dev_day_2",
         "takes": [
             "Day 2 of making a cozy Roman fishing game. Today I made the fish bite. Before, I just stuck them on the "
             "hook. Like Mark Antony, the Roman general. He had divers put fish on his hook, to impress Cleopatra. She "
@@ -64,7 +64,7 @@ EPISODES = {
                        "the next day her diver hung a salted fish on it first.",
     },
     "nero": {
-        "folder": "dev_nero",
+        "folder": "dev_day_3",
         "takes": [
             "Day 3 of making a cozy Roman fishing game. Today I added nets. You throw them over a shoal. Then I read "
             "that the emperor Nero fished with a golden net, pulled with purple and scarlet ropes. So I made the net "
@@ -77,7 +77,7 @@ EPISODES = {
                        "cords. So I made the net gold.",
     },
     "ray": {
-        "folder": "dev_ray",
+        "folder": "dev_day_4",
         "takes": [
             "Day 4 of making a cozy Roman fishing game. Today I added the numbing ray. It's a real fish, and it gives "
             "you an electric shock. A Roman doctor prescribed it for headaches. You put the live ray on your head, "
@@ -90,7 +90,7 @@ EPISODES = {
                        "until it goes numb, cures a headache.",
     },
     "orata": {
-        "folder": "dev_orata",
+        "folder": "dev_day_5",
         "takes": [
             "Day 5 of making a cozy Roman fishing game. Today I added oyster beds. Oyster farming was invented right "
             "here, by a Roman called Orata. He was so good at it, people joked he could grow oysters on his roof. So "
