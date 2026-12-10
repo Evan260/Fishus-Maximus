@@ -16,7 +16,7 @@ var _asking := false
 
 
 static func open() -> RestoreBox:
-	var list := Ui.window("Restore purchase", WIDTH, 168)
+	var list := Ui.window("Restore purchase", WIDTH, 150)
 	var box := RestoreBox.new()
 	box.add_theme_constant_override("separation", 4)
 	list.add_child(box)

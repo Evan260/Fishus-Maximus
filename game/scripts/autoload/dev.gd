@@ -89,7 +89,7 @@ func _take_shot(path: String, last: bool) -> void:
 
 ## Opens a window by name: logbook, logbook:FISH (its page), achievements, settings or settings:TAB, board or board:FISH
 ## (with an order for that fish first), client,
-## garum, pond (on the shore), hold (the full-hold choice), restore (the website's Restore purchase), and on the title new_game, load, or delete,
+## garum, pond (on the shore), hold (the full-hold choice), restore (the website's Restore purchase), demo_end (the demo's end card), and on the title new_game, load, or delete,
 ## which leaves slot 1 waiting for the word typed, deleting nothing.
 func open_panel(window: String) -> void:
 	if window in ["logbook", "achievements"]:
@@ -122,6 +122,8 @@ func open_panel(window: String) -> void:
 		PondPanel.open(Nav.current.pond)
 	elif window == "hold":
 		HoldChoice.ask({"fish": "bream", "pounds": 2.4})
+	elif window == "demo_end":
+		DemoEnd.open()
 	elif window == "restore":
 		if FullGame.website():
 			RestoreBox.open()
