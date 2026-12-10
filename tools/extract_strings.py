@@ -28,7 +28,7 @@ LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 ENGINE_LINE = re.compile(r"Audio\.|AudioServer|get_node|res://|user://|push_|print|has_method|connect\(|add_theme|"
                          r"set_stylebox|get_stylebox|set_color|set_constant|set_icon|set_font|set_type_variation|find_children|Engine\.|"
                          r"\.bus\b|path_join|InputMap|is_action|load\(|\.name = |Dev\.|has_node|has_meta|set_meta|get_meta|"
-                         r"find_child|Seeds\.rng|\bOS\.")
+                         r"find_child|Seeds\.rng|\bOS\.|\.request\(")
 # Names that stay as they are in every language: the game's own, the default names, theme names and buses, and the
 # words of the title's box for Google Play's reviewer code, which only the reviewers see.
 KEEP = {"Fishus Maximus", "FISHUS MAXIMUS", "Steam", "Marcus", "Fidus", "Aurata", "Hortensia", "Heading", "Title",
