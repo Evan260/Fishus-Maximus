@@ -10,7 +10,8 @@ Usage:
   Add --cut=NAME to any of these for one of the shorts named in SHORTS below, whose shots are recorded in a tall
   1080x1920 frame, the game drawn six screen pixels to the game pixel, or --cut=play_store for the Google Play video,
   recorded at 1920x1080 with the phone's interface (--phone), its taps shown as a fingertip, or --cut=app_store for
-  the App Store listing's preview, the same shortened to Apple's half minute at the 1920x886 it takes.
+  the App Store listing's preview, the same shortened to Apple's half minute at the 1920x886 it takes, or --cut=website
+  for the trailer with an end card for slowsundaygames.com.
 
 Each finished video goes to its own folder in marketing/recordings/videos/, beside its title, description and
 thumbnail; the shot frames it is cut from are kept in marketing/recordings/content/, the trailer's in trailer_shots/,
@@ -80,6 +81,8 @@ CUTS = {
     "trailer": {"shots": ["dawn", "cast", "rocky", "capri", "misenum", "wreck", "night", "logbook", "town", "boatwright", "sail",
                           "dog", "pond", "strip", "endcard"],
                 "size": (1920, 1080), "dir": WORK / "trailer_shots", "out": VIDEOS / "steam_trailer" / "steam_trailer.avi"},
+    # The trailer again for slowsundaygames.com, whose end card sends people to the website instead of Steam.
+    "website": {"size": (1920, 1080), "dir": WORK / "trailer_shots", "out": VIDEOS / "website_trailer" / "website_trailer.avi"},
     # The Google Play listing's video shows the game as a phone gives it, and nothing a phone does not have.
     "play_store": {"shots": ["cast", "capri", "night", "logbook", "town", "boatwright", "dog", "pond", "endcard"],
                    "size": (1920, 1080), "dir": WORK / "phone_shots", "flags": ["--phone"],
@@ -92,6 +95,7 @@ CUTS = {
                   "size": (1920, 888), "dir": WORK / "app_store_shots", "flags": ["--phone"],
                   "out": VIDEOS / "app_store_preview" / "app_store_preview.png"},
 }
+CUTS["website"]["shots"] = CUTS["trailer"]["shots"]
 # The shorts are all recorded in the tall frame and share their shots: cut name, its folder and its shots.
 SHORTS = {
     "legend": ("legend", ["legend", "endcard"]),
