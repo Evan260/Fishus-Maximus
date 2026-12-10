@@ -3,12 +3,11 @@ Windows also gets the launcher that opens a game with everything unlocked, which
 Godot's .zip with the .app inside, which keeps the app's file permissions; it is copied as it is to ~/MacShare/Fishus
 Maximus/ when that folder exists, for testing on a Mac. --demo builds the free demo instead, the same project exported
 with the demo presets, into builds/<platform>-demo/, with no launcher. --website builds the copy sold on
-slowsundaygames.com, which plays as the demo until it is bought there, for Windows and macOS only, into
+slowsundaygames.com, which plays as the demo until it is bought there, for Windows, macOS and Linux, into
 builds/<platform>-website/, with no launcher; its Windows build uses Godot's own engine, since the trimmed one has no
 TLS for the store's HTTPS.
 
-Usage: python tools/export.py [windows] [macos] [linux] [--demo | --website]   (no names builds all three, or both
-with --website; GODOT may name the Godot console exe, otherwise the WinGet install is used)
+Usage: python tools/export.py [windows] [macos] [linux] [--demo | --website]   (no names builds all three; GODOT may name the Godot console exe, otherwise the WinGet install is used)
 """
 import os
 import shutil
@@ -37,6 +36,7 @@ DEMO_PLATFORMS = {
 WEBSITE_PLATFORMS = {
     "windows": ("Windows website", f"{GAME}.exe"),
     "macos": ("macOS website", f"{GAME}.zip"),
+    "linux": ("Linux website", f"{GAME}.x86_64"),
 }
 MAC_SHARE = Path.home() / "MacShare" / GAME
 LAUNCHER_NAME = f"{GAME} - everything unlocked.bat"
