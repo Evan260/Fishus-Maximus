@@ -146,12 +146,19 @@ static func _gameplay(page: VBoxContainer) -> void:
 	_toggle(page, "Gentle fishing: lines never snap", "gentle")
 	if not Windowing.phone:
 		_toggle(page, "Flash the taskbar when something needs you", "notifications")
-	# A new phone, or the game installed again, learns of the purchase from the store.
+	# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 	if FullGame.locked():
-		Ui.setting(page, "Already bought the full game?", "Restore purchase", func(): FullGame.restore(), WIDTH)
+		Ui.setting(page, "Already bought the full game?", "Restore purchase", _restore, WIDTH)
 	# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 	if Windowing.phone:
 		Ui.setting(page, "Privacy policy", "Open", func(): open_url.call(String(Data.value("privacy_policy", ""))), WIDTH)
+
+
+static func _restore() -> void:
+	if FullGame.website():
+		RestoreBox.open()
+	else:
+		FullGame.restore()
 
 
 ## The reminders a phone sends while the game is put away, off until the player taps Allow; the phone is only asked

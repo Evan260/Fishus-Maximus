@@ -45,6 +45,9 @@ func _ready() -> void:
 	# --panel=NAME (at --panel-at seconds) opens that window, for screenshots.
 	if args.has("panel"):
 		get_tree().create_timer(float(args.get("panel-at", "1.0"))).timeout.connect(open_panel.bind(args["panel"]))
+	# --type=TEXT types into the focused field at --type-at seconds, each | pressing Enter and waiting --type-gap seconds.
+	if args.has("type"):
+		get_tree().create_timer(float(args.get("type-at", "2.0"))).timeout.connect(_type.bind(args["type"]))
 	if args.has("achievement"):
 		get_tree().create_timer(float(args.get("achievement-at", "1.0"))).timeout.connect(_show_achievement)
 	if args.has("quit") and _shots.is_empty():
@@ -86,7 +89,7 @@ func _take_shot(path: String, last: bool) -> void:
 
 ## Opens a window by name: logbook, logbook:FISH (its page), achievements, settings or settings:TAB, board or board:FISH
 ## (with an order for that fish first), client,
-## garum, pond (on the shore), hold (the full-hold choice), and on the title new_game, load, or delete,
+## garum, pond (on the shore), hold (the full-hold choice), restore (the website's Restore purchase), and on the title new_game, load, or delete,
 ## which leaves slot 1 waiting for the word typed, deleting nothing.
 func open_panel(window: String) -> void:
 	if window in ["logbook", "achievements"]:
@@ -119,6 +122,9 @@ func open_panel(window: String) -> void:
 		PondPanel.open(Nav.current.pond)
 	elif window == "hold":
 		HoldChoice.ask({"fish": "bream", "pounds": 2.4})
+	elif window == "restore":
+		if FullGame.website():
+			RestoreBox.open()
 	elif window.begins_with("settings"):
 		if window.contains(":"):
 			SettingsPanel.tab = settings_tab(window.get_slice(":", 1))
@@ -135,6 +141,26 @@ func open_panel(window: String) -> void:
 				var info := Saves.slot_info(1)
 				if not info.is_empty():
 					Nav.current.call("_confirm_delete", 1, info)
+
+
+func _type(text: String) -> void:
+	var parts := text.split("|")
+	for i in parts.size():
+		for c in parts[i]:
+			_key(KEY_NONE, c.unicode_at(0))
+		if i < parts.size() - 1:
+			_key(KEY_ENTER, 0)
+			await get_tree().create_timer(float(args.get("type-gap", "1.5"))).timeout
+
+
+func _key(code: Key, unicode: int) -> void:
+	for pressed in [true, false]:
+		var k := InputEventKey.new()
+		k.keycode = code
+		k.physical_keycode = code
+		k.unicode = unicode
+		k.pressed = pressed
+		Input.parse_input_event(k)
 
 
 ## The settings tab named in any capitals, or the one already chosen when no tab has that name.

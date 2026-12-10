@@ -1,7 +1,7 @@
 class_name DemoEnd
 ## The demo's end card, shown once when chapter 3 would open: thanks, a glimpse of what the full game holds, and a
 ## button to wishlist it on Steam, which the title has too. On a phone, where the free game plays as the demo until the
-## full game is bought from the store (`FullGame`), the button unlocks it instead, and the store's answers are told here.
+## full game is bought from the store (`FullGame`), the button unlocks it instead, as it does in the copy sold on the website, and the store's answers are told here.
 
 ## The group every unlock button joins, so each shows the store's price and hides once the full game is bought.
 const UNLOCK := "unlock"
@@ -46,7 +46,7 @@ static func full_game_button(parent: Node) -> Button:
 	return wishlist_button(parent) if Game.is_demo() else null
 
 
-## A phone's button that buys the full game, shown while it is not bought, or null where nothing is for sale.
+## A phone's or the website build's button that buys the full game, shown while it is not bought, or null where nothing is for sale.
 static func unlock_button(parent: Node) -> Button:
 	if not FullGame.sold_here():
 		return null
@@ -54,13 +54,21 @@ static func unlock_button(parent: Node) -> Button:
 	b.name = "Unlock"
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	b.visible = FullGame.locked()
-	b.disabled = FullGame.buying()
+	b.disabled = waits()
 	b.add_to_group(UNLOCK)
 	return b
 
 
+## Whether the unlock waits for the store, which a click cannot hurry; the website's waits for a page in the browser,
+## which a click opens again.
+static func waits() -> bool:
+	return FullGame.buying() and not FullGame.website()
+
+
 ## The unlock button's words, with the store's own price once it has said it.
 static func unlock_text() -> String:
+	if FullGame.buying() and FullGame.website():
+		return TranslationServer.translate("Finishing the payment in your browser...")
 	if FullGame.buying():
 		return TranslationServer.translate("Buying...")
 	if FullGame.price() == "":
@@ -75,7 +83,7 @@ static func refresh() -> void:
 	for b in Nav.ui.get_tree().get_nodes_in_group(UNLOCK):
 		(b as Button).text = unlock_text()
 		(b as Button).visible = FullGame.locked()
-		(b as Button).disabled = FullGame.buying()
+		(b as Button).disabled = waits()
 
 
 ## What the store said about the full game, which can come on the title too, since it is bought from there as well.
@@ -93,6 +101,12 @@ static func store_result(result: String) -> void:
 			Toast.say("The store cannot be reached right now. Please try again later.")
 		"not_found":
 			Toast.say("No purchase of the full game was found for this account.")
+		"busy":
+			Toast.say("That was a lot of tries in a short time. Please wait a few minutes and try again.")
+		"wrong_code":
+			Toast.say("That code isn't right, or it has run out. Please check it, or send a new one.")
+		"not_bought":
+			Toast.say("That email address hasn't bought the full game. Please use the address you paid with.")
 
 
 ## The card after buying the full game, in place of any window open, as the whole bay opens with the game as it was.
