@@ -120,6 +120,11 @@ func _place() -> void:
 		Ui.hang(_version, "bottom_right", Vector2(4, 2), Vector2.ONE * Windowing.touch_px())
 
 
+## What a card hung in the top left corner steps down past: the game's name, the lines under it and the menu.
+func corner_clear() -> Array:
+	return [_heading, _demo, _sub, _menu]
+
+
 ## A row of the 480 by 270 scene in interface pixels.
 func _row(y: float) -> float:
 	return Nav.to_ui(Vector2(0, y + Nav.offset().y)).y
@@ -206,7 +211,9 @@ func _show_menu() -> void:
 	# A phone game is put away rather than quit, so a phone has no Quit.
 	if not Windowing.phone:
 		# The close notification goes out first, so the window's size and the settings are kept as when closing the window.
-		Ui.button(_menu, "Quit", func(): get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST))
+		Ui.button(_menu, "Quit", func():
+			get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+			Audio.quit())
 	_place()
 
 

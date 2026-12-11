@@ -61,11 +61,8 @@ func _ready() -> void:
 	_music.finished.connect(func(): _gap = randf_range(90.0, 240.0))
 	add_child(_music)
 	get_tree().auto_accept_quit = false
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		quit()
+	# The window's own close quits; the close notification an update sends to save first must not, in case it fails.
+	get_tree().root.close_requested.connect(quit)
 
 
 ## Stops every sound and quits once the audio server has let go of them, so nothing playing is left behind at exit.

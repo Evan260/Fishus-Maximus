@@ -22,6 +22,9 @@ func _ready() -> void:
 	if Dev.has("trailer-shot"):
 		add_child(load("res://tools/trailer/shots.gd").new())
 		return
+	# --slot=N plays that slot's game on the screen named, as Continue does, for checks on a real game.
+	if Dev.has("slot") and Saves.load_slot(int(Dev.get_arg("slot"))):
+		Game.catch_up()
 	if Dev.has("demo-state"):
 		Game.demo_state()
 	if Dev.has("max-state"):
@@ -49,6 +52,11 @@ func _ready() -> void:
 	# A player's launch fades into the title from the loading screen; checks with flags start on the screen unless --boot asks.
 	if Dev.args.is_empty() or Dev.has("boot"):
 		add_child(load("res://scripts/ui/boot_cover.gd").new())
-	Nav.go.call_deferred(Dev.get_arg("screen", "title"), Dev.args)
+	Nav.port.add_child(UpdateCard.new())
+	Updater.resume_state = UpdateCard.where_now
+	# The start just after an update opens where the player was, which is the title only if they were on it.
+	var back := Updater.take_resume()
+	if back.is_empty() or not UpdateCard.return_to(back):
+		Nav.go.call_deferred(Dev.get_arg("screen", "title"), Dev.args)
 	if Dev.has("strip"):
 		Windowing.set_strip.call_deferred(true)

@@ -191,6 +191,7 @@ static func frame(title: String, width := 300.0, height := 200.0) -> VBoxContain
 	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var p := PanelContainer.new()
 	p.name = "Window"
+	p.set_meta("title", title)
 	p.custom_minimum_size = Vector2(width, 0)
 	p.tree_exiting.connect(back.queue_free)
 	Nav.ui.add_child(p)
@@ -210,12 +211,7 @@ static func frame(title: String, width := 300.0, height := 200.0) -> VBoxContain
 	col.add_child(top)
 	var head := label(top, upper(title), "Heading")
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var close := button(top, "", func(): close_top())
-	close.name = "Close"
-	close.custom_minimum_size = Vector2.ONE * maxf(BUTTON_MIN_WIDTH, Windowing.touch_px())
-	close.icon = _close_texture()
-	close.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	close.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	close_button(top, func(): close_top())
 	var fit := func(): fit_window(p)
 	p.resized.connect(fit)
 	Nav.ui.resized.connect(fit)
@@ -223,6 +219,17 @@ static func frame(title: String, width := 300.0, height := 200.0) -> VBoxContain
 	# A window whose contents never grow it past the size it opened at is fitted once they are in.
 	p.call_deferred("emit_signal", "resized")
 	return col
+
+
+## A window's square close button with its pixel X, a fingertip wide on a phone.
+static func close_button(parent: Node, action: Callable) -> Button:
+	var close := button(parent, "", action)
+	close.name = "Close"
+	close.custom_minimum_size = Vector2.ONE * maxf(BUTTON_MIN_WIDTH, Windowing.touch_px())
+	close.icon = _close_texture()
+	close.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	close.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	return close
 
 
 ## The most a window's `height` may be: any on a computer, and on a phone what its short screen holds beside the frame
