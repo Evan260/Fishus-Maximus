@@ -34,7 +34,8 @@ static func open(client: String) -> void:
 		if Story.deliver_from(Game.state, client, at):
 			Game.changed.emit()
 			Ui.close_window()
-			Toast.say(TranslationServer.translate("%s: \"%s\"") % [Data.name_of(c), TranslationServer.translate(thanks)]), not at.is_empty())
+			Toast.say(TranslationServer.translate("%s: \"%s\"") % [Data.name_of(c), TranslationServer.translate(thanks)])
+			ReviewMoments.order_filled(Game.state, client), not at.is_empty())
 
 
 ## A client's title as shown over the request, its first letter raised when it starts with "the".
