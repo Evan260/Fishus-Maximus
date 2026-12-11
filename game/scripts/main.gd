@@ -54,6 +54,8 @@ func _ready() -> void:
 		add_child(load("res://scripts/ui/boot_cover.gd").new())
 	Nav.port.add_child(UpdateCard.new())
 	Updater.resume_state = UpdateCard.where_now
+	# The game quits through Audio, which lets its sounds and work finish first, after an update's restart too.
+	Updater.quit_game = Audio.quit
 	# The start just after an update opens where the player was, which is the title only if they were on it.
 	var back := Updater.take_resume()
 	if back.is_empty() or not UpdateCard.return_to(back):
