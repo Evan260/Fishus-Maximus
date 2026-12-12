@@ -32,6 +32,7 @@ SIZE = (1080, 1920)
 DEV_LOGS = trailer.VIDEOS / "dev_logs"
 # The shot quits itself when the narration ends; this only stops one whose script failed from running on.
 MOST_SECONDS = 60
+LINK = "https://slowsundaygames.com/fishus-maximus/"
 TAGS = "#cozygames #indiegame #pixelart #fishing #gamedev #shorts"
 MUSIC_CREDIT = 'Music: "Bard\'s Tales: Peaceful Harp Music Pack" (LITE edition) by Amos Cháb (Mythago Music)'
 EPISODES = {
@@ -234,7 +235,7 @@ def write_text(episode, folder):
     (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
     (folder / "description.txt").write_text(
         f"{episode['description']} Fishus Maximus is a cozy Roman fishing game, out now and free to try at "
-        f"slowsundaygames.com. Follow for day {following}.\n\n{MUSIC_CREDIT}\n\n{TAGS}\n", encoding="utf-8")
+        f"slowsundaygames.com. Follow for day {following}.\n\n{LINK}\n\n{MUSIC_CREDIT}\n\n{TAGS}\n", encoding="utf-8")
 
 
 def main():
