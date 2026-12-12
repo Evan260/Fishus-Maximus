@@ -233,8 +233,8 @@ def write_text(episode, folder):
     following = int(day) + 1
     (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
     (folder / "description.txt").write_text(
-        f"{episode['description']} Fishus Maximus is a cozy Roman fishing game coming to Steam. Follow for day "
-        f"{following}.\n\n{MUSIC_CREDIT}\n\n{TAGS}\n", encoding="utf-8")
+        f"{episode['description']} Fishus Maximus is a cozy Roman fishing game, out now and free to try at "
+        f"slowsundaygames.com. Follow for day {following}.\n\n{MUSIC_CREDIT}\n\n{TAGS}\n", encoding="utf-8")
 
 
 def main():

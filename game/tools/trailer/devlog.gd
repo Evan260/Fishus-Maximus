@@ -28,6 +28,9 @@ const SCROLL_Y := 262
 ## Where the scroll's line of text sits, from the top of its picture, so it is centred on the sheet between the rolls.
 const SCROLL_TEXT_TOP := -1
 const SCROLL_TEXT_HEIGHT := 54
+## The line under the scroll that names the website, for viewers who never open the description.
+const WEB := "Free to try at slowsundaygames.com"
+const WEB_GAP := 4
 
 var _plan: DevlogPlan
 var _ep: Dictionary
@@ -48,6 +51,7 @@ var _caption: RichTextLabel
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
+var _web: Label
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 
@@ -170,6 +174,8 @@ func _build() -> void:
 		_scroll.texture.get_width(), SCROLL_TEXT_HEIGHT)
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
+	_web = _label(WEB, UiTheme.body_font(), 10, Vector2(0, SCROLL_Y + _scroll.texture.get_height() + WEB_GAP), area.x)
+	_web.add_theme_constant_override("outline_size", 4)
 
 
 ## The logo and the scroll live beside this script's folder outside the game, so the game never ships them.
@@ -303,6 +309,7 @@ func _draw_overlay(t: float) -> void:
 	_logo.visible = ending
 	_scroll.visible = ending
 	_line.visible = ending
+	_web.visible = ending
 	_shade.color.a = 0.0
 	if ending:
 		var local := t - end_at
@@ -313,6 +320,7 @@ func _draw_overlay(t: float) -> void:
 		var s := clampf((local - 0.5) / 0.5, 0.0, 1.0)
 		_scroll.modulate.a = s
 		_line.modulate.a = s
+		_web.modulate.a = s
 
 
 func _draw_pop(p: Dictionary, t: float) -> void:
