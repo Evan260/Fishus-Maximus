@@ -28,9 +28,13 @@ const SCROLL_Y := 262
 ## Where the scroll's line of text sits, from the top of its picture, so it is centred on the sheet between the rolls.
 const SCROLL_TEXT_TOP := -1
 const SCROLL_TEXT_HEIGHT := 54
-## The line under the scroll that names the website, for viewers who never open the description.
-const WEB := "Free to try at slowsundaygames.com"
-const WEB_GAP := 4
+## The plate under the scroll names the website on solid ink, so it reads over any shot.
+const WEB_LEAD := "Free to try at"
+const WEB := "slowsundaygames.com"
+const WEB_GAP := 3
+## The plate's edge takes the scroll's dark outline and tan band, so it looks cut from the same sheet.
+const PLATE_EDGE := Color8(58, 34, 26)
+const PLATE_BAND := Color8(214, 186, 140)
 
 var _plan: DevlogPlan
 var _ep: Dictionary
@@ -51,7 +55,7 @@ var _caption: RichTextLabel
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
-var _web: Label
+var _web: NinePatchRect
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 
@@ -174,8 +178,7 @@ func _build() -> void:
 		_scroll.texture.get_width(), SCROLL_TEXT_HEIGHT)
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
-	_web = _label(WEB, UiTheme.body_font(), 10, Vector2(0, SCROLL_Y + _scroll.texture.get_height() + WEB_GAP), area.x)
-	_web.add_theme_constant_override("outline_size", 4)
+	_web = _plate(area)
 
 
 ## The logo and the scroll live beside this script's folder outside the game, so the game never ships them.
@@ -198,6 +201,25 @@ func _label(text: String, font: Font, size: int, at: Vector2, width: float, heig
 	l.size = Vector2(width, height if height > 0.0 else size + 8)
 	_overlay.add_child(l)
 	return l
+
+
+## The website's plate: a small lead-in over the address, which is drawn at the follow line's size to read on a phone.
+func _plate(area: Vector2) -> NinePatchRect:
+	var img := Image.create(5, 5, false, Image.FORMAT_RGBA8)
+	img.fill(PLATE_EDGE)
+	img.fill_rect(Rect2i(1, 1, 3, 3), PLATE_BAND)
+	img.set_pixel(2, 2, INK)
+	var plate := NinePatchRect.new()
+	plate.texture = ImageTexture.create_from_image(img)
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		plate.set_patch_margin(side, 2)
+	var body := UiTheme.body_font()
+	plate.size = Vector2(roundf(body.get_string_size(WEB, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x) + 20.0, 40)
+	plate.position = Vector2(roundf((area.x - plate.size.x) / 2.0), SCROLL_Y + _scroll.texture.get_height() + WEB_GAP)
+	_card_label(plate, WEB_LEAD, body, 10, 1, CREAM)
+	_card_label(plate, WEB, body, 20, 9, CREAM)
+	_overlay.add_child(plate)
+	return plate
 
 
 ## The card each pop shows, on the game's own parchment panel, built hidden in the sky above the boat: a name with a
@@ -235,12 +257,12 @@ func _pop_node(p: Dictionary) -> Control:
 	return card
 
 
-func _card_label(card: Control, text: String, font: Font, size: int, y: float) -> void:
+func _card_label(card: Control, text: String, font: Font, size: int, y: float, colour := INK) -> void:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", font)
 	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", INK)
+	l.add_theme_color_override("font_color", colour)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.position = Vector2(0, y)
 	l.size = Vector2(card.size.x, size + 4)
