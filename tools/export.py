@@ -4,7 +4,7 @@ Godot's .zip with the .app inside, which keeps the app's file permissions; it is
 Maximus/ when that folder exists, for testing on a Mac. --demo builds the free demo instead, the same project exported
 with the demo presets, into builds/<platform>-demo/, with no launcher. --website builds the copy sold on
 slowsundaygames.com, which plays as the demo until it is bought there, for Windows, macOS and Linux, into
-builds/<platform>-website/, with no launcher; its Windows build uses Godot's own engine, since the trimmed one has no
+builds/website/<platform>/, with no launcher; its Windows build uses Godot's own engine, since the trimmed one has no
 TLS for the store's HTTPS.
 
 Usage: python tools/export.py [windows] [macos] [linux] [--demo | --website]   (no names builds all three; GODOT may name the Godot console exe, otherwise the WinGet install is used)
@@ -79,7 +79,7 @@ def main():
             sys.exit(f"unknown platform {name}; choose from {', '.join(platforms)}")
     godot("--import")
     for name in names:
-        folder = ROOT / "builds" / (f"{name}-demo" if demo else f"{name}-website" if website else name)
+        folder = ROOT / "builds" / ("website" if website else "") / (f"{name}-demo" if demo else name)
         built = export(name, folder, demo, website)
         print(f"built {built}")
         share = MAC_SHARE.with_name(f"{GAME} Demo") if demo else MAC_SHARE.with_name(f"{GAME} Website") if website else MAC_SHARE
