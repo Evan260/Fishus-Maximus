@@ -8,8 +8,8 @@ Usage:
   python tools/trailer/make_devlog.py nero shots    records the shot again
   python tools/trailer/make_devlog.py nero render   renders from the voice and shot already made
 
-The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders twice into its own folder in
-marketing/recordings/videos/dev_logs/: with music, and with no music for posting under a trending sound.
+The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders into its own folder in
+marketing/recordings/videos/dev_logs/, with music.
 """
 import base64
 import json
@@ -255,8 +255,7 @@ def main():
         folder = DEV_LOGS / episode["folder"]
         folder.mkdir(parents=True, exist_ok=True)
         write_text(episode, folder)
-        for music in (True, False):
-            render(name, episode, voice_dir, music)
+        render(name, episode, voice_dir, True)
 
 
 if __name__ == "__main__":
