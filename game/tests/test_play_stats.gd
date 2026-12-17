@@ -4,6 +4,7 @@ extends "res://tests/test_case.gd"
 ## milestones a game has reached, and the wait for the last report as the game closes.
 
 const P := preload("res://scripts/autoload/play_stats.gd")
+const U := preload("res://scripts/autoload/updater.gd")
 const CACHE := "user://test_play.cfg"
 const STORE_CACHE := "user://test_play_store.cfg"
 
@@ -71,12 +72,40 @@ static func _valid(m: String) -> bool:
 	return true
 
 
-func test_the_channel_follows_the_export() -> void:
-	check(P.channel(_features(["web_store", "itch"])) == "itch", "an export with itch is itch's, though it is also the website's copy")
-	check(P.channel(_features(["web_store"])) == "website", "web_store alone is the website's")
-	check(P.channel(_features(["demo"])) == "steam_demo", "demo is the Steam demo")
-	check(P.channel(_features(["windows", "pc"])) == "steam", "anything else is Steam")
-	check(P.channel() == "steam", "and this run, with none of them, counts as Steam")
+func test_the_channel_follows_the_export_and_the_itch_marker() -> void:
+	_forget(CACHE)
+	var none := func() -> bool: return false
+	var marked := func() -> bool: return true
+	check(P.channel(_features(["web_store"]), none, CACHE) == "website", "the website's build is the website's")
+	check(P.channel(_features(["web_store"]), marked, CACHE) == "itch", "with itch.txt beside it, it is itch's")
+	var cfg := ConfigFile.new()
+	cfg.load(CACHE)
+	check(cfg.get_value("play", "channel", "") == "itch", "and that is noted in play.cfg")
+	check(P.channel(_features(["web_store"]), none, CACHE) == "itch", "so it stays itch's once an update has replaced its files")
+	check(P.channel(_features(["windows"]), none, CACHE) == "steam", "a note in play.cfg makes only the website's build itch's")
+	_forget(CACHE)
+	check(P.channel(_features(["windows"]), marked, CACHE) == "steam" and not FileAccess.file_exists(CACHE),
+		"a Steam copy with the file beside it stays Steam, and nothing is noted")
+	check(P.channel(_features(["demo"]), marked, CACHE) == "steam_demo", "demo is the Steam demo")
+	check(P.channel(_features(["windows", "pc"]), none, CACHE) == "steam", "anything else is Steam")
+	check(P.channel() == "steam", "and this run counts as Steam")
+
+
+func test_the_itch_marker_is_beside_the_game_or_the_mac_app() -> void:
+	var folder := "user://.itch_marker_test"
+	U.remove_tree(folder)
+	var dir := ProjectSettings.globalize_path(folder)
+	DirAccess.make_dir_recursive_absolute(dir.path_join("win"))
+	DirAccess.make_dir_recursive_absolute(dir.path_join("mac/Fishus Maximus.app/Contents/MacOS"))
+	var windows := dir.path_join("win/Fishus Maximus.exe")
+	var mac := dir.path_join("mac/Fishus Maximus.app/Contents/MacOS/Fishus Maximus")
+	check(not P.itch_marker_beside(windows, false) and not P.itch_marker_beside(mac, true), "no marker, no itch")
+	FileAccess.open(dir.path_join("win/itch.txt"), FileAccess.WRITE).store_string("itch")
+	check(P.itch_marker_beside(windows, false), "itch.txt beside the executable")
+	FileAccess.open(dir.path_join("mac/itch.txt"), FileAccess.WRITE).store_string("itch")
+	check(P.itch_marker_beside(mac, true), "itch.txt beside the Mac app, three folders up from its executable")
+	check(not P.itch_marker_beside(mac, false), "which only a Mac looks for")
+	U.remove_tree(folder)
 
 
 func test_only_computers_report() -> void:

@@ -5,10 +5,9 @@ Maximus/ when that folder exists, for testing on a Mac. --demo builds the free d
 with the demo presets, into builds/<platform>-demo/, with no launcher. --website builds the copy sold on
 slowsundaygames.com, which plays as the demo until it is bought there, for Windows, macOS and Linux, into
 builds/website/<platform>/, with no launcher; its Windows build uses Godot's own engine, since the trimmed one has no
-TLS for the store's HTTPS. --itch builds the copy for itch.io, the website's copy with the "itch" feature added so its
-play stats say where it came from, into builds/itch/<platform>/, with no launcher.
+ZIP for unpacking the website's updates.
 
-Usage: python tools/export.py [windows] [macos] [linux] [--demo | --website | --itch]   (no names builds all three; GODOT may name the Godot console exe, otherwise the WinGet install is used)
+Usage: python tools/export.py [windows] [macos] [linux] [--demo | --website]   (no names builds all three; GODOT may name the Godot console exe, otherwise the WinGet install is used)
 """
 import os
 import shutil
@@ -39,11 +38,6 @@ WEBSITE_PLATFORMS = {
     "macos": ("macOS website", f"{GAME}.zip"),
     "linux": ("Linux website", f"{GAME}.x86_64"),
 }
-ITCH_PLATFORMS = {
-    "windows": ("Windows itch", f"{GAME}.exe"),
-    "macos": ("macOS itch", f"{GAME}.zip"),
-    "linux": ("Linux itch", f"{GAME}.x86_64"),
-}
 MAC_SHARE = Path.home() / "MacShare" / GAME
 LAUNCHER_NAME = f"{GAME} - everything unlocked.bat"
 LAUNCHER = f"""@echo off
@@ -57,10 +51,10 @@ def godot(*args):
         sys.exit(f"Godot failed: {' '.join(args)}")
 
 
-def export(platform, folder, demo=False, website=False, itch=False):
-    """Exports one platform of the game, the demo, the website's copy or itch.io's into folder, with the credits, and
-    the Steam game's launcher on Windows; returns the built file."""
-    preset, name = (ITCH_PLATFORMS if itch else WEBSITE_PLATFORMS if website else DEMO_PLATFORMS if demo else PLATFORMS)[platform]
+def export(platform, folder, demo=False, website=False):
+    """Exports one platform of the game, the demo or the website's copy into folder, with the credits, and the Steam
+    game's launcher on Windows; returns the built file."""
+    preset, name = (WEBSITE_PLATFORMS if website else DEMO_PLATFORMS if demo else PLATFORMS)[platform]
     folder.mkdir(parents=True, exist_ok=True)
     built = folder / name
     godot("--export-release", preset, str(built))
@@ -68,7 +62,7 @@ def export(platform, folder, demo=False, website=False, itch=False):
         sys.exit(f"the {platform} export wrote nothing")
     # The licences of Godot and the libraries built into the game ask for their notices to ship with it.
     godot("--script", "res://tools/write_credits.gd", "--", f"--out={folder / CREDITS}")
-    if platform == "windows" and not demo and not website and not itch:
+    if platform == "windows" and not demo and not website:
         (folder / LAUNCHER_NAME).write_text(LAUNCHER.replace("\n", "\r\n"), encoding="ascii", newline="")
     return built
 
@@ -76,21 +70,19 @@ def export(platform, folder, demo=False, website=False, itch=False):
 def main():
     demo = "--demo" in sys.argv[1:]
     website = "--website" in sys.argv[1:]
-    itch = "--itch" in sys.argv[1:]
-    if demo + website + itch > 1:
-        sys.exit("choose one of --demo, --website and --itch")
-    platforms = ITCH_PLATFORMS if itch else WEBSITE_PLATFORMS if website else PLATFORMS
-    names = [a for a in sys.argv[1:] if a not in ("--demo", "--website", "--itch")] or list(platforms)
+    if demo and website:
+        sys.exit("choose --demo or --website, not both")
+    platforms = WEBSITE_PLATFORMS if website else PLATFORMS
+    names = [a for a in sys.argv[1:] if a not in ("--demo", "--website")] or list(platforms)
     for name in names:
         if name not in platforms:
             sys.exit(f"unknown platform {name}; choose from {', '.join(platforms)}")
     godot("--import")
     for name in names:
-        folder = ROOT / "builds" / ("itch" if itch else "website" if website else "") / (f"{name}-demo" if demo else name)
-        built = export(name, folder, demo, website, itch)
+        folder = ROOT / "builds" / ("website" if website else "") / (f"{name}-demo" if demo else name)
+        built = export(name, folder, demo, website)
         print(f"built {built}")
-        share = (MAC_SHARE.with_name(f"{GAME} Demo") if demo else MAC_SHARE.with_name(f"{GAME} Website") if website
-                 else MAC_SHARE.with_name(f"{GAME} Itch") if itch else MAC_SHARE)
+        share = MAC_SHARE.with_name(f"{GAME} Demo") if demo else MAC_SHARE.with_name(f"{GAME} Website") if website else MAC_SHARE
         if name == "macos" and share.parent.is_dir():
             share.mkdir(exist_ok=True)
             for f in (built, folder / CREDITS):

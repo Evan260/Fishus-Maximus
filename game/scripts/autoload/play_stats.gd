@@ -2,9 +2,10 @@ extends Node
 ## Anonymous play stats for slowsundaygames.com, as every Slow Sunday game sends them: how long the game ran and had the
 ## focus, and the milestones reached (achievements, the stages of STAGES, the end of the free part, buying), each a JSON
 ## POST to <base>play.php. Every copy on a computer reports, from the website, itch, Steam or the Steam demo
-## (`channel()`); phones never do, nor the editor or the tests unless --play-stats-url=<address> is given. The only id
-## is a one-way code of a random key kept in play.cfg for this alone. Nothing is sent or counted while the player has
-## "Share anonymous play stats" off, and turning it off drops whatever was waiting.
+## (`channel()`, itch's told apart from the website's by the ITCH_MARKER file its download carries); phones never do,
+## nor the editor or the tests unless --play-stats-url=<address> is given. The only id is a one-way code of a random key
+## kept in play.cfg for this alone. Nothing is sent or counted while the player has "Share anonymous play stats" off,
+## and turning it off drops whatever was waiting.
 
 const EVERY := 300.0
 const MAX_SECONDS := 3600
@@ -13,6 +14,8 @@ const MAX_MILESTONES := 50
 const REQUEST_SECONDS := 20.0
 ## The longest the game waits on closing for its last report's answer.
 const LAST_WAIT := 2.0
+## The file the release tool puts beside the game in itch.io's download: beside the executable, or beside the Mac app.
+const ITCH_MARKER := "itch.txt"
 ## The points every player passes, in the order they pass them: a game begun, the first fish, the first fish sold, then
 ## each chapter after the first (`stage_reached`).
 const STAGES := ["01-new-game", "02-first-catch", "03-first-sale", "04-rocky-shore", "05-lake-and-bay", "06-capri", "07-the-deep"]
@@ -97,15 +100,42 @@ static func stats_url() -> String:
 	return url if url.ends_with("/") else url + "/"
 
 
-## Where this copy came from, by the features its export was given.
-static func channel(has: Callable = OS.has_feature) -> String:
-	if has.call("itch"):
-		return "itch"
+## Where this copy came from: itch for the website's build downloaded from itch.io, which `marker` finds beside the
+## game, else by the features its export was given. An itch copy is noted in `cfg_path`, so it stays one after an update
+## replaces its files without the marker.
+static func channel(has: Callable = OS.has_feature, marker: Callable = itch_marker_found, cfg_path := "user://play.cfg") -> String:
 	if has.call("web_store"):
+		var cfg := ConfigFile.new()
+		cfg.load(cfg_path)
+		if cfg.get_value("play", "channel", "") == "itch":
+			return "itch"
+		if marker.call():
+			cfg.set_value("play", "channel", "itch")
+			cfg.save(cfg_path)
+			return "itch"
 		return "website"
 	if has.call("demo"):
 		return "steam_demo"
 	return "steam"
+
+
+## Whether this copy's download carries ITCH_MARKER.
+static func itch_marker_found() -> bool:
+	return itch_marker_beside(OS.get_executable_path(), OS.has_feature("macos"))
+
+
+## Whether ITCH_MARKER is beside the executable at `exe`, or for a Mac app (`mac`) beside the .app, which holds the
+## executable in Contents/MacOS.
+static func itch_marker_beside(exe: String, mac: bool) -> bool:
+	var folder := exe.get_base_dir()
+	if FileAccess.file_exists(folder.path_join(ITCH_MARKER)):
+		return true
+	return mac and FileAccess.file_exists(folder.get_base_dir().get_base_dir().get_base_dir().path_join(ITCH_MARKER))
+
+
+## This copy's channel, an itch copy noted in this node's cache_path.
+func here() -> String:
+	return channel(OS.has_feature, itch_marker_found, cache_path)
 
 
 ## The one-way code that stands for this copy: the SHA-256 of "play|" and a random key made once and kept.
@@ -137,7 +167,7 @@ func reach_achievement(id: String) -> void:
 func note_game(state: Dictionary) -> void:
 	if not active or not Awards.may_send():
 		return
-	for milestone in milestones_of(state, channel()):
+	for milestone in milestones_of(state, here()):
 		reach(milestone)
 
 
@@ -189,7 +219,7 @@ func report() -> void:
 	var focused := mini(int(_focused), seconds)
 	var milestones := _pending.slice(0, MAX_MILESTONES)
 	var body := {
-		"game": game, "channel": channel(), "player": player(),
+		"game": game, "channel": here(), "player": player(),
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"start": _start_pending, "seconds": seconds, "focused": focused, "milestones": milestones,
 	}
