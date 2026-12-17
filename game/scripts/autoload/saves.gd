@@ -97,11 +97,19 @@ func delete(n: int) -> void:
 
 ## What the title shows for a slot: its name, day, chapter, dog and kinds of fish caught, or an empty dictionary for a free slot.
 func slot_info(n: int) -> Dictionary:
+	var d := slot_data(n)
+	if d.is_empty():
+		return {}
+	return {"name": d.get("name", ""), "day": int(Clock.day_of(float(d.get("time", 0.0)))) + 1, "chapter": d.get("chapter", 1),
+		"dog": d.get("dog", ""), "fish": (d["logbook"] as Dictionary).size() if d.get("logbook") is Dictionary else 0}
+
+
+## A slot's game as saved, from its save or the newest backup that can be read, or an empty dictionary for a free slot.
+func slot_data(n: int) -> Dictionary:
 	for path in _load_order(n):
 		var d := _read(path)
 		if not d.is_empty():
-			return {"name": d.get("name", ""), "day": int(Clock.day_of(float(d.get("time", 0.0)))) + 1, "chapter": d.get("chapter", 1),
-				"dog": d.get("dog", ""), "fish": (d["logbook"] as Dictionary).size() if d.get("logbook") is Dictionary else 0}
+			return d
 	return {}
 
 

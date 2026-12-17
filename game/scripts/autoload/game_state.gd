@@ -175,6 +175,7 @@ func show_demo_end() -> bool:
 	if not is_demo() or not state.get("demo_done", false) or state.get("demo_card_seen", false):
 		return false
 	state["demo_card_seen"] = true
+	PlayStats.note_game(state)
 	DemoEnd.open()
 	return true
 

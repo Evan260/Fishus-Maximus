@@ -146,6 +146,11 @@ static func _gameplay(page: VBoxContainer) -> void:
 	_toggle(page, "Gentle fishing: lines never snap", "gentle")
 	if not Windowing.phone:
 		_toggle(page, "Flash the taskbar when something needs you", "notifications")
+		_toggle(page, "Share anonymous play stats", "play_stats")
+		var about := Ui.label(page, "Sends how long you play and how far you get, with nothing about who you are.", "MutedLabel")
+		about.name = "PlayStatsNote"
+		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		about.custom_minimum_size.x = WIDTH
 	# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 	if FullGame.locked():
 		Ui.setting(page, "Already bought the full game?", "Restore purchase", _restore, WIDTH)

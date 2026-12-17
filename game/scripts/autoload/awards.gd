@@ -104,6 +104,7 @@ func wishlist() -> void:
 func unlock(id: String) -> void:
 	if not may_send():
 		return
+	PlayStats.reach_achievement(id)
 	# A phone's free game is the same app as its full game, so its achievements count before the full game is bought.
 	if not phone.is_empty() and not _on_phone.has(id):
 		_on_phone[id] = true
