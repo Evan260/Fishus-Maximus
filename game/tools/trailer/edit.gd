@@ -129,19 +129,21 @@ const BY_NAME := [
 	{"shot": "pond_bell", "from": 7.0, "beats": 5, "caption": "Hortensia, Aurata\nand Lupus", "caption_at": 0.0},
 	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.45},
 ]
+## The website the shorts end on.
+const SITE := "slowsundaygames.com"
 ## Each cut's frame, overlay pixel, caption size, overlay rows clear of a phone app's bars, music start and end line.
 const CUTS := {
 	"trailer": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 40, "scroll_y": 164, "music_from": 0.0},
 	"website": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 40, "scroll_y": 164, "music_from": 0.0, "line": "Free to try at slowsundaygames.com", "line_scale": 1},
 	"app_store": {"edit": APP_STORE, "size": Vector2i(1920, 888), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 20, "scroll_y": 144, "music_from": 53.148, "line": "Fish the Bay of Naples"},
 	"play_store": {"edit": PLAY_STORE, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 20, "caption_y": 20, "logo_y": 40, "scroll_y": 164, "music_from": 41.143, "line": "Fish the Bay of Naples"},
-	"legend": {"edit": LEGEND, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
-	"first_vs_last": {"edit": BOATS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
-	"cozy_sounds": {"edit": ASMR, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "music": false, "sound_db": 6.0},
-	"pet_the_dog": {"edit": PETS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
-	"on_my_desktop": {"edit": DESKTOP, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
-	"shipwreck": {"edit": WRECK, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
-	"fish_by_name": {"edit": BY_NAME, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0},
+	"legend": {"edit": LEGEND, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
+	"first_vs_last": {"edit": BOATS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
+	"cozy_sounds": {"edit": ASMR, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "music": false, "sound_db": 6.0, "line": SITE},
+	"pet_the_dog": {"edit": PETS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
+	"on_my_desktop": {"edit": DESKTOP, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
+	"shipwreck": {"edit": WRECK, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
+	"fish_by_name": {"edit": BY_NAME, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
 }
 
 var _shots_dir := ""
