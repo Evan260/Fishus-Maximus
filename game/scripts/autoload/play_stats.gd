@@ -11,6 +11,8 @@ const MAX_SECONDS := 3600
 const MAX_GAP_USEC := 10_000_000
 const MAX_MILESTONES := 50
 const REQUEST_SECONDS := 20.0
+## The longest the game waits on closing for its last report's answer.
+const LAST_WAIT := 2.0
 ## The points every player passes, in the order they pass them: a game begun, the first fish, the first fish sold, then
 ## each chapter after the first (`stage_reached`).
 const STAGES := ["01-new-game", "02-first-catch", "03-first-sale", "04-rocky-shore", "05-lake-and-bay", "06-capri", "07-the-deep"]
@@ -27,6 +29,8 @@ var send: Callable = _post
 var allowed := func() -> bool: return Settings.play_stats
 ## Whether this copy reports at all, set once at the start by `active_here()`.
 var active := false
+## Seconds `last_report()` waits at most; the tests shorten it.
+var last_wait := LAST_WAIT
 
 var _seconds := 0.0
 var _focused := 0.0
@@ -198,6 +202,17 @@ func report() -> void:
 		_seconds = maxf(_seconds - seconds, 0.0)
 		_focused = maxf(_focused - focused, 0.0)
 		_mark_sent(milestones))
+
+
+## Sends what is left as the game closes and returns once the server answers, or after last_wait seconds without an
+## answer, so a game that cannot reach the server still closes at once.
+func last_report() -> void:
+	if not active or not allowed.call():
+		return
+	report()
+	var until := Time.get_ticks_msec() + int(last_wait * 1000.0)
+	while _sending and Time.get_ticks_msec() < until:
+		await get_tree().process_frame
 
 
 ## Adds the real time since the last tick, `now` in microseconds; a longer gap than MAX_GAP_USEC is the computer asleep.

@@ -65,7 +65,8 @@ func _ready() -> void:
 	get_tree().root.close_requested.connect(quit)
 
 
-## Stops every sound and quits once the audio server has let go of them, so nothing playing is left behind at exit.
+## Stops every sound and quits once the audio server has let go of them, so nothing playing is left behind at exit, and
+## once the last play stats report has had its answer (`PlayStats.last_report()`, two seconds at most).
 func quit(code: int = 0) -> void:
 	if _quitting:
 		return
@@ -78,6 +79,7 @@ func quit(code: int = 0) -> void:
 		_loops[name].stop()
 	await get_tree().create_timer(0.1, true, false, true).timeout
 	await get_tree().process_frame
+	await PlayStats.last_report()
 	get_tree().quit(code)
 
 

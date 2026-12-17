@@ -1,7 +1,7 @@
 extends "res://tests/test_case.gd"
 ## Anonymous play stats: where a copy says it came from, the player's code, a report's fields and limits, the start
-## flag, the setting that stops it all, milestones kept until the server accepts them, a computer asleep, and the
-## milestones a game has reached.
+## flag, the setting that stops it all, milestones kept until the server accepts them, a computer asleep, the
+## milestones a game has reached, and the wait for the last report as the game closes.
 
 const P := preload("res://scripts/autoload/play_stats.gd")
 const CACHE := "user://test_play.cfg"
@@ -28,6 +28,21 @@ func _stats(fresh := true) -> Node:
 		_bodies.append(body)
 		done.call(_answer)
 	return s
+
+
+## A PlayStats in the tree whose fake server answers `after` seconds after a report, or never when it is negative.
+func _answering_after(after: float) -> Node:
+	var s := _stats()
+	s.send = func(body: Dictionary, done: Callable) -> void:
+		_bodies.append(body)
+		if after >= 0.0:
+			_tree().create_timer(after).timeout.connect(func() -> void: done.call(200))
+	_tree().root.add_child(s)
+	return s
+
+
+func _tree() -> SceneTree:
+	return Engine.get_main_loop() as SceneTree
 
 
 func _forget(path: String) -> void:
@@ -310,3 +325,47 @@ func test_buying_on_the_website_is_a_milestone() -> void:
 	web.free()
 	_forget(STORE_CACHE)
 	s.free()
+
+
+func test_closing_waits_for_the_last_report_until_it_is_answered() -> void:
+	var s := _answering_after(0.1)
+	s._seconds = 40.0
+	var start := Time.get_ticks_msec()
+	await s.last_report()
+	var took := Time.get_ticks_msec() - start
+	check(_bodies.size() == 1 and _bodies[0]["seconds"] == 40 and not s._sending, "the last report goes and is answered")
+	check(took < 1000, "and the game closes as soon as the answer comes, well inside the cap: %d ms" % took)
+	s.free()
+
+
+func test_closing_never_waits_past_the_cap() -> void:
+	check(P.LAST_WAIT == 2.0, "the game waits two seconds at most")
+	var s := _answering_after(-1.0)
+	s.last_wait = 0.5
+	var start := Time.get_ticks_msec()
+	await s.last_report()
+	var took := Time.get_ticks_msec() - start
+	check(took >= 450 and took < 1500, "a server that never answers keeps the game only until the cap: %d ms" % took)
+	start = Time.get_ticks_msec()
+	await s.last_report()
+	took = Time.get_ticks_msec() - start
+	check(_bodies.size() == 1, "a report already on its way is waited for, not sent again")
+	check(took >= 450 and took < 1500, "and that wait is capped too: %d ms" % took)
+	s.free()
+
+
+func test_closing_with_stats_off_waits_for_nothing() -> void:
+	var s := _answering_after(-1.0)
+	_on = false
+	var start := Time.get_ticks_msec()
+	await s.last_report()
+	check(Time.get_ticks_msec() - start < 100 and _bodies.is_empty(), "with stats off the game closes at once and sends nothing")
+	_on = true
+	s.active = false
+	start = Time.get_ticks_msec()
+	await s.last_report()
+	check(Time.get_ticks_msec() - start < 100 and _bodies.is_empty(), "as does a copy that never reports")
+	s.free()
+	start = Time.get_ticks_msec()
+	await PlayStats.last_report()
+	check(Time.get_ticks_msec() - start < 100, "so this test run's own PlayStats never holds up quitting")
