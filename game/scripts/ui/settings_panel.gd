@@ -154,6 +154,9 @@ static func _gameplay(page: VBoxContainer) -> void:
 	# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 	if FullGame.locked():
 		Ui.setting(page, "Already bought the full game?", "Restore purchase", _restore, WIDTH)
+		# Giveaway codes are made by the website's store, so only its copies take them.
+		if FullGame.website():
+			Ui.setting(page, "Have a code for the full game?", "Redeem a code", func(): RedeemBox.open(), WIDTH)
 	# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 	if Windowing.phone:
 		Ui.setting(page, "Privacy policy", "Open", func(): open_url.call(String(Data.value("privacy_policy", ""))), WIDTH)

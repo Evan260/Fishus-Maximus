@@ -1,12 +1,13 @@
 extends "res://tests/test_case.gd"
 ## The full game sold on slowsundaygames.com: WebStore against a fake server that answers as the real one's contract
-## says, the unlock button while the payment is finished in the browser, Restore purchase by an emailed code, and the
-## Steam build, which has no web_store feature and stays open.
+## says, the unlock button while the payment is finished in the browser, Restore purchase by an emailed code, a code a
+## creator gave away, and the Steam build, which has no web_store feature and stays open.
 
 const CACHE := "user://test_web_store.cfg"
 const PRICE := "CA$4.99"
 const CHECKOUT := "https://checkout.stripe.com/c/pay/cs_test_example"
 const EMAIL := "buyer@example.com"
+const CODE := "QX7P-29HD-MM4F"
 
 var _clock := 1000.0
 var _opened: Array[String] = []
@@ -278,6 +279,99 @@ func test_a_wrong_code_or_an_email_that_never_bought_it_says_so() -> void:
 	await _tree().process_frame
 	check(_cards_saying(said["STORE_UNAVAILABLE"][1]) == 1, "and a code that cannot be sent says the store cannot be reached")
 	_done(web)
+
+
+func test_the_website_offers_a_code_beside_restore_purchase() -> void:
+	var was: String = SettingsPanel.tab
+	SettingsPanel.tab = "Gameplay"
+	SettingsPanel.open()
+	await _tree().process_frame
+	check(_button(Nav.ui, "Redeem a code") == null, "a Steam copy, with nothing for sale, takes no code")
+	var server := FakeServer.new()
+	server.reply("redeem", 200, {"owned": true})
+	var web := _shop(server)
+	SettingsPanel.open()
+	await _tree().process_frame
+	var restore := _button(Nav.ui, "Restore purchase")
+	var redeem := _button(Nav.ui, "Redeem a code")
+	check(restore != null and redeem != null and redeem.get_parent().get_index() == restore.get_parent().get_index() + 1, "a locked website copy offers Redeem a code just under Restore purchase")
+	check(_cards_saying("Have a code for the full game?") == 1, "beside the question of whether there is a code")
+	_full().redeem_code(CODE)
+	SettingsPanel.open()
+	await _tree().process_frame
+	check(_button(Nav.ui, "Redeem a code") == null and _button(Nav.ui, "Restore purchase") == null, "and once the full game is open the settings offer neither")
+	SettingsPanel.tab = was
+	_done(web)
+
+
+func test_redeeming_a_giveaway_code() -> void:
+	var server := FakeServer.new()
+	server.reply("redeem", 200, {"owned": true})
+	var web := _shop(server)
+	var box := await _redeem_box()
+	check(box != null and server.count("status") == 1, "Redeem a code opens the box without asking the server anything")
+	if box == null:
+		_done(web)
+		return
+	var redeem := _button(box, "Redeem")
+	check(redeem.disabled, "nothing can be redeemed until a code is typed")
+	_type(box, "RedeemCode", "qx7p-29hd-mm4")
+	check(redeem.disabled, "eleven letters and digits are not a code")
+	_type(box, "RedeemCode", " qx7p 29hd-mm4f ")
+	check(not redeem.disabled, "twelve are, typed in any case with dashes or spaces")
+	redeem.pressed.emit()
+	check(server.calls.has(["redeem", {"game": "fishus", "code": "QX7P29HDMM4F", "install": web.install_id()}]), "Redeem sends the code in capitals without dashes, with the game and install (%s)" % str(server.calls))
+	await _tree().process_frame
+	check(_full().owned() and not _full().locked() and not Game.is_demo(), "and a good code opens the full game")
+	var cfg := ConfigFile.new()
+	cfg.load(CACHE)
+	check(bool(cfg.get_value("store", "full_game", false)), "which store.cfg keeps, as it keeps a restored purchase")
+	check(_heard == ["redeemed"] and _cards_saying("The full game is unlocked. Enjoy the whole bay!") == 1 and not is_instance_valid(box), "with the box closed and a card saying so (%s)" % str(_heard))
+	_done(web)
+
+
+func test_a_code_the_server_turns_down_shows_its_reason() -> void:
+	var server := FakeServer.new()
+	var web := _shop(server)
+	var box := await _redeem_box()
+	if box == null:
+		check(false, "the box opens")
+		_done(web)
+		return
+	_type(box, "RedeemCode", CODE)
+	var said := {
+		"BAD_REQUEST": [400, "That doesn't look like a code."],
+		"WRONG_CODE": [400, "That code isn't right, or it is already used on 3 computers."],
+		"OTHER_GAME": [400, "That code is for Farmus Maximus."],
+		"RATE_LIMITED": [429, "That was a lot of tries. Please wait a few minutes."],
+		"STORE_UNAVAILABLE": [503, "The store is resting. Please try again later."],
+	}
+	for error in said:
+		server.reply("redeem", said[error][0], {"error": error, "message": said[error][1]})
+		_button(box, "Redeem").pressed.emit()
+		await _tree().process_frame
+		check(_cards_saying(said[error][1]) == 1, "%s shows the server's own words on a card" % error)
+		check(_full().locked() and is_instance_valid(box) and not _button(box, "Redeem").disabled, "and leaves the box open to try again (%s)" % error)
+		_clear_toasts()
+	server.reply("redeem", 0, {})
+	_button(box, "Redeem").pressed.emit()
+	await _tree().process_frame
+	check(_cards_saying("The store cannot be reached right now. Please try again later.") == 1, "and no connection says the store cannot be reached")
+	_done(web)
+
+
+## Opens Settings at Gameplay and presses Redeem a code; returns the box it opens.
+func _redeem_box() -> RedeemBox:
+	var was: String = SettingsPanel.tab
+	SettingsPanel.tab = "Gameplay"
+	SettingsPanel.open()
+	await _tree().process_frame
+	var redeem := _button(Nav.ui, "Redeem a code")
+	if redeem:
+		redeem.pressed.emit()
+	SettingsPanel.tab = was
+	await _tree().process_frame
+	return _shown(Nav.ui, "RedeemBox") as RedeemBox
 
 
 ## Opens Settings at Gameplay and presses Restore purchase; returns the box it opens.

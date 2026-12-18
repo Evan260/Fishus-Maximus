@@ -346,6 +346,7 @@ func test_phones_offer_to_restore_a_purchase_in_the_settings() -> void:
 	var restore := _button("Restore purchase")
 	check(restore != null, "a phone that has not bought the full game offers to restore a purchase")
 	check(_shown("Already bought the full game?"), "beside the question of whether the full game was bought already")
+	check(_button("Redeem a code") == null, "but takes no giveaway code, which only the website's copies take")
 	if restore:
 		restore.pressed.emit()
 	check(store.calls.has(["query_owned"]), "which asks the store what was bought")

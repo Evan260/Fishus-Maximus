@@ -93,6 +93,8 @@ static func store_result(result: String) -> void:
 			thank_you()
 		"restored":
 			Toast.say("The full game is unlocked again. Welcome back!")
+		"redeemed":
+			Toast.say("The full game is unlocked. Enjoy the whole bay!")
 		"pending":
 			Toast.say("Your purchase is waiting for its payment. The whole bay opens as soon as it goes through.")
 		"error":
@@ -111,6 +113,8 @@ static func store_result(result: String) -> void:
 			Toast.say("That code isn't right, or it has run out. Please check it, or send a new one.")
 		"not_bought":
 			Toast.say("That email address hasn't bought the full game. Please use the address you paid with.")
+		"refused":
+			Toast.say(FullGame.refusal)
 
 
 ## The card after buying the full game, in place of any window open, as the whole bay opens with the game as it was.

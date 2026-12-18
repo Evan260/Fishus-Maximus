@@ -356,6 +356,28 @@ func test_buying_on_the_website_is_a_milestone() -> void:
 	s.free()
 
 
+func test_a_redeemed_giveaway_code_is_bought() -> void:
+	var s := _stats()
+	var full: Node = (Engine.get_main_loop() as SceneTree).root.get_node("FullGame")
+	var kept: String = full.cache_path
+	_forget(STORE_CACHE)
+	full.cache_path = STORE_CACHE
+	var web := WebStore.new()
+	web.cache_path = STORE_CACHE
+	web.send = func(endpoint: String, _body: Dictionary, done: Callable) -> void: done.call(200, {"owned": endpoint == "redeem"})
+	full.use_store(web, web.game)
+	s._note_bought()
+	check(s._pending.is_empty(), "a website copy without the full game has bought nothing")
+	full.redeem_code("QX7P-29HD-MM4F")
+	s._note_bought()
+	check(s._pending == ["bought"], "a giveaway code redeemed is bought, as a restored purchase is")
+	full.use_store(null)
+	full.cache_path = kept
+	web.free()
+	_forget(STORE_CACHE)
+	s.free()
+
+
 func test_closing_waits_for_the_last_report_until_it_is_answered() -> void:
 	var s := _answering_after(0.1)
 	s._seconds = 40.0
