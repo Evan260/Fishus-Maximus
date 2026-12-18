@@ -11,6 +11,8 @@ const CARD_WIDTH := 112.0
 const CARD_GAP := 6.0
 ## The room inside a card's painted frame round its picture and words.
 const CARD_PAD := 6.0
+## The studio's news signup, tagged with where the player came from.
+const NEWS := "https://slowsundaygames.com/news/?from=fishus-game"
 
 static var _icons := {}
 
@@ -40,6 +42,9 @@ static func open(listed := games()) -> void:
 	col.add_child(row)
 	for game in listed:
 		_card(row, game)
+	var signup := func(): OS.shell_open(NEWS)
+	var news := Ui.button(col, "Get an email when a new game comes out", signup)
+	news.name = "News"
 
 
 ## One game's card: the whole card is a button, with its picture, name and line about it laid on the wood.
