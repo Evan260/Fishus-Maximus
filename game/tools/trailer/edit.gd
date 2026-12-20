@@ -78,7 +78,7 @@ const LEGEND := [
 	{"shot": "legend", "from": 12.2, "beats": 4, "caption": "something huge is\nunder my boat", "caption_at": 0.0},
 	{"shot": "legend", "from": 15.6, "beats": 6, "caption": "it's a legend", "caption_at": 0.0},
 	{"shot": "legend", "from": 20.7, "beats": 3, "caption": "older than\nthe town itself", "caption_at": 0.0},
-	{"shot": "legend", "from": 24.0, "beats": 6, "caption": "the only one\nin the whole bay", "caption_at": 0.0},
+	{"shot": "legend", "from": 23.27, "beats": 6, "caption": "the only one\nin the whole bay", "caption_at": 0.0},
 	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.45},
 ]
 ## The four boats, from the skiff to the big boat, each with the dog aboard.
