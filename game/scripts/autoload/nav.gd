@@ -121,8 +121,7 @@ func _notification(what: int) -> void:
 
 
 ## A phone's back gesture steps back one place at a time: it closes what is open, then leaves the town, the pond or the
-## bay map, goes from the boat to the title, and on the title puts the game away as the home button would. Returns
-## what it did.
+## bay map, goes from the boat to the title, and on the title asks whether to quit. Returns what it did.
 func back_gesture() -> String:
 	if _busy:
 		return "busy"
@@ -139,9 +138,9 @@ func back_gesture() -> String:
 		"title":
 			Saves.save()
 			go("title")
-		"background":
-			if Engine.has_singleton("AndroidRuntime"):
-				Engine.get_singleton("AndroidRuntime").getActivity().moveTaskToBack(true)
+		"ask":
+			if current != null and current.has_method("ask_quit"):
+				current.ask_quit()
 	return step
 
 

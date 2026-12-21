@@ -157,9 +157,21 @@ static func _gameplay(page: VBoxContainer) -> void:
 		# Giveaway codes are made by the website's store, so only its copies take them.
 		if FullGame.website():
 			Ui.setting(page, "Have a code for the full game?", "Redeem a code", func(): RedeemBox.open(), WIDTH)
+	# Android phones and the phone preview come from Google Play, whose page the rating opens.
+	if Windowing.phone and not OS.has_feature("ios"):
+		var rate := Ui.setting(page, "Enjoying the game?", "Rate the game", rate_game, WIDTH)
+		rate.get_parent().name = "RateGame"
 	# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 	if Windowing.phone:
 		Ui.setting(page, "Privacy policy", "Open", func(): open_url.call(String(Data.value("privacy_policy", ""))), WIDTH)
+
+
+## Opens the game's page in the Play Store app, or in the browser where that app is missing, as on a computer.
+static func rate_game() -> void:
+	var id: String = ProjectSettings.get_setting("slowsunday/package_name", "")
+	if OS.has_feature("android") and OS.shell_open("market://details?id=" + id) == OK:
+		return
+	open_url.call("https://play.google.com/store/apps/details?id=" + id)
 
 
 static func _restore() -> void:

@@ -210,11 +210,28 @@ func _show_menu() -> void:
 	MoreGamesPanel.menu_button(row).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# A phone game is put away rather than quit, so a phone has no Quit.
 	if not Windowing.phone:
-		# The close notification goes out first, so the window's size and the settings are kept as when closing the window.
-		Ui.button(_menu, "Quit", func():
-			get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
-			Audio.quit())
+		Ui.button(_menu, "Quit", quit_game)
 	_place()
+
+
+## A phone's back gesture on the title asks first, since a stray swipe would otherwise end the game.
+func ask_quit() -> void:
+	var col := Ui.frame("Quit the game?", 200, 64)
+	var row := HBoxContainer.new()
+	row.name = "QuitRow"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	col.add_child(row)
+	var quit := Ui.button(row, "Quit", quit_game)
+	quit.name = "Quit"
+	var keep := Ui.button(row, "Keep playing", Ui.close_window)
+	keep.name = "KeepPlaying"
+
+
+## The close notification goes out first, so the window's size and the settings are kept as when closing the window.
+func quit_game() -> void:
+	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	Audio.quit()
 
 
 ## The store's price arrived or the full game was bought, which changes the unlock button and the word Demo.

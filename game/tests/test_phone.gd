@@ -59,7 +59,7 @@ func test_the_back_gesture_steps_back_one_place_at_a_time() -> void:
 		"the pond and the bay map step back too")
 	check(Touch.back_step(false, "coast", false) == "title", "the boat goes back to the title")
 	check(Touch.back_step(false, "coast", true) == "stay", "but never with a fish on the line")
-	check(Touch.back_step(false, "title", false) == "background", "and the title puts the game away")
+	check(Touch.back_step(false, "title", false) == "ask", "and the title asks before quitting")
 
 
 func test_a_finger_on_the_water_reels_in_or_sets_the_bait_deeper() -> void:
@@ -389,6 +389,54 @@ func test_a_phone_links_the_privacy_policy_in_the_settings() -> void:
 	SettingsPanel.open_url = opener
 	SettingsPanel.tab = kept
 	_clear()
+	_phone(false)
+
+
+func test_a_phone_rates_the_game_on_google_play_from_the_settings() -> void:
+	_clear()
+	var kept: String = SettingsPanel.tab
+	var opener: Callable = SettingsPanel.open_url
+	var opened := []
+	SettingsPanel.open_url = func(url: String) -> void: opened.append(url)
+	SettingsPanel.tab = "Gameplay"
+	SettingsPanel.open()
+	check(Nav.ui.get_node("Window").find_child("RateGame", true, false) == null, "a computer has no Google Play page to rate")
+	_phone(true)
+	_clear()
+	SettingsPanel.open()
+	var row: Node = Nav.ui.get_node("Window").find_child("RateGame", true, false)
+	check(row != null and row.get_child(1).text == "Rate the game", "a phone's gameplay settings offer to rate the game")
+	if row:
+		row.get_child(1).pressed.emit()
+	check(opened == ["https://play.google.com/store/apps/details?id=com.slowsunday.fishusmaximus"],
+		"which opens its Google Play page where the Play Store app is missing: %s" % [opened])
+	SettingsPanel.open_url = opener
+	SettingsPanel.tab = kept
+	_clear()
+	_phone(false)
+
+
+func test_the_back_gesture_on_the_title_asks_before_quitting() -> void:
+	_phone(true)
+	_clear()
+	var t: Node = load(Nav.SCREENS["title"]).new()
+	Nav.port.add_child(t)
+	t.enter({})
+	var before := [Nav.current, Nav.current_name]
+	Nav.current = t
+	Nav.current_name = "title"
+	check(Nav.back_gesture() == "ask" and Ui.window_open(), "the back gesture on the title opens a window asking first")
+	var words: Array = Nav.ui.get_node("Window").find_children("*", "Button", true, false).map(func(b): return b.text)
+	check("Quit" in words and "Keep playing" in words, "with Quit and Keep playing: %s" % [words])
+	check(Nav.back_gesture() == "close" and not Ui.window_open(), "and the back gesture again keeps playing")
+	Nav.back_gesture()
+	(Nav.ui.get_node("Window").find_child("KeepPlaying", true, false) as Button).pressed.emit()
+	await Nav.get_tree().process_frame
+	check(not Ui.window_open(), "as Keep playing does")
+	Nav.current = before[0]
+	Nav.current_name = before[1]
+	_clear()
+	t.free()
 	_phone(false)
 
 

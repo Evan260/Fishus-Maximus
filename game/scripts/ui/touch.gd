@@ -16,13 +16,13 @@ static func is_tap(moved: float, slop: float, held: bool) -> bool:
 
 
 ## What the back gesture does next: "close" what is open, "leave" the town, the pond or the bay map, go from the boat to
-## the "title", put the game in the "background" from the title, or "stay" while a fish is on the line.
+## the "title", "ask" whether to quit from the title, or "stay" while a fish is on the line.
 static func back_step(something_open: bool, screen: String, fighting: bool) -> String:
 	if something_open:
 		return "close"
 	match screen:
 		"title":
-			return "background"
+			return "ask"
 		"coast":
 			return "stay" if fighting else "title"
 	return "leave"
