@@ -193,7 +193,7 @@ func _refresh_ui() -> void:
 	_sleep.visible = Clock.hour(float(Game.state["time"])) >= 16.0 or Clock.is_night(float(Game.state["time"]))
 	var ch: Dictionary = Data.chapters[int(Game.state["chapter"]) - 1]
 	var first := "%s   %s" % [Ui.coins_text(int(Game.state["denarii"])), tr("Day %d, %s") % [day + 1, tr(Clock.season(day))]]
-	var second := "%s   %s" % [tr("%s: name %d") % [tr(ch["name"]), int(Game.state["reputation"])],
+	var second := "%s   %s" % [tr("%s: fame %d") % [tr(ch["name"]), int(Game.state["reputation"])],
 		tr("Hold %d/%d") % [Game.state["hold"].size(), int(Data.boats[Game.state["boat"]]["hold"])]]
 	var line := first + "   " + second
 	# A larger interface can leave too little room across for one line, so the chapter and the hold then go on a second.
