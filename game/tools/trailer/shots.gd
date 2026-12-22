@@ -574,7 +574,8 @@ func _shot_store() -> void:
 
 
 ## Takes the picture at --shot-at seconds, or after --clear-from seconds at the first moment the view is clear (see
-## `_clear_view`). A fish cut off by the picture's edge, behind a button or crossing a larger one is left out of it.
+## `_clear_view`). A fish cut off by the picture's edge, behind a button, a window or the banner, or crossing a larger
+## one is left out of it.
 func _shoot_when_clear() -> void:
 	while Dev.time < Dev.num("shot-at", 4.0):
 		await get_tree().process_frame
@@ -610,10 +611,12 @@ func _clear_view(wanted: int) -> bool:
 	return whole.size() >= wanted
 
 
-## Whether two fish in view cross each other, which fish of one shoal may.
+## Whether two fish in view cross or touch each other, which small fish of one shoal may.
 func _crossing(a: Array, b: Array) -> bool:
 	var kind := str(a[0]["id"])
-	return a[1].intersects(b[1]) and not (Data.fish[kind].get("shoal", false) and b[0]["id"] == kind)
+	# Small fish swim packed in a shoal, but two large ones touching read as one shape.
+	var packed: bool = Data.fish[kind].get("shoal", false) and b[0]["id"] == kind and a[1].size.x < 32.0 * Nav.ui_zoom / float(Nav.zoom)
+	return a[1].grow(2.0).intersects(b[1]) and not packed
 
 
 ## The fish of the coast or the pond that show in the picture, each with where it is in interface pixels.
@@ -630,8 +633,12 @@ func _fish_in_view() -> Array:
 	return out
 
 
+## Whether a fish is partly hidden behind a button, a window or the catch banner.
 func _behind_a_button(r: Rect2) -> bool:
-	return Nav.ui.find_children("*", "BaseButton", true, false).any(func(b): return b.is_visible_in_tree() and r.intersects(b.get_global_rect()))
+	if CatchCard.is_open() and r.intersects(CatchCard._open.get_global_rect()):
+		return true
+	var over := Nav.ui.find_children("*", "BaseButton", true, false) + Nav.ui.find_children("*", "PanelContainer", true, false)
+	return over.any(func(b): return b.is_visible_in_tree() and r.intersects(b.get_global_rect()))
 
 
 ## Stands the first townsfolk at these places along the street, in game pixels, and leaves the rest out of the picture.

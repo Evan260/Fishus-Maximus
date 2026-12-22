@@ -22,6 +22,9 @@ func _ready() -> void:
 	if Dev.has("trailer-shot"):
 		add_child(load("res://tools/trailer/shots.gd").new())
 		return
+	if Dev.has("store-caption"):
+		add_child(load("res://tools/store/caption.gd").new())
+		return
 	# --slot=N plays that slot's game on the screen named, as Continue does, for checks on a real game.
 	if Dev.has("slot") and Saves.load_slot(int(Dev.get_arg("slot"))):
 		Game.catch_up()
