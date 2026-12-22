@@ -147,7 +147,7 @@ func _relayout() -> void:
 	_land.place_at(cam)
 	_murk.place_at(cam, _lit.modulate)
 	swimmers.cam = cam
-	_water.queue_redraw()
+	_water.refresh()
 	_ground.place_at(cam)
 	_surface.queue_redraw()
 

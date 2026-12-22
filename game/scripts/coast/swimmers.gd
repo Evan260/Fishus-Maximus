@@ -65,6 +65,8 @@ var with_legends := true
 static var _mouths := {}
 ## Where the hook is while a fish is at the bait, which it keeps its mouth on; null when no fish is.
 var held_at = null
+## The depth of water each kind needs, worked out once, since every fish asks it every frame.
+var _needed := {}
 
 
 func setup(id: String, bed: Seabed, rng: RandomNumberGenerator) -> void:
@@ -273,11 +275,12 @@ func step(delta: float, bait, bait_id: String) -> void:
 			_spawn()
 	var keep: Array = []
 	var biting := fish.any(func(f): return f["state"] == "approach")
+	var view := Nav.view()
 	for f in fish:
 		if f["state"] == "gone":
 			f["sprite"].queue_free()
 			continue
-		if absf(f["pos"].x - (cam.x + Nav.view().x / 2.0)) > Nav.view().x + REACH * 1.6:
+		if absf(f["pos"].x - (cam.x + view.x / 2.0)) > view.x + REACH * 1.6:
 			f["sprite"].queue_free()
 			f["state"] = "gone"
 			continue
@@ -422,10 +425,16 @@ func _show(f: Dictionary, moved: Vector2, delta: float) -> void:
 	f["width"] = move_toward(f["width"], narrow if turning else 1.0, delta * 3.0)
 	f["swim"] = fmod(f["swim"] + delta * (3.0 + moved.length() * 0.5), TAU * 64.0)
 	var s: Sprite2D = f["sprite"]
-	s.flip_h = f["face"] < 0.0
+	var flip: bool = f["face"] < 0.0
+	if s.flip_h != flip:
+		s.flip_h = flip
 	s.scale = Vector2(f["size"] * f["width"], f["size"])
 	s.position = f["pos"] - cam
-	Pixels.set_swim(s, f["swim"])
+	# A fish out past the view's sides is not drawn, so its tail is set again once it swims into sight.
+	var half := Nav.view().x / 2.0
+	var wide := s.texture.get_width() * float(f["size"]) if s.texture else 0.0
+	if absf(s.position.x - half) < half + wide + 8.0:
+		Pixels.set_swim(s, f["swim"])
 
 
 ## Where a fish takes the bait: its mouth on it, though no deeper than lying on the seabed beside a hook resting there.
@@ -452,7 +461,9 @@ static func room_for_fish(water: float) -> float:
 
 ## Whether the water at x is deep enough for a kind of fish to swim in.
 func deep_enough(id: String, x: float) -> bool:
-	return seabed.depth_at(x) >= Catalog.water_needed(id)
+	if not _needed.has(id):
+		_needed[id] = Catalog.water_needed(id)
+	return seabed.depth_at(x) >= float(_needed[id])
 
 
 ## Takes a fish off the swimmers, when it is hooked or has given up on the bait; a scared fish darts away.

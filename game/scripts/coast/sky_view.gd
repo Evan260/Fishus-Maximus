@@ -130,6 +130,14 @@ var _flock: Node2D
 var force_aurora := false
 var aurora_shape := ""
 var _rolled_for := []
+## The hour's colours and where the sun glows from below the horizon, kept with what they were worked out for, since the
+## sky and every band of sea ask for them more than once a frame.
+var _palette := {}
+var _palette_for := [NAN, NAN, NAN]
+var _edge := Vector2(NAN, NAN)
+var _edge_for := [NAN, NAN, NAN]
+## The frame the screen last laid the sky out in.
+var _followed := -10
 var _tonight := false
 var _rising := false
 
@@ -180,6 +188,7 @@ func follow(cam: Vector2, at_hour: float, now: String) -> void:
 	hour = at_hour
 	weather = now
 	_cam = cam
+	_followed = Engine.get_process_frames()
 	_lay_out()
 	if not _settled:
 		_settled = true
@@ -201,7 +210,7 @@ func clouds() -> Array:
 ## "moon" in the sky's pixels (NAN while down), "sun_colour", "glow_radius", "moon_light" from 0 to 1, and "grey" and
 ## "dark".
 func look() -> Dictionary:
-	var out := SkyPalette.at(hour, _grey, _dark)
+	var out := _colours().duplicate()
 	out["grey"] = _grey
 	out["dark"] = _dark
 	out["sun"] = _sun.position if _sun.visible else Vector2(NAN, NAN)
@@ -383,14 +392,16 @@ func _process(delta: float) -> void:
 		c["x"] = float(c["x"]) + float(c["speed"]) * wind * delta
 		var s: Sprite2D = c["sprite"]
 		s.modulate.a = move_toward(s.modulate.a, _shown(c), delta * 0.2)
-	_place_clouds()
-	_paint()
+	# A screen that lays the sky out every frame does so after this, placing the clouds and painting the sky itself.
+	if _followed != Engine.get_process_frames() - 1:
+		_place_clouds()
+		_paint()
 	_show_aurora(delta)
 	_fly_birds(delta)
 
 
 func _paint() -> void:
-	var look := SkyPalette.at(hour, _grey, _dark)
+	var look := _colours()
 	var sky := _gradient.material as ShaderMaterial
 	for key in ["zenith", "middle", "low", "glow"]:
 		sky.set_shader_parameter(key, look[key])
@@ -404,14 +415,7 @@ func _paint() -> void:
 		sky.set_shader_parameter("sun", pos)
 		sky.set_shader_parameter("glow_radius", lerpf(GLOW.x, GLOW.y, height))
 	else:
-		# Just below the horizon the sky still glows where the sun went down or is about to come up.
-		var near := hour
-		var toward := 1.0 if fposmod(hour, 24.0) < 12.0 else -1.0
-		for i in 160:
-			near += toward * 0.05
-			if not is_nan(SkyPalette.sun_position(near, span.x, span.y - span.x, HORIZON, RISE).x):
-				break
-		var edge := SkyPalette.sun_position(near, span.x, span.y - span.x, HORIZON, RISE)
+		var edge := _glow_edge(span)
 		if not is_nan(edge.x):
 			sky.set_shader_parameter("sun", Vector2(edge.x, HORIZON + 12.0))
 			sky.set_shader_parameter("glow_radius", GLOW.x)
@@ -422,6 +426,27 @@ func _paint() -> void:
 	_cloud_look.set_shader_parameter("shade", look["shade"])
 	_night.modulate.a = night
 	_place_moon(span)
+
+
+func _colours() -> Dictionary:
+	if _palette_for != [hour, _grey, _dark]:
+		_palette_for = [hour, _grey, _dark]
+		_palette = SkyPalette.at(hour, _grey, _dark)
+	return _palette
+
+
+## Just below the horizon the sky still glows where the sun went down or is about to come up.
+func _glow_edge(span: Vector2) -> Vector2:
+	if _edge_for != [hour, span.x, span.y]:
+		_edge_for = [hour, span.x, span.y]
+		var near := hour
+		var toward := 1.0 if fposmod(hour, 24.0) < 12.0 else -1.0
+		for i in 160:
+			near += toward * 0.05
+			if not is_nan(SkyPalette.sun_position(near, span.x, span.y - span.x, HORIZON, RISE).x):
+				break
+		_edge = SkyPalette.sun_position(near, span.x, span.y - span.x, HORIZON, RISE)
+	return _edge
 
 
 ## The moon rises on the left at dusk, climbs in an arc and sets on the right at dawn.

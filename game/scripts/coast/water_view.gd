@@ -11,6 +11,24 @@ var cam := Vector2(0, CoastCamera.HOME_Y)
 var depth := 300.0
 var time := 0.0
 var rays := 1.0
+## The rays move every frame while the water itself changes only when the view does, so they are drawn apart.
+var _rays: Node2D
+var _drawn_for := []
+
+
+func _init() -> void:
+	_rays = Node2D.new()
+	_rays.draw.connect(_draw_rays)
+	add_child(_rays)
+
+
+## Draws the water again for the camera and the time, the water itself only when the view has moved up or down.
+func refresh() -> void:
+	var key := [cam.y, depth, Nav.view(), get_canvas_transform().origin.y]
+	if key != _drawn_for:
+		_drawn_for = key
+		queue_redraw()
+	_rays.queue_redraw()
 
 
 ## The water's colour some rows under the waterline of a place so deep, as painted.
@@ -30,6 +48,9 @@ func _draw() -> void:
 	# The desktop strip shifts the canvas up to the waterline, so the water runs to the bottom of what is on screen.
 	for y in range(int(top), int(view.y - get_canvas_transform().origin.y), 2):
 		draw_rect(Rect2(0, y, view.x, 2), water_at(y + cam.y, depth))
+
+
+func _draw_rays() -> void:
 	if rays <= 0.0:
 		return
 	for i in 7:
@@ -41,7 +62,7 @@ func _draw() -> void:
 			var f0 := k / 8.0
 			var f1 := (k + 1) / 8.0
 			var c := Color(1.0, 0.93, 0.8, alpha * (1.0 - f0))
-			draw_primitive(PackedVector2Array([Vector2(x + 70 * f0, a0), Vector2(x + 22 + 82 * f0, a0),
+			_rays.draw_primitive(PackedVector2Array([Vector2(x + 70 * f0, a0), Vector2(x + 22 + 82 * f0, a0),
 				Vector2(x + 22 + 82 * f1, a0 + 22), Vector2(x + 70 * f1, a0 + 22)]), PackedColorArray([c, c, c, c]), PackedVector2Array())
 
 

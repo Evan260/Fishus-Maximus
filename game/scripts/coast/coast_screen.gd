@@ -643,7 +643,7 @@ func relayout() -> void:
 	_murk.place_at(camera.cam, _lit.modulate)
 	_ground.place_at(camera.cam)
 	_line.queue_redraw()
-	_water.queue_redraw()
+	_water.refresh()
 
 
 ## What the plants in front of the view must not hide, in view pixels: the boat, the float or the hook, the fish being

@@ -535,7 +535,8 @@ func _update_fps() -> void:
 	if not _windowed():
 		return
 	# A cozy game left running beside the player's work should barely touch the processor or the battery.
-	var fps := 0
+	# A phone's screen may refresh at 90 or 120 a second, and a steady 60 runs smoother and cooler there than chasing that.
+	var fps := 60 if phone else 0
 	if strip_dragging:
 		fps = 0
 	elif strip and focus_mode:

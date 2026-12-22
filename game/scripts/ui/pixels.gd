@@ -25,9 +25,9 @@ static func set_swim(node: CanvasItem, phase: float, wave := -1.0) -> void:
 	var m := node.material as ShaderMaterial
 	if m == null:
 		return
-	m.set_shader_parameter("swim", phase)
+	m.set_shader_parameter(&"swim", phase)
 	if wave >= 0.0:
-		m.set_shader_parameter("wave", wave)
+		m.set_shader_parameter(&"wave", wave)
 
 
 ## A picture shrunk to a share of its size at its own pixels, as the game showed it when it was drawn at 480 by 270.
@@ -46,18 +46,25 @@ static func shrunk(tex: Texture2D, share: float) -> Texture2D:
 
 ## A line `width` game pixels thick from a to b, its first pixel's top left corner at a.
 static func line(on: CanvasItem, a: Vector2, b: Vector2, colour: Color, width := 1) -> void:
-	var d := (b - a).round()
+	for r in runs((b - a).round(), width):
+		on.draw_rect(Rect2(a + r.position, r.size), colour)
+
+
+## The rectangles a line `d` long and `width` thick is drawn as, from its start: each run of pixels in one row, or one
+## column, as a single rectangle.
+static func runs(d: Vector2, width := 1) -> Array[Rect2]:
+	var out: Array[Rect2] = []
 	var n := int(maxf(absf(d.x), absf(d.y)))
 	var across := 1 if absf(d.x) >= absf(d.y) else 0
 	var start := 0
 	for k in range(1, n + 2):
 		if k <= n and _step(d, k, n)[across] == _step(d, start, n)[across]:
 			continue
-		# Each run of pixels in one row, or one column, is drawn as a single rectangle.
 		var p := _step(d, start, n)
 		var q := _step(d, k - 1, n)
-		on.draw_rect(Rect2(a + p.min(q), (q - p).abs() + Vector2(width, width)), colour)
+		out.append(Rect2(p.min(q), (q - p).abs() + Vector2(width, width)))
 		start = k
+	return out
 
 
 static func _step(d: Vector2, k: int, n: int) -> Vector2:
@@ -102,6 +109,10 @@ static func disc(on: CanvasItem, centre: Vector2, radius: float, colour: Color) 
 
 
 ## How many pixels each side of the middle a row of a disc reaches, or -1 when the row misses it.
+static func half_row(radius: float, row: int) -> int:
+	return _half(radius, row)
+
+
 static func _half(radius: float, row: int) -> int:
 	var y := row + 0.5
 	if absf(y) > radius:

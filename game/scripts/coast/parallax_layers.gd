@@ -67,6 +67,8 @@ var _fronts: Array = []
 var _clear: Array = []
 var _front_time := 0.0
 var _bed_look: ShaderMaterial
+## The values last sent to each sea's shader, by its material, so one that has not changed is not sent again.
+var _sent := {}
 var time := 0.0
 ## The sky the sea mirrors; without one the sea shows a clear noon.
 var sky: SkyView
@@ -85,6 +87,7 @@ func build(layers: Array) -> void:
 		n["node"].queue_free()
 	_nodes.clear()
 	_waters.clear()
+	_sent.clear()
 	_bands.clear()
 	_reflections.clear()
 	_swaying.clear()
@@ -402,8 +405,10 @@ func _place_fronts(cam: Vector2) -> void:
 		var hold := FRONT_HOLD if f["progress"] > 0.0 else 0.0
 		var area := Rect2(s.position + Vector2(used.position), Vector2(used.size)).grow(FRONT_ROOM + hold)
 		var away := (bottom and lift < hold - FRONT_DIP) or _clear.any(func(r: Rect2): return area.intersects(r, true))
-		f["progress"] = move_toward(f["progress"], 1.0 if away else 0.0, dt / FRONT_SECONDS)
-		s.material.set_shader_parameter("progress", f["progress"])
+		var progress := move_toward(f["progress"], 1.0 if away else 0.0, dt / FRONT_SECONDS)
+		if progress != f["progress"]:
+			f["progress"] = progress
+			s.material.set_shader_parameter(&"progress", progress)
 ## The look of a piece lying on the seabed, its colours mostly drained by the murky water; one is shared by them all.
 func _bed() -> ShaderMaterial:
 	if _bed_look == null:
@@ -427,12 +432,18 @@ func swaying() -> Array:
 
 func place(cam: Vector2) -> void:
 	for n in _nodes:
-		n["node"].position = n["at"] - (cam - HOME) * n["factor"]
+		var at: Vector2 = n["at"] - (cam - HOME) * n["factor"]
+		if n["node"].position != at:
+			n["node"].position = at
 	for b in _bands:
-		b.waterline = -cam.y
-		b.queue_redraw()
+		# A nearer band is drawn over this one and hides it from its top edge down, so this one stops a row below that.
+		var covered := INF
+		for nearer in _bands:
+			if nearer.z_index > b.z_index and nearer.visible:
+				covered = minf(covered, nearer.position.y + 1.0)
+		b.show_to(-cam.y, covered)
 	for s in _swaying:
-		s.material.set_shader_parameter("time", time)
+		s.material.set_shader_parameter(&"time", time)
 	_place_fronts(cam)
 	_mirror()
 
@@ -459,30 +470,42 @@ func _mirror() -> void:
 	var glow_radius := float(look.get("glow_radius", SkyView.GLOW.y))
 	var sun_colour := Color(look.get("sun_colour", Color.WHITE), 1.0)
 	var sun_width := lerpf(34.0, 14.0, height)
+	var values := {&"zenith": look["zenith"], &"middle": look["middle"], &"low": look["low"], &"glow": look["glow"],
+		&"glow_radius": glow_radius, &"sun": sun, &"sun_colour": sun_colour, &"sun_light": sun_light, &"sun_width": sun_width,
+		&"moon": moon, &"moon_light": moon_light, &"time": time}
 	for n in _waters:
-		var m: ShaderMaterial = n.material
-		m.set_shader_parameter(&"zenith", look["zenith"])
-		m.set_shader_parameter(&"middle", look["middle"])
-		m.set_shader_parameter(&"low", look["low"])
-		m.set_shader_parameter(&"glow", look["glow"])
-		m.set_shader_parameter(&"glow_radius", glow_radius)
-		m.set_shader_parameter(&"sun", sun)
-		m.set_shader_parameter(&"sun_colour", sun_colour)
-		m.set_shader_parameter(&"sun_light", sun_light)
-		m.set_shader_parameter(&"sun_width", sun_width)
-		m.set_shader_parameter(&"moon", moon)
-		m.set_shader_parameter(&"moon_light", moon_light)
-		m.set_shader_parameter(&"to_sky", n.global_position.x - sky_x)
-		m.set_shader_parameter(&"time", time)
+		values[&"to_sky"] = n.global_position.x - sky_x
+		_send(n.material, values)
+
+
+func _send(m: ShaderMaterial, values: Dictionary) -> void:
+	if not _sent.has(m):
+		_sent[m] = {}
+	var last: Dictionary = _sent[m]
+	for key in values:
+		if not last.has(key) or last[key] != values[key]:
+			m.set_shader_parameter(key, values[key])
+			last[key] = values[key]
 
 
 ## The sea under a row of land, drawn by sea.gdshader from a few rows above its top edge down to the near waterline on
-## screen, where the water in front takes over.
+## screen, where the water in front takes over, or to where a nearer band covers it.
 class Band extends Node2D:
 	var ramp := 0
 	var waterline := -HOME.y
+	var covered := INF
+	var _drawn_for := []
+
+	## Draws the band down to the near waterline or the row `below`, again only once it or the band has moved.
+	func show_to(line: float, below := INF) -> void:
+		waterline = line
+		covered = below
+		var key := [line, below, position, Nav.view().x]
+		if key != _drawn_for:
+			_drawn_for = key
+			queue_redraw()
 
 	func _draw() -> void:
-		var bottom := waterline - position.y + 1.0
+		var bottom := minf(waterline + 1.0, covered) - position.y
 		if bottom > -ramp:
 			draw_rect(Rect2(-position.x, -ramp, Nav.view().x, bottom + ramp), Color.WHITE)

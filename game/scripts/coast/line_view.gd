@@ -13,6 +13,9 @@ const DANGER := Color("#d65a44")
 const BREAKING := Color("#ff9a7a")
 const SPRAY := Color(0.9, 0.97, 1.0, 0.9)
 const HOOK := Color("#b8c0c0")
+## A raindrop: a short slanting streak, its pixels worked out once since a storm draws a hundred of them every frame.
+const DROP_COLOUR := Color(0.82, 0.87, 0.92, 0.6)
+static var _drop: Array[Rect2] = Pixels.runs(Vector2(-2, 7))
 ## How far the float, with the hook under it, drifts to either side of where it landed.
 const DRIFT := 5.0
 ## Each bait as it hangs on the hook, a few pixels drawn row by row, with the colour of each letter.
@@ -288,7 +291,8 @@ func _draw() -> void:
 		_bar(tip + Vector2(-14, -14), 28, screen.charge, CALM)
 	for r in screen.rain():
 		if r.y < surface:
-			Pixels.line(self, r, r + Vector2(-2, 7), Color(0.82, 0.87, 0.92, 0.6))
+			for run in _drop:
+				draw_rect(Rect2(r + run.position, run.size), DROP_COLOUR)
 
 
 ## How far the float has drifted from where it landed: two slow swells to and fro, which now and then die away so it

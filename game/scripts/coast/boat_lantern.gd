@@ -10,12 +10,16 @@ const FLAME := Color(1.0, 0.93, 0.62)
 const REACH := 44.0
 
 var screen: Node
+## The rings of light added up into one picture, made once: drawn added with the lantern's shine as its alpha, it lights
+## each pixel as much as the seven rings drawn one over another would.
+static var _glow: ImageTexture
 
 
 func _ready() -> void:
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	material = add
+	glow_texture()
 
 
 ## How strongly the lantern shines, from 0 to about 1: a little by day and fully in the dark, wavering as it burns.
@@ -37,9 +41,7 @@ func _draw() -> void:
 	var light: Color = screen.light_now()
 	var dark := clampf((1.0 - light.g) / 0.5, 0.0, 1.0)
 	var shine := glow(dark, t)
-	for k in 7:
-		var r := REACH * (1.0 - k / 7.0)
-		Pixels.disc(self, at, r, Color(COLOUR, (0.05 + 0.07 * k / 6.0) * shine))
+	draw_texture(glow_texture(), at - Vector2.ONE * ceilf(REACH), Color(1, 1, 1, shine))
 	# In the dark its light lies on the water under it as a column of short warm streaks, breaking up as the sea moves.
 	var surface := -float(screen.camera.cam.y)
 	if dark > 0.0:
@@ -52,3 +54,21 @@ func _draw() -> void:
 	var lick := roundf(sin(t * 7.0) * 0.6 + sin(t * 17.0) * 0.5)
 	draw_rect(Rect2(at + Vector2(-1.5, -1.5), Vector2(4, 4)), Color(COLOUR, 0.25 * shine))
 	draw_rect(Rect2(at + Vector2(-0.5, -0.5 + lick), Vector2(2, 2)), Color(FLAME, 0.55 * shine))
+
+
+## Seven rings of light, each smaller and brighter than the last, as `Pixels.disc` draws them round the corner between
+## the middle four pixels, their alphas added up.
+static func glow_texture() -> ImageTexture:
+	if _glow == null:
+		var half := int(ceilf(REACH))
+		var img := Image.create(half * 2, half * 2, false, Image.FORMAT_RGBA8)
+		for y in range(-half, half):
+			for x in range(-half, half):
+				var a := 0.0
+				for k in 7:
+					var reach := Pixels.half_row(REACH * (1.0 - k / 7.0), y)
+					if reach > 0 and x >= -reach and x < reach:
+						a += 0.05 + 0.07 * k / 6.0
+				img.set_pixel(x + half, y + half, Color(COLOUR, a))
+		_glow = ImageTexture.create_from_image(img)
+	return _glow

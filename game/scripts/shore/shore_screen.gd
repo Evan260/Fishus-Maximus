@@ -387,7 +387,7 @@ func _show_frame() -> void:
 	# A phone has no pointer resting anywhere, so the pond and the garum works are named only while a finger is held there.
 	if Windowing.phone and not _finger.naming():
 		hovered = ""
-	_water.queue_redraw()
+	_water.refresh()
 	_back.queue_redraw()
 	_spill.queue_redraw()
 	_ground.queue_redraw()
