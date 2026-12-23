@@ -205,12 +205,23 @@ func _fit_ui() -> void:
 
 ## Window pixels per interface pixel for `shown` window pixels at `scale`: the settings' step from the game's zoom, a
 ## step larger on a small screen, never under one, and a larger interface only while it keeps the room its bars need.
-func ui_zoom_for(shown: Vector2, scale: int) -> int:
+## A window smaller than the screen keeps the interface as large as the whole screen would draw it, as far as it fits,
+## so shrinking the window, or a window on a dense screen such as a Mac's, never shrinks the words and buttons.
+func ui_zoom_for(shown: Vector2, scale: int, screen: Vector2i = Vector2i.ZERO) -> int:
 	if Windowing.phone:
 		return Windowing.phone_ui_zoom(Vector2i(shown), Settings.ui_scale_step)
 	var least := STRIP_UI_LEAST if Windowing.strip else UI_LEAST
 	var lift := 1 if scale <= SMALL_ZOOM and not Windowing.strip else 0
-	var z := maxi(1, scale - 1 + lift + Settings.ui_scale_step)
+	var z := maxi(1, scale - 1 + lift)
+	if not Windowing.strip:
+		if screen == Vector2i.ZERO:
+			screen = DisplayServer.screen_get_size(get_window().current_screen)
+		var full := Windowing.zoom_for(screen)
+		z = maxi(z, full - 1 + (1 if full <= SMALL_ZOOM else 0))
+		# As large as the whole screen draws it only as far as it fits, and the player's interface size steps from there.
+		while z > scale and (shown.x / z < least.x or shown.y / z < least.y):
+			z -= 1
+	z = maxi(1, z + Settings.ui_scale_step)
 	while z > scale and (shown.x / z < least.x or shown.y / z < least.y):
 		z -= 1
 	return z

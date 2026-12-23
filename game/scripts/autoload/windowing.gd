@@ -198,9 +198,7 @@ func _fit() -> void:
 	if phone and upright(size) and view.x > 0:
 		Nav.fit(view, maxi(1, mini(size.x / view.x, size.y / view.y)))
 		return
-	var s := maxi(1, size.y / BASE.y)
-	while s > 1 and size.x / s < 400:
-		s -= 1
+	var s := zoom_for(size)
 	# The view is rounded up, so the game covers the window to its edges and loses under a game pixel at each side.
 	Nav.fit(Vector2i(maxi(400, ceili(size.x / float(s))), maxi(BASE.y, ceili(size.y / float(s)))), s)
 	safe_top_left = Vector2.ZERO
@@ -211,6 +209,14 @@ func _fit() -> void:
 		safe_bottom_right = insets[1]
 	UiTheme.fit_touch(touch_px())
 	view_changed.emit()
+
+
+## Window pixels per game pixel for a window of `size`: as many as keep the game's 270 rows and at least 400 columns.
+static func zoom_for(size: Vector2i) -> int:
+	var s := maxi(1, size.y / BASE.y)
+	while s > 1 and size.x / s < 400:
+		s -= 1
+	return s
 
 
 ## Whether a window stands upright, half again as tall as it is wide, as a whole phone screen held upright is and half of
