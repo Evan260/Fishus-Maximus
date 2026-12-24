@@ -12,6 +12,26 @@ const TALL_ZOOM := 6
 ## How deep the line is held for the legend, and the Senator's weight.
 const LEGEND_DEPTH := 230.0
 const LEGEND_POUNDS := 172.0
+## How deep the bait waits in the storm, the swordfish's weight, and how near the surface it makes its last run.
+const STORM_DEPTH := 420.0
+const STORM_POUNDS := 560.0
+const STORM_LEAP_DEPTH := 70.0
+## The calm loop: seconds from one cast to the next, how far he casts, how far ahead of the boat the view looks so the
+## float stays in it, how long the float bobs before the first nibble, the fish that takes it, and the wait before
+## each pat of the dog once it is in.
+const LOOP_SECONDS := 10.0
+const LOOP_CAST := 0.08
+const LOOP_AHEAD := 30.0
+const LOOP_BOB := 2.0
+const LOOP_FISH := "mullet"
+const LOOP_PET := 0.7
+## The moray shots: how deep the moray swims past the boat, where the view looks into Capri's deep cave and how far
+## down the view the great moray comes out, how deep the bait waits for a moray, and when the pond's bell is rung.
+const MORAY_Y := 70.0
+const CAPRI_CAVE_AT := "1500,250"
+const CAPRI_MORAY_Y := 190.0
+const MORAY_HOOK := 120.0
+const POND_BELL_AT := 9.0
 ## Where a thumb rests on the water to cast and reel with the phone's interface, in window pixels, clear of the buttons.
 const WATER_TOUCH := Vector2(1560, 930)
 
@@ -492,6 +512,150 @@ func _shot_night_harbour() -> void:
 	_late_game()
 	Game.state["boat"] = "fishing_boat"
 	await _open("coast", {"place": "harbour", "hour": "21.5", "weather": "clear", "no-hud": "", "at": "330", "aurora": ""})
+
+
+## A moray eel swimming slowly past under the boat off the rocky shore in the afternoon.
+func _shot_moray_swim() -> void:
+	_late_game()
+	Game.state["boat"] = "fishing_boat"
+	await _open("coast", {"place": "rocky_shore", "hour": "15.5", "weather": "clear", "no-hud": "", "no-front": "", "at": "520"})
+	_hold_on_boat()
+	Nav.current.swimmers.bring_in("moray", 16.0, MORAY_Y, 1.0)
+
+
+## Capri's deepest cave at dusk: the great moray of the Hortensius legend comes out of the dark.
+func _shot_capri_moray() -> void:
+	_late_game()
+	Game.state["boat"] = "sailing_boat"
+	await _open("coast", {"place": "capri", "hour": "18.4", "weather": "clear", "no-hud": "", "no-front": "", "at": CAPRI_CAVE_AT})
+	var coast: Node = Nav.current
+	coast.swimmers.bring_in("hortensius_moray", 46.0, coast.camera.cam.y + CAPRI_MORAY_Y, 1.0)
+
+
+## The harbour town's covered street in the morning, busy with townsfolk walking and talking, in the tall frame.
+func _shot_town_street() -> void:
+	_late_game()
+	await _open("town", {"hour": "10.5", "weather": "clear", "no-hud": "", "talk": ""})
+
+
+## A moray takes the bait off the rocky shore, is fought up and comes onto the catch banner, new in the logbook.
+func _shot_moray_catch() -> void:
+	_late_game()
+	Game.state["boat"] = "fishing_boat"
+	Game.state["logbook"].erase("moray")
+	await _open("coast", {"place": "rocky_shore", "hour": "16.2", "weather": "clear", "no-hud": "", "at": "520", "demo-cast": ""})
+	var coast: Node = Nav.current
+	coast._time = 0.2
+	while coast.line_state() != "sinking" or coast.flight > 0.0:
+		await get_tree().process_frame
+	while coast.hook.y < MORAY_HOOK:
+		await get_tree().process_frame
+	coast._state = "waiting"
+	_biter = coast.swimmers.bring_in("moray", 14.0, coast.hook.y + 4.0, 1.0)
+	await _wait(1.0)
+	_biter["state"] = "approach"
+	while coast.fight == null:
+		await get_tree().process_frame
+	coast.fight._energy = coast.fight._full_energy * 0.15
+
+
+## The estate's pond: Hortensia the moray, in her earrings, swims among the other fish, then the bell is rung and she
+## comes to the front with her name over her.
+func _shot_pond_moray() -> void:
+	_late_game()
+	await _open("shore", {"hour": "10.0", "weather": "clear", "no-hud": ""})
+	_hide_shore_hud()
+	# The pond sets its fish out at random, so they are set out again from a seed, with Hortensia in the middle.
+	var pond: PondView = Nav.current.pond
+	for one in pond.fish():
+		one["sprite"].queue_free()
+	pond.fish().clear()
+	pond._rng.seed = 72
+	pond.sync()
+	for one in pond.fish():
+		if one["data"]["name"] == "Hortensia":
+			one["pos"] = Vector2((pond.left + pond.right) / 2.0 - 30.0, 40.0)
+			one["heading"] = 1.0
+			one["face"] = 1.0
+	await _wait(POND_BELL_AT)
+	pond.ring()
+	Audio.play("pond_bell")
+
+
+## A calm morning on the open bay, the view held still on the boat: he casts close, the float bobs, a fish nibbles
+## and takes it and comes in on the line, the dog cheers and is petted, and he casts again every LOOP_SECONDS, for a
+## short that loops.
+func _shot_calm_loop() -> void:
+	_late_game()
+	Game.state["boat"] = "fishing_boat"
+	await _open("coast", {"place": "open_bay", "hour": "8.4", "weather": "clear", "no-hud": "", "no-front": "", "at": "400"})
+	var coast: Node = Nav.current
+	_hold_on_boat()
+	coast.camera.jump(coast.camera.cam + Vector2(coast._boat.facing * LOOP_AHEAD, 0.0))
+	# No fish swimming by may take the bait, so each cast ends the same way.
+	_biter = {"id": ""}
+	await _wait(1.0)
+	for k in 4:
+		var cast_at := Dev.time
+		coast.cast(LOOP_CAST)
+		await _wait(LOOP_BOB)
+		# The nibbles are timed here rather than left to chance, so every cast plays out alike.
+		coast._state = "nibble"
+		for nibble in 2:
+			coast._nibble_in = 99.0
+			coast.twitch = coast.TWITCH
+			Audio.play("cork", -16.0, 1.5)
+			await _wait(1.1)
+		coast.idle_catch(LOOP_FISH)
+		while coast.line_state() != "reeled":
+			await get_tree().process_frame
+		for pet in 2:
+			await _wait(LOOP_PET)
+			coast.dog.pet()
+		await _wait(cast_at + LOOP_SECONDS - Dev.time)
+
+
+## A storm off Misenum at dusk, the view held on the boat: the float goes under and the rod bends to something unseen.
+func _shot_storm_boat() -> void:
+	await _storm(false)
+
+
+## The same storm, the view following the line down into the dark to the fight, then up to the leap and the banner.
+func _shot_storm_deep() -> void:
+	await _storm(true)
+
+
+## Something huge takes the bait deep down in a storm and fights, and the swordfish that only rises in a storm leaps
+## clear of the sea before it is landed. The two views are recorded apart, so the edit can cut between them.
+func _storm(follow: bool) -> void:
+	_late_game()
+	Game.state["logbook"].erase("misenum_swordfish")
+	await _open("coast", {"place": "misenum", "hour": "19.0", "weather": "storm", "no-hud": "", "at": "980", "demo-cast": ""})
+	var coast: Node = Nav.current
+	coast._time = 0.2
+	if not follow:
+		_hold_on_boat()
+	while coast.line_state() != "sinking" or coast.flight > 0.0:
+		await get_tree().process_frame
+	# The bait would take half a minute to sink this deep, so it is let down at once, before the part that is used.
+	coast.hook.y = STORM_DEPTH
+	coast._state = "waiting"
+	_biter = coast.swimmers.bring_in("misenum_swordfish", STORM_POUNDS, STORM_DEPTH + 6.0, 1.0)
+	await _wait(2.0)
+	_biter["state"] = "approach"
+	while coast.fight == null:
+		await get_tree().process_frame
+	coast.fight._energy = coast.fight._full_energy * 0.5
+	# Near the surface the swordfish makes one last run, and leaps.
+	while coast.fight != null and coast.hook.y > STORM_LEAP_DEPTH:
+		await get_tree().process_frame
+	if coast.fight != null:
+		coast.fight._running = true
+		coast.fight._phase_left = 1.4
+		coast.fight._energy = coast.fight._full_energy * 0.08
+		Dev.args["leap"] = ""
+		await _wait(1.0)
+		Dev.args.erase("leap")
 
 
 # The dev logs --------------------------------------------------------------

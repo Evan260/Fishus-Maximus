@@ -75,6 +75,14 @@ SHOTS = {
     "pond_bell": 13,
     "rain": 9,
     "night_harbour": 8,
+    "storm_boat": 40,
+    "storm_deep": 40,
+    "calm_loop": 34,
+    "moray_swim": 14,
+    "capri_moray": 16,
+    "moray_catch": 30,
+    "pond_moray": 20,
+    "town_street": 10,
 }
 # Each cut's shots, its frame, where its shots are kept and where it is written.
 CUTS = {
@@ -105,10 +113,15 @@ SHORTS = {
     "on_my_desktop": ("on_my_desktop", ["desk", "idle", "idle_dog", "endcard"]),
     "shipwreck": ("shipwreck", ["wreck_dive", "endcard"]),
     "fish_by_name": ("fish_by_name", ["pond_bell", "endcard"]),
+    "what_did_i_catch": ("what_did_i_catch", ["storm_boat", "storm_deep", "endcard"]),
+    "perfect_cast_loop": ("perfect_cast_loop", ["calm_loop"]),
 }
 for _cut, (_folder, _shots) in SHORTS.items():
     CUTS[_cut] = {"shots": _shots, "size": (1080, 1920), "dir": WORK / "short_shots",
                   "out": VIDEOS / "ads" / f"short_{_folder}" / f"short_{_folder}.avi"}
+# A loop's edit runs LOOP_FADE seconds past its length, which the .mp4 fades into its opening so the end meets the start.
+LOOP_FADE = 0.6
+CUTS["perfect_cast_loop"]["loop"] = 10.0
 
 
 def godot(args, size):
@@ -153,21 +166,39 @@ def render(name, cut, start=0.0):
     if start:
         print(f"ready: {out}")
     elif out.suffix == ".avi":
-        mp4_copy(out)
+        mp4_copy(out, cut.get("loop", 0.0))
         print(f"ready: {out}")
     else:
         app_store_mp4(out)
 
 
-def mp4_copy(avi):
+def mp4_copy(avi, loop=0.0):
     """Writes an .mp4 beside the .avi: about a tenth of its size, and the format Steam and most upload pages want, with
-    its sound brought to the loudness video sites play at. Skipped without ffmpeg."""
+    its sound brought to the loudness video sites play at. A loop's .mp4 is `loop` seconds long, starting LOOP_FADE in,
+    its last LOOP_FADE seconds faded into the edit's first. Skipped without ffmpeg."""
     if not FFMPEG.exists():
         print("no ffmpeg, so no .mp4 copy")
         return
     # The AAC encoder overshoots sharp clicks by about 2 dB, so peaks are held at -3 dBTP to stay under 0 once encoded.
-    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-i", str(avi), "-c:v", "libx264", "-preset", "slow", "-crf", "16",
-                    "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-16:TP=-3:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(avi.with_suffix(".mp4"))],
+    level = "loudnorm=I=-16:TP=-3:LRA=11"
+    if loop:
+        f, end = LOOP_FADE, loop + LOOP_FADE
+        # The reel's loud clicks are held down, then one fixed gain gives -16 and keeps both sides of the seam level.
+        sound = (f"[0:a]asplit[a1][a2];[a1]atrim={f}:{end},asetpts=PTS-STARTPTS[aa];"
+                 f"[a2]atrim=0:{f},asetpts=PTS-STARTPTS[ab];[aa][ab]acrossfade=d={f}:c1=tri:c2=tri,"
+                 "aresample=192000,alimiter=limit=0.18:attack=0.5:release=5:level=false")
+        probe = subprocess.run([str(FFMPEG), "-hide_banner", "-nostats", "-i", str(avi), "-filter_complex",
+                                f"{sound},ebur128", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+        gain = -16.0 - float(probe[probe.rindex("I:"):].split()[1])
+        joined = (f"[0:v]split[v1][v2];[v1]trim={f}:{end},setpts=PTS-STARTPTS[va];"
+                  f"[v2]trim=0:{f},setpts=PTS-STARTPTS[vb];"
+                  f"[va][vb]xfade=transition=fade:duration={f}:offset={loop - f}[v];"
+                  f"{sound},volume={gain:.2f}dB,alimiter=limit=0.6:attack=0.5:release=5:level=false,aresample=48000[a]")
+        sound = ["-filter_complex", joined, "-map", "[v]", "-map", "[a]"]
+    else:
+        sound = ["-af", level]
+    subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-i", str(avi), *sound, "-c:v", "libx264", "-preset", "slow", "-crf", "16",
+                    "-pix_fmt", "yuv420p", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(avi.with_suffix(".mp4"))],
                    check=True)
 
 

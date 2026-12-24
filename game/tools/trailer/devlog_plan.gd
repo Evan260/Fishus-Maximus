@@ -81,7 +81,36 @@ const ORATA := {
 	"cover": "1:now",
 	"end": "1:Follow",
 }
-const EPISODES := {"day_1": DAY_1, "antony": ANTONY, "nero": NERO, "ray": RAY, "orata": ORATA}
+## An ad rather than a dev log: no day, no follow line, louder music, and `cuts` instead of one shot, each a shot
+## recorded for the shorts shown from its cue, `from` seconds into it, `zoom` times larger around `centre` in screen
+## pixels.
+const EEL := {
+	"follow": "",
+	"gaps": [2.0],
+	"end_after": 0.9,
+	"end_hold": 2.8,
+	"music_db": -9.0,
+	"cuts": [
+		{"at": "start", "shot": "capri_moray", "from": 3.4, "zoom": 2.0, "centre": Vector2(640, 1140)},
+		{"at": "0:Rich", "shot": "pond_moray", "from": 0.5, "zoom": 2.0, "centre": Vector2(420, 1300)},
+		{"at": "0:right", "shot": "pond_moray", "from": 3.33, "zoom": 2.0, "centre": Vector2(540, 900)},
+		{"at": "0:One", "shot": "moray_swim", "from": 5.0, "zoom": 2.0, "centre": Vector2(600, 1360)},
+		{"at": "0:And", "shot": "town_street", "from": 5.0, "zoom": 2.0, "centre": Vector2(540, 1300)},
+		{"at": "0:So#2", "shot": "moray_catch", "from": 9.3},
+		{"at": "0:You", "shot": "moray_catch", "from": 14.6},
+		{"at": "0:and#2", "shot": "pond_moray", "from": 7.26, "zoom": 2.0, "centre": Vector2(600, 1300)},
+	],
+	"pops": [
+		{"kind": "card", "name": "ANTONIA", "note": "Mother of a Roman emperor", "sound": "tab_1", "at": "0:lady", "until": "0:Rich"},
+		{"kind": "card", "name": "BAY OF NAPLES", "note": "Southern Italy", "sound": "tab_2", "at": "0:Bay", "until": "0:One"},
+		{"kind": "card", "name": "HORTENSIUS", "note": "Famous Roman lawyer", "sound": "tab_1", "at": "0:Roman#2", "until": "0:And"},
+		{"kind": "picture", "picture": "res://assets/art/items/earrings.png", "label": "GOLD EARRINGS", "sound": "tab_2", "at": "0:earrings#2", "until": "gap:0", "until_delay": 1.0},
+	],
+	"cues": {},
+	"cover": "0:earrings",
+	"end": "1:Hortensia",
+}
+const EPISODES := {"day_1": DAY_1, "antony": ANTONY, "nero": NERO, "ray": RAY, "orata": ORATA, "roman_eel_fact": EEL}
 
 var ep: Dictionary
 ## Each take's words, with their times in the take.
@@ -104,7 +133,7 @@ func _init(name: String, voice_dir: String) -> void:
 			gap_start.append(end + GAP_LEAD)
 			at = gap_start[-1] + float(ep["gaps"][i]) + GAP_TAIL
 		else:
-			total = end + END_HOLD
+			total = end + float(ep.get("end_hold", END_HOLD))
 
 
 ## When a cue falls, in seconds into the video.

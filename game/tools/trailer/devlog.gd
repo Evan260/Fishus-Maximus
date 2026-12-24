@@ -1,7 +1,7 @@
 extends Node
-## A narrated dev log short: the coast shot that acted on the narrator's words, captions that light up word by word,
-## name cards and pictures that pop up as the narrator names them, and the end card. The episodes and their timing are
-## in devlog_plan.gd. tools/trailer/make_devlog.py renders it in movie mode, so this runs once per frame.
+## A narrated dev log short: the coast shot that acted on the narrator's words, or for an ad the recorded shorts' shots
+## cut in on the narrator's words, captions that light up word by word, name cards and pictures that pop up as the
+## narrator names them, and the end card. The episodes and their timing are in devlog_plan.gd. tools/trailer/make_devlog.py renders it in movie mode, so this runs once per frame.
 
 const DevlogPlan := preload("res://tools/trailer/devlog_plan.gd")
 
@@ -39,6 +39,10 @@ const PLATE_BAND := Color8(214, 186, 140)
 var _plan: DevlogPlan
 var _ep: Dictionary
 var _shot_dir := ""
+## Where an ad's shots were recorded, each in its own folder, and the one on screen.
+var _cut_dir := ""
+var _cut := -1
+var _cuts: Array = []
 var _music_on := true
 var _cover := ""
 var _frame := 0
@@ -67,6 +71,7 @@ func _ready() -> void:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(bus), true)
 	var voice_dir := Dev.get_arg("voice")
 	_shot_dir = Dev.get_arg("shots").path_join("shot")
+	_cut_dir = Dev.get_arg("cut-shots")
 	_music_on = not Dev.has("no-music")
 	_cover = Dev.get_arg("cover")
 	_plan = DevlogPlan.new(Dev.get_arg("episode"), voice_dir)
@@ -81,7 +86,7 @@ func _ready() -> void:
 	_lay_out()
 	_music = AudioStreamPlayer.new()
 	_music.stream = load(MUSIC)
-	_music.volume_db = MUSIC_DB
+	_music.volume_db = float(_ep.get("music_db", MUSIC_DB))
 	add_child(_music)
 	if _music_on:
 		_music.play()
@@ -89,17 +94,21 @@ func _ready() -> void:
 	_sound.volume_db = SOUND_DB
 	add_child(_sound)
 	var wav := _shot_dir.path_join("f.wav")
-	if FileAccess.file_exists(wav):
+	if not _ep.has("cuts") and FileAccess.file_exists(wav):
 		_sound.stream = AudioStreamWAV.load_from_file(wav)
 		_sound.play(DevlogPlan.FROM)
 
 
 ## Turns the cues into times and the words into caption lines of a few words each.
 func _lay_out() -> void:
+	for cut in _ep.get("cuts", []):
+		var c: Dictionary = cut.duplicate()
+		c["time"] = _plan.cue(String(cut["at"]))
+		_cuts.append(c)
 	for pop in _ep["pops"]:
 		var p: Dictionary = pop.duplicate()
 		p["time"] = _plan.cue(String(pop["at"]))
-		p["end"] = _plan.cue(String(pop["until"]))
+		p["end"] = _plan.cue(String(pop["until"])) + float(pop.get("until_delay", 0.0))
 		p["node"] = _pop_node(p)
 		p["played"] = false
 		_pops.append(p)
@@ -123,6 +132,9 @@ func _lay_out() -> void:
 		if k + 1 < _chunks.size():
 			until = float(_chunks[k + 1][0]["start"])
 		_chunks[k] = {"words": _chunks[k], "start": float(_chunks[k][0]["start"]), "end": until}
+	# An ad's first line is up from the very first frame, so there are words on screen before anyone scrolls past.
+	if not _cuts.is_empty():
+		_chunks[0]["start"] = 0.0
 
 
 # Building --------------------------------------------------------------------
@@ -151,7 +163,7 @@ func _build() -> void:
 	_shade.color = Color(0.05, 0.04, 0.06, 0.0)
 	_shade.size = area
 	_overlay.add_child(_shade)
-	_title = _label("DAY %d" % int(_ep["day"]), UiTheme.name_font(), 32, Vector2(0, TITLE_Y), area.x)
+	_title = _label("DAY %d" % int(_ep["day"]) if _ep.has("day") else "", UiTheme.name_font(), 32, Vector2(0, TITLE_Y), area.x)
 	_caption = RichTextLabel.new()
 	_caption.bbcode_enabled = true
 	_caption.fit_content = true
@@ -179,6 +191,9 @@ func _build() -> void:
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
 	_web = _plate(area)
+	# An ad's end card has no line on the scroll, so the website sits right under the logo instead.
+	if String(_ep["follow"]) == "":
+		_web.position.y = SCROLL_Y
 
 
 ## The logo and the scroll live beside this script's folder outside the game, so the game never ships them.
@@ -292,20 +307,49 @@ func _process(_delta: float) -> void:
 
 
 func _draw_shot(t: float) -> void:
+	var folder := _shot_dir
 	var index := int(round((DevlogPlan.FROM + t) * FPS))
+	if not _cuts.is_empty():
+		var k := 0
+		while k + 1 < _cuts.size() and t >= float(_cuts[k + 1]["time"]):
+			k += 1
+		var cut: Dictionary = _cuts[k]
+		folder = _cut_dir.path_join(String(cut["shot"]))
+		index = int(round((float(cut["from"]) + t - float(cut["time"])) * FPS))
+		if k != _cut:
+			_cut = k
+			_start_cut_sound(cut, folder)
+		# A small moment is shown a whole number of times larger, so the pixels stay square.
+		var zoom := float(cut.get("zoom", 1.0))
+		var centre: Vector2 = cut.get("centre", SIZE / 2.0)
+		_picture.scale = Vector2(zoom, zoom)
+		_picture.position = (SIZE / 2.0 - centre * zoom).round().clamp(SIZE * (1.0 - zoom), Vector2.ZERO)
 	# A shot shorter than the edit holds on its last frame.
-	while index > 0 and not FileAccess.file_exists(_shot_dir.path_join("f%08d.png" % index)):
+	while index > 0 and not FileAccess.file_exists(folder.path_join("f%08d.png" % index)):
 		index -= 1
-	var img := Image.load_from_file(_shot_dir.path_join("f%08d.png" % index))
+	var img := Image.load_from_file(folder.path_join("f%08d.png" % index))
 	if img:
 		img.convert(Image.FORMAT_RGB8)
 		_texture.update(img)
 
 
+## The sound recorded with an ad's shot, played from the moment the cut shows.
+func _start_cut_sound(cut: Dictionary, folder: String) -> void:
+	_sound.stop()
+	var wav := folder.path_join("f.wav")
+	if FileAccess.file_exists(wav):
+		_sound.stream = AudioStreamWAV.load_from_file(wav)
+		_sound.play(float(cut["from"]))
+
+
+func _end_at() -> float:
+	return _plan.cue(String(_ep["end"])) + float(_ep.get("end_after", 0.0))
+
+
 func _draw_overlay(t: float) -> void:
-	var end_at := _plan.cue(String(_ep["end"]))
+	var end_at := _end_at()
 	var ending := t >= end_at
-	_title.visible = not ending
+	_title.visible = not ending and _ep.has("day")
 	var chunk := {}
 	for c in _chunks:
 		if t >= float(c["start"]) and t < float(c["end"]):
@@ -329,8 +373,8 @@ func _draw_overlay(t: float) -> void:
 	for p in _pops:
 		_draw_pop(p, t)
 	_logo.visible = ending
-	_scroll.visible = ending
-	_line.visible = ending
+	_scroll.visible = ending and String(_ep["follow"]) != ""
+	_line.visible = _scroll.visible
 	_web.visible = ending
 	_shade.color.a = 0.0
 	if ending:
@@ -376,5 +420,10 @@ func _play_effect(name: String, db: float, pitch: float) -> void:
 ## The music and the shot's sounds fade out together under the end card.
 func _mix(t: float) -> void:
 	var fade_out := clampf((_plan.total - t) / 2.5, 0.0001, 1.0)
-	_music.volume_db = MUSIC_DB + linear_to_db(fade_out)
-	_sound.volume_db = SOUND_DB + linear_to_db(fade_out)
+	_music.volume_db = float(_ep.get("music_db", MUSIC_DB)) + linear_to_db(fade_out)
+	var cut_edge := 1.0
+	# An ad's shots each bring their own sound, faded quickly in and out at the cuts so they never click.
+	if _cut >= 0:
+		var until: float = _cuts[_cut + 1]["time"] if _cut + 1 < _cuts.size() else _plan.total
+		cut_edge = clampf(minf((t - float(_cuts[_cut]["time"])) / 0.08, (until - t) / 0.08), 0.0001, 1.0)
+	_sound.volume_db = float(_ep.get("sound_db", SOUND_DB)) + linear_to_db(fade_out * cut_edge)

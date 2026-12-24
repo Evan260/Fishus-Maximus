@@ -9,7 +9,9 @@ Usage:
   python tools/trailer/make_devlog.py nero render   renders from the voice and shot already made
 
 The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders into its own folder in
-marketing/recordings/videos/dev_logs/, with music.
+marketing/recordings/videos/dev_logs/, with music. An ad (a narrated short that is not a dev log) is cut from shots
+recorded by make_trailer.py into recordings/content/short_shots/, its takes are spoken beforehand by the local voice
+into recordings/content/devlog/<name>/, and it renders to marketing/recordings/videos/ads/<folder>/.
 """
 import base64
 import json
@@ -30,6 +32,7 @@ MODEL = "eleven_v4"
 VOICE_LUFS = -22.0
 SIZE = (1080, 1920)
 DEV_LOGS = trailer.VIDEOS / "dev_logs"
+ADS = trailer.VIDEOS / "ads"
 # The shot quits itself when the narration ends; this only stops one whose script failed from running on.
 MOST_SECONDS = 60
 LINK = "https://slowsundaygames.com/fishus-maximus/"
@@ -102,6 +105,18 @@ EPISODES = {
         "title": "Day 5 of making a cozy Roman fishing game",
         "description": "Sergius Orata laid the first oyster beds in the Lucrine Lake by Naples, and the orator Crassus "
                        "joked that he could grow oysters on his roof tiles.",
+    },
+    "roman_eel_fact": {
+        "folder": "short_roman_eel_fact",
+        "ad": True,
+        "takes": [
+            "A Roman lady once put earrings on her pet eel. Rich Romans kept eels as pets, in fish ponds right "
+            "here on the Bay of Naples. One famous Roman even cried when his eel died. And her eel was so famous, "
+            "people came just to see it. So I put it in my fishing game. You catch a moray... keep it in your pond... "
+            "and give it earrings.",
+            "Meet Hortensia.",
+        ],
+        "shots": ["capri_moray", "pond_moray", "moray_swim", "town_street", "moray_catch"],
     },
 }
 
@@ -197,24 +212,27 @@ def record(name, episode, voice_dir):
 
 
 def render(name, episode, voice_dir, music):
-    folder = DEV_LOGS / episode["folder"]
+    ad = episode.get("ad", False)
+    folder = (ADS if ad else DEV_LOGS) / episode["folder"]
     folder.mkdir(parents=True, exist_ok=True)
     stem = episode["folder"] + ("" if music else "_no_music")
     avi = trailer.WORK / f"{stem}.avi"
+    cover = folder / ("thumbnail.png" if ad else "cover.png")
     trailer.godot(["--write-movie", str(avi), "--fixed-fps", str(trailer.FPS), "--quit-after", str(MOST_SECONDS * trailer.FPS),
                    "res://tools/trailer/devlog.tscn", "--", f"--window={SIZE[0]}x{SIZE[1]}", "--no-save",
                    f"--shots={voice_dir}", f"--voice={voice_dir}", f"--episode={name}",
-                   *([f"--cover={folder / 'cover.png'}"] if music else ["--no-music"])], SIZE)
+                   f"--cut-shots={trailer.WORK / 'short_shots'}",
+                   *([f"--cover={cover}"] if music else ["--no-music"])], SIZE)
     mp4 = folder / f"{stem}.mp4"
-    encode(avi, mp4)
+    # The ads are levelled like the trailer's shorts, which they sit beside.
+    encode(avi, mp4, "I=-16:TP=-3:LRA=11" if ad else "I=-14:TP=-1.5:LRA=11")
     avi.unlink()
     print(f"ready: {mp4}")
 
 
-def encode(avi, mp4):
-    """H.264 in the standard HD colours for the phone apps, the sound brought to -14 LUFS, where Shorts, Reels and TikTok
-    play it, in two passes so the level is set once for the whole video rather than pumped from moment to moment."""
-    target = "I=-14:TP=-1.5:LRA=11"
+def encode(avi, mp4, target):
+    """H.264 in the standard HD colours for the phone apps, the sound brought to the target loudness in two passes, so
+    the level is set once for the whole video rather than pumped from moment to moment."""
     # The first frame goes, picture and sound together, since the overlay's layer is only drawn from the second.
     source = ["-ss", f"{1 / trailer.FPS:.6f}", "-i", str(avi)]
     probe = subprocess.run([str(trailer.FFMPEG), "-hide_banner", *source, "-af", f"loudnorm={target}:print_format=json",
@@ -245,6 +263,16 @@ def main():
     step = sys.argv[2] if len(sys.argv) > 2 else ""
     episode = EPISODES[name]
     voice_dir = trailer.WORK / "devlog" / name
+    if episode.get("ad"):
+        if not (voice_dir / "take_0.json").exists():
+            sys.exit(f"speak the takes with the local voice into {voice_dir} first")
+        cut = {"dir": trailer.WORK / "short_shots", "size": SIZE}
+        for shot in episode["shots"]:
+            if step == "shots" or not (cut["dir"] / shot / "f.wav").exists():
+                trailer.record(shot, cut)
+        if step in ("", "render"):
+            render(name, episode, voice_dir, True)
+        return
     voiced = step == "voice" or (step == "" and not (voice_dir / "take_0.json").exists())
     if voiced:
         voice(episode, voice_dir)

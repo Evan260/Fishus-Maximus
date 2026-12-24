@@ -129,6 +129,20 @@ const BY_NAME := [
 	{"shot": "pond_bell", "from": 7.0, "beats": 5, "caption": "Hortensia, Aurata\nand Lupus", "caption_at": 0.0},
 	{"end": "endcard", "from": 1.0, "beats": 6, "dim": 0.45},
 ]
+## Something huge takes the bait in the dark during a storm, under a question held to the end: the swordfish leaps.
+const CATCH := [
+	{"shot": "storm_deep", "from": 3.0, "beats": 3, "caption": "something's\ndown there", "caption_at": 0.0},
+	{"shot": "storm_boat", "from": 9.1, "beats": 3, "caption": "it won't stop\npulling", "caption_at": 0.0},
+	{"shot": "storm_boat", "from": 11.7, "beats": 3, "zoom": 2.0, "centre": Vector2(640, 820), "caption": "the line could\nsnap any second", "caption_at": 0.0},
+	{"shot": "storm_boat", "from": 14.3, "beats": 3, "caption": "it's coming up", "caption_at": 0.0},
+	{"shot": "storm_deep", "from": 16.4, "beats": 3},
+	{"shot": "storm_deep", "from": 19.7, "beats": 6, "caption": "it only rises in storms", "caption_at": 1.2},
+	{"end": "endcard", "from": 1.0, "beats": 3, "dim": 0.45},
+]
+## One cast, a bite and a red mullet brought in, held still on the boat, cut to run straight back into its own start.
+const CALM := [
+	{"shot": "calm_loop", "from": 11.0, "seconds": 10.6, "caption": "the calmest 10 seconds\nof your day", "caption_at": 0.0, "caption_for": 3.4},
+]
 ## The website the shorts end on.
 const SITE := "slowsundaygames.com"
 ## Each cut's frame, overlay pixel, caption size, overlay rows clear of a phone app's bars, music start and end line.
@@ -143,6 +157,8 @@ const CUTS := {
 	"pet_the_dog": {"edit": PETS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
 	"on_my_desktop": {"edit": DESKTOP, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
 	"shipwreck": {"edit": WRECK, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
+	"what_did_i_catch": {"edit": CATCH, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 26, "caption_y": 126, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "track": "res://assets/audio/music/the_unknown_awaits_you.ogg", "banner": "What did I just catch?", "banner_y": 30, "banner_size": 36, "line": SITE},
+	"perfect_cast_loop": {"edit": CALM, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "music_db": -6.0, "sound_db": 2.0, "loop": true, "line": SITE},
 	"fish_by_name": {"edit": BY_NAME, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 30, "caption_y": 70, "logo_y": 150, "scroll_y": 400, "music_from": 0.0, "line": SITE},
 }
 
@@ -162,6 +178,8 @@ var _black: ColorRect
 var _shade: ColorRect
 var _card_text: Label
 var _caption: Label
+## A question held over every shot of a short, above its captions, until the end card.
+var _banner: Label
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
@@ -198,11 +216,11 @@ func _ready() -> void:
 	var t := 0
 	for seg in _edit:
 		_starts.append(t)
-		t += int(round(float(seg["beats"]) * BEAT * FPS))
+		t += int(round(_seconds(seg) * FPS))
 	_total_frames = t
 	_build()
 	_music = AudioStreamPlayer.new()
-	_music.stream = load(MUSIC)
+	_music.stream = load(String(_cut.get("track", MUSIC)))
 	add_child(_music)
 	_sound = AudioStreamPlayer.new()
 	add_child(_sound)
@@ -261,6 +279,14 @@ func _build() -> void:
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.add_theme_color_override("font_outline_color", INK)
 	_caption.add_theme_constant_override("outline_size", 6)
+	if _cut.has("banner"):
+		_banner = _label(Vector2(6, float(_cut["banner_y"])), area.x - 12.0, 100, int(_cut["banner_size"]))
+		_banner.text = String(_cut["banner"])
+		_banner.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_banner.add_theme_color_override("font_color", Color.WHITE)
+		_banner.add_theme_color_override("font_outline_color", Color.BLACK)
+		_banner.add_theme_constant_override("outline_size", 8)
 	_logo = TextureRect.new()
 	_logo.texture = _outside("logo.png")
 	_logo.position = Vector2(roundf((area.x - _logo.texture.get_width()) / 2.0), float(_cut["logo_y"]))
@@ -296,15 +322,21 @@ func _process(_delta: float) -> void:
 		k -= 1
 	var seg: Dictionary = _edit[k]
 	var local := float(_frame - _starts[k]) / FPS
-	var length := float(seg["beats"]) * BEAT
+	var length := _seconds(seg)
 	if k != _current:
 		_current = k
 		_start_segment(seg)
 	_draw_segment(seg, local, length)
-	# The music fades away over the end card's last seconds.
+	# The music fades away over the end card's last seconds, except in a loop, which runs on into its own start.
 	var left := float(_total_frames - _frame) / FPS
-	_music.volume_db = MUSIC_DB + linear_to_db(clampf(left / 3.0, 0.0001, 1.0))
+	var fade := 1.0 if _cut.get("loop", false) else clampf(left / 3.0, 0.0001, 1.0)
+	_music.volume_db = float(_cut.get("music_db", MUSIC_DB)) + linear_to_db(fade)
 	_frame += 1
+
+
+## How long a segment runs: its beats of the music, or for a loop, whose length is set by the shot, its seconds.
+func _seconds(seg: Dictionary) -> float:
+	return float(seg["seconds"]) if seg.has("seconds") else float(seg["beats"]) * BEAT
 
 
 func _shot_name(seg: Dictionary) -> String:
@@ -334,6 +366,8 @@ func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
 	_shade.visible = is_end
 	_strip.visible = is_desk
 	_caption.visible = seg.has("caption")
+	if _banner:
+		_banner.visible = not is_card and not is_end
 	if is_card:
 		_card_text.text = String(seg["card"])
 		# The line fades in and out on the black, so cards never jump.
@@ -368,7 +402,8 @@ func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
 		# A caption opening a shot is there from its first frame; it fades out as the shot ends.
 		var shown_at := float(seg.get("caption_at", 0.6))
 		var appear := clampf((local - shown_at) / 0.4, 0.0, 1.0) if shown_at > 0.0 else 1.0
-		_caption.modulate.a = minf(appear, clampf((length - local) / 0.3, 0.0, 1.0))
+		var until := minf(length, float(seg.get("caption_for", length)))
+		_caption.modulate.a = minf(appear, clampf((until - local) / 0.3, 0.0, 1.0))
 	if is_end:
 		# The harbour darkens a little behind the logo, which settles in first, then the scroll unrolls beneath it.
 		_shade.color.a = clampf(local / 0.8, 0.0, 1.0) * float(seg.get("dim", 0.0))
